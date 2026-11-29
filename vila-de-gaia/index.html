@@ -105,9 +105,13 @@
   /* HERO */
   .hero{min-height:100svh;padding:120px 0 70px;display:flex;align-items:center;overflow:hidden}
   .hero-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,5vw,5rem);align-items:center}
-  .hero h1{font-family:var(--display);font-weight:500;font-size:clamp(3.6rem,10vw,8.6rem);line-height:.86;letter-spacing:-.04em;margin:1.2rem 0 1.4rem}
-  .hero h1 span{display:block}
-  .hero h1 em{font-style:italic;color:var(--rosa);font-weight:400}
+  @font-face{font-family:"Pagella";src:url(fonts/pagella-regular.woff) format("woff");font-weight:400;font-style:normal;font-display:swap}
+  @font-face{font-family:"Pagella";src:url(fonts/pagella-bold.woff) format("woff");font-weight:700;font-style:normal;font-display:swap}
+  /* título no estilo da placa da fachada: letras de bronze com luz quente por trás + "Pousada" entre traços */
+  .hero h1{--placa:#3e230e;display:inline-flex;flex-direction:column;align-items:stretch;font-family:"Pagella","Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;font-weight:400;font-size:clamp(2.4rem,8vw,6.2rem);line-height:1;letter-spacing:-.005em;white-space:nowrap;color:var(--placa);margin:1.2rem 0 1.6rem;text-shadow:0 0 .12em rgba(255,196,110,.55),0 0 .45em rgba(233,150,60,.35),0 .03em .02em rgba(62,35,14,.25)}
+  .hero h1 .sign-sub{display:flex;align-items:center;gap:.7em;margin-top:.28em;font-weight:700;font-size:.34em;letter-spacing:.2em;line-height:1}
+  .hero h1 .sign-sub::before,.hero h1 .sign-sub::after{content:"";flex:1;height:max(2px,.07em);background:currentColor;border-radius:2px;box-shadow:0 0 .5em rgba(233,150,60,.45)}
+  .hero h1 .sign-sub::after{margin-left:-.2em} /* compensa o letter-spacing da última letra */
   .hero .note{position:relative;display:inline-block;margin-bottom:1rem}
   .hero .note svg{position:absolute;left:100%;top:40%;width:70px;color:var(--rosa-d)}
   .hero p.lead{margin-bottom:2rem}
@@ -116,7 +120,7 @@
   .rating b{font-family:var(--display);font-size:1.4rem;line-height:1}
   .rating .stars{color:#e8a317;letter-spacing:.08em}
   .rating small{color:var(--muted)}
-  .rating .g{width:28px;height:28px;border-radius:50%;background:var(--creme);display:grid;place-items:center;font-weight:800;color:#4285f4}
+  .rating .g{width:28px;height:28px;flex:none;display:block}
 
   .hero-art{position:relative;aspect-ratio:1/1.08}
   .hero-art .main{position:absolute;inset:0 0 0 8%;}
@@ -147,6 +151,9 @@
     .hero{padding-top:110px}
     .hero-grid{grid-template-columns:1fr}
     .hero-art{max-width:520px;width:100%;margin:1rem auto 2rem}
+    .hero h1{display:flex;width:fit-content;margin-inline:auto;font-size:clamp(2.2rem,14vw,6.2rem)}
+    .hero-cta{justify-content:center}
+    .hero .rating{display:flex;width:fit-content;margin-inline:auto}
   }
 
   /* FILME DE FOTOS */
@@ -403,7 +410,7 @@
   <div class="wrap hero-grid">
     <div>
       <span class="kicker rv">Lavras Novas <i>·</i> Ouro Preto <i>·</i> MG</span>
-      <h1 class="rv"><span>Vila</span><span><em>de</em> Gaia</span></h1>
+      <h1 class="rv"><span>Vila de Gaia</span><span class="sign-sub">Pousada</span></h1>
       <p class="note rv">pedra, jardim &amp; café no fogão
         <svg viewBox="0 0 80 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 10c20 22 45 24 70 10M62 12l10 8-12 4"/></svg>
       </p>
@@ -416,7 +423,7 @@
         <a class="btn ghost" href="#suites">Ver as suítes</a>
       </div>
       <a class="rating rv" href="https://www.google.com/search?q=Pousada+Vila+de+Gaia+Lavras+Novas" target="_blank" rel="noopener" aria-label="Nota 4,6 no Google com 203 avaliações">
-        <span class="g">G</span><b>4,6</b><span><span class="stars">★★★★★</span><br><small>203 avaliações no Google</small></span>
+        <svg class="g" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><b>4,6</b><span><span class="stars">★★★★★</span><br><small>203 avaliações no Google</small></span>
       </a>
     </div>
 
