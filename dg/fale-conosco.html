@@ -147,24 +147,13 @@
                 <!-- Canais Diretos -->
                 <div>
                     <!-- TODO: substitua pelo número de WhatsApp real da loja (mesmo número usado em js/cart.js) -->
-                    <a href="https://wa.me/5511999999999" target="_blank" rel="noopener" class="flex items-center gap-4 bg-[#25D366]/10 border border-[#25D366]/30 hover:border-[#25D366]/60 rounded-2xl p-6 transition-all mb-6">
+                    <a href="https://wa.me/5531997834370" target="_blank" rel="noopener" class="flex items-center gap-4 bg-[#25D366]/10 border border-[#25D366]/30 hover:border-[#25D366]/60 rounded-2xl p-6 transition-all mb-6">
                         <div class="w-12 h-12 rounded-full bg-[#25D366] flex items-center justify-center shrink-0">
                             <i class="fa-brands fa-whatsapp text-black text-xl"></i>
                         </div>
                         <div>
                             <p class="font-serif text-lg text-white">WhatsApp</p>
                             <p class="text-brand-gray text-sm">Resposta rápida, direto com nossa equipe.</p>
-                        </div>
-                    </a>
-
-                    <!-- TODO: substitua pelo e-mail real da loja -->
-                    <a href="mailto:contato@dgcosmetics.com.br" class="flex items-center gap-4 bg-brand-dark border border-white/5 hover:border-brand-gold/50 rounded-2xl p-6 transition-all mb-6">
-                        <div class="w-12 h-12 rounded-full bg-brand-black border border-brand-gold/30 flex items-center justify-center shrink-0">
-                            <i class="fa-solid fa-envelope text-brand-gold text-lg"></i>
-                        </div>
-                        <div>
-                            <p class="font-serif text-lg text-white">E-mail</p>
-                            <p class="text-brand-gray text-sm">contato@dgcosmetics.com.br</p>
                         </div>
                     </a>
 
@@ -195,7 +184,7 @@
                         <input id="contact-email" type="email" required placeholder="Seu melhor e-mail" class="bg-brand-black border border-white/20 text-white text-sm px-4 py-3 focus:outline-none focus:border-brand-gold rounded-2xl">
                         <textarea id="contact-message" required rows="5" placeholder="Sua mensagem" class="bg-brand-black border border-white/20 text-white text-sm px-4 py-3 focus:outline-none focus:border-brand-gold rounded-2xl resize-none"></textarea>
                         <button type="submit" class="bg-brand-gold hover:bg-brand-gold-dark text-black font-semibold py-4 rounded-2xl transition-colors uppercase text-xs tracking-wider">Enviar Mensagem</button>
-                        <p class="text-brand-gray text-[11px] leading-relaxed">Ao enviar, abriremos seu aplicativo de e-mail com a mensagem pronta para você confirmar o envio.</p>
+                        <p class="text-brand-gray text-[11px] leading-relaxed">Ao enviar, abriremos o WhatsApp da loja com a sua mensagem pronta para você confirmar o envio.</p>
                     </form>
                 </div>
 
@@ -292,19 +281,16 @@
             }
         });
 
-        // Formulário de contato: sem backend, então abrimos o cliente de e-mail do
-        // usuário com a mensagem pronta (mesmo princípio do link de WhatsApp do carrinho).
+        // Formulário de contato: sem backend, então abrimos o WhatsApp da loja
+        // com a mensagem pronta (mesmo princípio do link de WhatsApp do carrinho).
         document.getElementById('contact-form').addEventListener('submit', (e) => {
             e.preventDefault();
             const name = document.getElementById('contact-name').value.trim();
             const email = document.getElementById('contact-email').value.trim();
             const message = document.getElementById('contact-message').value.trim();
 
-            const subject = encodeURIComponent('Contato via site — ' + name);
-            const body = encodeURIComponent('Nome: ' + name + '\nE-mail: ' + email + '\n\nMensagem:\n' + message);
-
-            // TODO: substitua pelo e-mail real da loja
-            window.location.href = 'mailto:contato@dgcosmetics.com.br?subject=' + subject + '&body=' + body;
+            const texto = 'Olá! Contato pelo site.\n\nNome: ' + name + (email ? '\nE-mail: ' + email : '') + '\n\n' + message;
+            window.open('https://wa.me/5531997834370?text=' + encodeURIComponent(texto), '_blank', 'noopener');
         });
     </script>
 </body>

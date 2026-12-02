@@ -103,6 +103,13 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 .marca__escrita.escrita .dg-final{opacity:1;animation:none}
 @keyframes dgFinal{to{opacity:1}}
 @keyframes dgEscreve{to{stroke-dashoffset:0}}
+/* animações da logo só no celular: no computador ela já aparece pronta e parada */
+@media(min-width:941px){
+  .marca__escrita .dg-t{stroke-dashoffset:0;animation:none !important}
+  .marca__escrita .dg-final{opacity:1;animation:none !important}
+  .marca:hover .marca__logo{transform:none;filter:drop-shadow(0 6px 14px rgba(94,69,21,.18))}
+  .marca__revela{display:none !important}
+}
 .rodape__monograma{height:clamp(70px,9vw,120px);width:auto;display:block}
 .marca__nome{display:flex;flex-direction:column;line-height:1}
 .marca__nome b{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:-.01em;color:var(--vinho)}
@@ -912,6 +919,7 @@ body.menu-compacto .marca__logo{height:38px}
   // logo do topo: o D e o G se escrevem; no fim a máscara sai para a logo ficar nítida
   function escreverLogo(){
     var l = document.querySelector(".marca__escrita"); if(!l || l.classList.contains("escrever")) return;
+    if(!window.matchMedia("(max-width:940px)").matches){ l.classList.add("escrita"); return; }   // computador: logo parada
     l.classList.add("escrever");
     setTimeout(function(){ l.classList.add("escrita"); }, 5200);
   }
@@ -943,7 +951,7 @@ body.menu-compacto .marca__logo{height:38px}
 
 <!-- ===== CABEÇALHO ===== -->
 <header class="topo">
-  <div class="faixa-op" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Frete grátis para Ouro Preto</b><em> e distritos</em> em qualquer compra</span><i>FULL</i></div>
+  <div class="faixa-op" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Frete grátis para Ouro Preto</b> em qualquer compra</span><i>FULL</i></div>
   <div class="env">
     <div class="topo__linha">
       <button class="acao hamburguer" id="btnMenu" aria-label="Abrir menu">
@@ -1088,7 +1096,6 @@ body.menu-compacto .marca__logo{height:38px}
         <h3 class="rodape__titulo">Atendimento</h3>
         <div class="contato">
           <a href="https://wa.me/5531997834370" target="_blank" rel="noopener">(31) 99783-4370</a>
-          <a href="mailto:contato@dgcosmetics.com.br">contato@dgcosmetics.com.br</a>
           <span>Seg. a sex., 9h às 18h</span>
         </div>
       </div>
@@ -1712,7 +1719,7 @@ function pintarCarrinho(){
         : `Faltam <b>${dinheiro(faltaFrete)}</b> para <strong>frete grátis</strong>`}</p>
       <div class="frete-meta__trilho" aria-hidden="true"><span class="frete-meta__barra" style="width:${ultimoPctFrete}%"></span></div>
     </div>`;
-  corpo.innerHTML = `<div class="frete-op-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Ouro Preto e distritos: frete grátis</b>em qualquer valor de compra — é só informar o CEP</span><i>FULL</i></div>` + itensHtml;   // sacola enxuta: só os itens (sem barra de frete grátis nem sugestões)
+  corpo.innerHTML = `<div class="frete-op-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Ouro Preto: frete grátis</b>em qualquer valor de compra — é só informar o CEP</span><i>FULL</i></div>` + itensHtml;   // sacola enxuta: só os itens (sem barra de frete grátis nem sugestões)
 
   const total = totalSacola();
   const cepOk = !!(estado.cepSacola && estado.cepSacola.cidade && estado.cepSacola.uf);
@@ -2337,7 +2344,7 @@ function vistaTexto(qual){
     ? { t:"Política de Privacidade", p:[
         "Coletamos apenas os dados necessários para processar seu pedido: nome, endereço de entrega, e-mail e telefone de contato.",
         "Os dados de pagamento são processados diretamente pela operadora do cartão. A DG Cosmetics não armazena números de cartão.",
-        "Você pode solicitar a exclusão dos seus dados a qualquer momento pelo e-mail contato@dgcosmetics.com.br."] }
+        "Você pode solicitar a exclusão dos seus dados a qualquer momento pelo nosso WhatsApp (31) 99783-4370."] }
     : { t:"Termos de Uso", p:[
         "Todos os produtos comercializados são originais e acompanham nota fiscal.",
         "Trocas e devoluções podem ser solicitadas em até 7 dias corridos após o recebimento, desde que o lacre esteja intacto.",
@@ -2956,7 +2963,7 @@ pintarCarrinho();
   if(!marca || !caixa) return;
   function fechar(){ caixa.classList.remove("revelada"); }
   function agendar(ms){ clearTimeout(t); t = setTimeout(fechar, ms); }
-  marca.addEventListener("click", function(){ caixa.classList.add("revelada"); agendar(5000); });
+  marca.addEventListener("click", function(){ if(!window.matchMedia("(max-width:940px)").matches) return; caixa.classList.add("revelada"); agendar(5000); });
   if(rev){ rev.addEventListener("pointerenter", function(){ clearTimeout(t); }); rev.addEventListener("pointerleave", function(){ agendar(2500); }); }
   document.addEventListener("click", function(e){ if(!caixa.contains(e.target)) fechar(); });
 })();
