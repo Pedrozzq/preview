@@ -139,7 +139,7 @@
       var p = acharProduto(String(d.produto_id));          // fora do site (inativo/esgotado): não entra
       if (!p) return null;
       var auto = (p.sub ? p.sub + " original" : "Original") + (p.familia ? ", " + p.familia.toLowerCase() : "") + " — em até 6x sem juros.";
-      return { nome: p.nome, marca: p.marca, img: p.img, link: "#/" + (p.cat || "busca"), promo: escHtml(d.promo || auto) };
+      return { id: p.id, nome: p.nome, marca: p.marca, img: p.img, link: "#/" + (p.cat || "busca"), promo: escHtml(d.promo || auto) };
     }).filter(Boolean);
     if (!novos.length) novos = HERO_PADRAO;
     HERO_FRASCOS.length = 0;
@@ -363,7 +363,7 @@
       var item = estado.carrinho.find(function (i) { return i.chave === id + "|" + t.ml; });
       var ja = item ? item.qtd : 0;
       if (ja + qtd > t.estoque) {
-        if (ja >= t.estoque) return avisar(t.estoque ? "Só temos " + t.estoque + " de " + p.nome + " (" + t.ml + ") e já estão na sacola" : p.nome + " (" + t.ml + ") esgotou");
+        if (ja >= t.estoque) return avisar(t.estoque ? "Só temos " + t.estoque + " de " + p.nome + " (" + t.ml + ") e já estão no carrinho" : p.nome + " (" + t.ml + ") esgotou");
         qtd = t.estoque - ja;
         avisar("Só temos " + t.estoque + " de " + p.nome + " (" + t.ml + ")");
       }

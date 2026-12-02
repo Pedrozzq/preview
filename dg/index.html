@@ -89,12 +89,19 @@ input,select{font:inherit}
 svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 /* o D e o G se escrevem: cada traço da máscara revela a logo (stem do D, curva do D, G, barra do G) */
 .dg-t{stroke-dasharray:1;stroke-dashoffset:1}
-.marca__escrita.escrever .dg-t{animation:dgEscreve var(--d,.6s) cubic-bezier(.55,.05,.35,1) var(--a,0s) forwards}
-.marca__escrita.escrever .dg-t1{--d:.45s;--a:0s}
-.marca__escrita.escrever .dg-t2{--d:.85s;--a:.35s}
-.marca__escrita.escrever .dg-t3{--d:1s;--a:1.05s}
-.marca__escrita.escrever .dg-t4{--d:.3s;--a:1.95s}
+/* ritmo calmo, como uma caneta: haste do D, curva do D, curva do G, barra e haste do G;
+   no fim a logo inteira aparece por cima num esmaecido suave (sem salto) */
+.marca__escrita.escrever .dg-t{animation:dgEscreve var(--d,.8s) cubic-bezier(.45,.05,.35,1) var(--a,0s) forwards}
+.marca__escrita.escrever .dg-t1{--d:.75s;--a:.15s}
+.marca__escrita.escrever .dg-t2{--d:1.25s;--a:.75s}
+.marca__escrita.escrever .dg-t3{--d:1.5s;--a:1.85s}
+.marca__escrita.escrever .dg-t4{--d:.5s;--a:3.25s}
+.marca__escrita.escrever .dg-t5{--d:.55s;--a:3.6s}
+.marca__escrita .dg-final{opacity:0}
+.marca__escrita.escrever .dg-final{animation:dgFinal .9s ease 4s forwards}
 .marca__escrita.escrita .dg-t{stroke-dashoffset:0;animation:none}
+.marca__escrita.escrita .dg-final{opacity:1;animation:none}
+@keyframes dgFinal{to{opacity:1}}
 @keyframes dgEscreve{to{stroke-dashoffset:0}}
 .rodape__monograma{height:clamp(70px,9vw,120px);width:auto;display:block}
 .marca__nome{display:flex;flex-direction:column;line-height:1}
@@ -461,6 +468,11 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 @media(max-width:560px){.rodape__grade{grid-template-columns:1fr;gap:26px}.rodape{border-radius:26px 26px 0 0}}
 
 /* ---------- gavetas (sacola e menu) ---------- */
+.gaveta__topo.gaveta__topo--voltar{justify-content:flex-start;gap:10px}
+.gaveta__topo.gaveta__topo--voltar h2{flex:1}
+.gaveta__voltar{display:grid;place-items:center;width:38px;height:38px;margin-left:-6px;border-radius:50%;color:var(--vinho);background:transparent;transition:background .2s}
+.gaveta__voltar:hover{background:var(--papel-2)}
+.gaveta__voltar svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .veu{position:fixed;inset:0;z-index:90;background:rgba(60,44,14,.5);backdrop-filter:blur(4px);opacity:0;visibility:hidden;transition:.3s}
 .veu.aberto{opacity:1;visibility:visible}
 .gaveta{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(420px,100%);display:flex;flex-direction:column;background:var(--papel);translate:100% 0;transition:translate .34s cubic-bezier(.4,0,.2,1)}
@@ -665,10 +677,19 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 
 /* ---------- escrito da logo: aparece ao tocar ---------- */
 .marca{position:relative}
+.marca-caixa{position:relative;justify-self:center;display:flex;justify-content:center}
 .marca__revela{position:absolute;top:calc(100% + 8px);left:50%;z-index:80;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 18px;white-space:nowrap;border-radius:14px;background:rgba(243,238,231,.96);border:1px solid rgba(143,107,35,.22);box-shadow:0 14px 30px -18px rgba(60,40,10,.45);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
 .marca__revela b{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:.01em;color:#111}
 .marca__revela small{font-size:8.5px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#111;opacity:.7}
-.marca.revelada .marca__revela{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.marca-caixa.revelada .marca__revela{opacity:1;visibility:visible;pointer-events:auto;transform:translate(-50%,0)}
+.marca__revela{padding:12px 18px 13px}
+/* botão do Instagram nas cores da marca, em versão leve */
+.marca__insta{display:inline-flex;align-items:center;gap:7px;margin-top:7px;padding:7px 14px 7px 11px;border-radius:999px;border:1px solid transparent;
+  background:linear-gradient(100deg,#fff6e6,#fdeef3 50%,#f1eefc) padding-box,linear-gradient(100deg,#fcd27a,#f58f6c 30%,#e4588f 60%,#9b6bd6) border-box;
+  color:#b23a72;font-size:11.5px;font-weight:600;letter-spacing:.01em;transition:filter .25s,transform .25s}
+.marca__insta svg{width:16px;height:16px;fill:none;stroke:url(#igLeve);stroke-width:1.8}
+.marca__insta svg circle[fill]{fill:#e4588f}
+.marca__insta:hover,.marca__insta:active{filter:saturate(1.3) brightness(.98);transform:translateY(-1px)}
 
 /* ---------- "Compre por categoria" em destaque no celular ---------- */
 @media(max-width:520px){
@@ -724,6 +745,11 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 @media(prefers-reduced-motion:reduce){.bolha,.bolha::before,.bolha__foto::before,.bolha__foto img{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 
 .total-linha--frete{animation:freteSurge .45s ease}
+/* Ouro Preto: "Frete grátis ⚡FULL" em verde, no estilo do Mercado Livre */
+.frete-full{display:inline-flex;align-items:center;gap:6px;color:#00a650}
+.frete-full b{font-weight:700}
+.frete-full i{display:inline-flex;align-items:center;gap:1px;font-style:italic;font-weight:800;font-size:12.5px;letter-spacing:.01em;color:#00a650}
+.frete-full svg{width:12px;height:12px;fill:#00a650}
 @keyframes freteSurge{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 .contato-endereco{margin:2px 0 12px;padding:10px 12px;border-radius:12px;background:var(--papel);border:1px solid var(--linha);font-size:12.5px;line-height:1.5;color:var(--tinta-fraca)}
 .contato-endereco b{color:var(--tinta);font-weight:600}
@@ -744,6 +770,12 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 .hero__etiqueta--b{bottom:auto;top:52%}
 .hero__promo-item{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 16px;text-align:center;border-radius:16px;background:rgba(255,253,248,.7);border:1px solid var(--linha);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
 .hero__promo-item.is-active{opacity:1;transform:none;pointer-events:auto}
+.hero__promo-item[data-hero-produto],.hero__frasco[data-hero-produto]{cursor:pointer}
+.hero__promo-add{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin-top:8px;padding:10px 18px;border-radius:999px;
+  background:var(--vinho);color:#fffaf0;font-size:12.5px;font-weight:700;letter-spacing:.02em;box-shadow:0 10px 20px -12px rgba(94,69,21,.6);transition:background .2s,transform .2s}
+.hero__promo-add svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hero__promo-add:hover{background:var(--rosa)}
+.hero__promo-add:active{transform:scale(.97)}
 .hero__promo-tag{padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#e6c67a,#a37d2e);color:#1c160d;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
 .hero__promo-item b{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--vinho-3)}
 .hero__promo-texto{font-size:12.5px;line-height:1.5;color:var(--tinta-fraca)}
@@ -815,6 +847,15 @@ body.menu-compacto .marca__logo{height:38px}
   .barra-inf__item[aria-current="page"] svg{transform:translateY(-1px);stroke-width:1.9}
   .barra-inf__item[aria-current="page"][data-rota="favoritos"] svg{fill:currentColor}
   .barra-inf__item:active svg{transform:scale(.9)}
+  /* ícones com cor, em tons leves */
+  .barra-inf__item svg{padding:3px;width:29px;height:29px;border-radius:10px;transition:transform .25s,background .25s}
+  .barra-inf__item[data-rota="inicio"] svg{color:#c9a35b;background:#fbf3e2}
+  .barra-inf__item[data-rota="masculino"] svg{color:#6f93c4;background:#ebf1fa}
+  .barra-inf__item[data-rota="feminino"] svg{color:#e0869b;background:#fdecef}
+  .barra-inf__item[data-rota="unissex"] svg{color:#9b86c9;background:#f1edfa}
+  .barra-inf__item[data-rota="favoritos"] svg{color:#e46f6f;background:#fdeceb}
+  .barra-inf__item[aria-current="page"][data-rota="favoritos"] svg{fill:#f5b5b5}
+  body.menu-compacto .barra-inf__item svg{background:transparent}
   /* rolando para baixo: barra fica fina, só com os ícones (estilo Instagram) */
   .barra-inf,.barra-inf__item,.barra-inf__item span{transition:padding .35s cubic-bezier(.2,.7,.2,1),max-height .35s cubic-bezier(.2,.7,.2,1),opacity .25s ease,gap .35s}
   .barra-inf__item span{max-height:14px;overflow:hidden}
@@ -852,7 +893,7 @@ body.menu-compacto .marca__logo{height:38px}
   function escreverLogo(){
     var l = document.querySelector(".marca__escrita"); if(!l || l.classList.contains("escrever")) return;
     l.classList.add("escrever");
-    setTimeout(function(){ l.classList.add("escrita"); var im = l.querySelector("image"); if(im) im.removeAttribute("mask"); }, 2600);
+    setTimeout(function(){ l.classList.add("escrita"); }, 5200);
   }
   function sair(){
     if(feito) return; feito = true;
@@ -889,25 +930,35 @@ body.menu-compacto .marca__logo{height:38px}
       </button>
       <p class="topo__info">
         <svg viewBox="0 0 24 24"><path d="M1 4h14v11H1z"/><path d="M15 8h4l3 3v4h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        Frete grátis acima de R$ 500
+        Frete grátis em Ouro Preto · demais regiões acima de R$ 500
       </p>
 
+      <div class="marca-caixa">
       <a href="#/inicio" class="marca" aria-label="DG Cosmetics — página inicial">
-        <svg class="marca__logo marca__escrita" viewBox="0 0 488 420" role="img" aria-label="DG Cosmetics">
-          <defs>
-            <mask id="dgEscrita" maskUnits="userSpaceOnUse" x="0" y="0" width="488" height="420">
-              <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="66">
-                <path class="dg-t dg-t1" pathLength="1" d="M66 -10 L66 430"/>
-                <path class="dg-t dg-t2" pathLength="1" d="M10 16 L120 16 C255 16 292 118 292 210 C292 330 232 404 110 404 L10 404"/>
-                <path class="dg-t dg-t3" pathLength="1" d="M458 140 L458 40 C430 18 385 10 335 13 C252 18 202 112 202 212 C202 322 252 407 336 407 C392 407 440 386 462 362 L462 250"/>
-                <path class="dg-t dg-t4" pathLength="1" d="M362 244 L492 244"/>
-              </g>
-            </mask>
-          </defs>
-          <image href="img/logo-dg-marca.png" width="488" height="420" mask="url(#dgEscrita)"/>
-        </svg>
-        <span class="marca__revela" aria-hidden="true"><b>DG Cosmetics</b><small>Cosmetics and Beauty</small></span>
-      </a>
+          <svg class="marca__logo marca__escrita" viewBox="0 0 488 420" role="img" aria-label="DG Cosmetics">
+            <defs>
+              <mask id="dgEscrita" maskUnits="userSpaceOnUse" x="0" y="0" width="488" height="420">
+                <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="66">
+                  <path class="dg-t dg-t1" pathLength="1" d="M66 -10 L66 430"/>
+                  <path class="dg-t dg-t2" pathLength="1" d="M10 16 L120 16 C255 16 292 118 292 210 C292 330 232 404 110 404 L10 404"/>
+                  <path class="dg-t dg-t3" pathLength="1" d="M458 140 L458 40 C430 18 385 10 335 13 C252 18 202 112 202 212 C202 322 252 407 336 407 C390 407 425 397 446 378"/>
+                  <path class="dg-t dg-t4" pathLength="1" d="M358 244 L490 244"/>
+                  <path class="dg-t dg-t5" pathLength="1" d="M444 250 L444 404 L472 412"/>
+                </g>
+              </mask>
+            </defs>
+            <image href="img/logo-dg-marca.png" width="488" height="420" mask="url(#dgEscrita)"/>
+            <image class="dg-final" href="img/logo-dg-marca.png" width="488" height="420"/>
+          </svg>
+        </a>
+        <div class="marca__revela" id="marcaRevela">
+          <b>DG Cosmetics</b><small>Cosmetics and Beauty</small>
+          <a class="marca__insta" href="https://www.instagram.com/dgcosmeticsandbeauty/" target="_blank" rel="noopener" aria-label="Instagram da DG Cosmetics">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="igLeve" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#f7b54a"/><stop offset=".45" stop-color="#ec5a7f"/><stop offset="1" stop-color="#8f5bd9"/></linearGradient></defs><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r=".9" fill="currentColor" stroke="none"/></svg>
+            <span>@dgcosmeticsandbeauty</span>
+          </a>
+        </div>
+      </div>
 
       <div class="acoes">
         <button class="acao" id="btnBusca" aria-label="Buscar" aria-expanded="false" aria-controls="areaBusca">
@@ -916,7 +967,7 @@ body.menu-compacto .marca__logo{height:38px}
         <a class="acao" href="#/favoritos" aria-label="Meus favoritos">
           <svg viewBox="0 0 24 24"><path d="M12 20s-7-4.4-7-10a4 4 0 017-2.6A4 4 0 0119 10c0 5.6-7 10-7 10z"/></svg>
         </a>
-        <button class="acao" id="btnCarrinho" aria-label="Abrir sacola">
+        <button class="acao" id="btnCarrinho" aria-label="Abrir carrinho">
           <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
           <span class="selo" id="seloCarrinho">0</span>
         </button>
@@ -1051,6 +1102,18 @@ body.menu-compacto .marca__logo{height:38px}
   window.addEventListener("hashchange", function(){ document.body.classList.remove("menu-compacto"); });
 })();
 </script>
+<script>
+/* destaque do topo: foto ou texto abre os detalhes do perfume; o botão adiciona à sacola */
+document.addEventListener("click", function(e){
+  var add = e.target.closest && e.target.closest("[data-hero-add]");
+  if(add){ e.preventDefault(); e.stopPropagation(); adicionar(add.getAttribute("data-hero-add"), 0, 1); return; }
+  var el = e.target.closest && e.target.closest("[data-hero-produto]");
+  if(el){ e.preventDefault(); abrirProduto(el.getAttribute("data-hero-produto")); }
+});
+document.addEventListener("keydown", function(e){
+  if((e.key === "Enter" || e.key === " ") && e.target.matches && e.target.matches(".hero__promo-item[data-hero-produto]")){ e.preventDefault(); abrirProduto(e.target.getAttribute("data-hero-produto")); }
+});
+</script>
 <!-- barra inferior (só no celular) -->
 <nav class="barra-inf" aria-label="Atalhos">
   <a class="barra-inf__item" href="#/inicio" data-rota="inicio"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h5v-6h4v6h5V9.5"/></svg><span>Início</span></a>
@@ -1084,10 +1147,11 @@ body.menu-compacto .marca__logo{height:38px}
   </div>
 </aside>
 
-<aside class="gaveta" id="gavetaCarrinho" aria-label="Sacola de compras">
-  <div class="gaveta__topo">
-    <h2>Sua sacola</h2>
-    <button class="fechar" data-fechar aria-label="Fechar sacola"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+<aside class="gaveta" id="gavetaCarrinho" aria-label="Carrinho de compras">
+  <div class="gaveta__topo gaveta__topo--voltar">
+    <button class="gaveta__voltar" data-fechar aria-label="Voltar para a loja"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2>Carrinho</h2>
+    <button class="fechar" data-fechar aria-label="Fechar carrinho"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
   <div class="gaveta__corpo" id="corpoCarrinho"></div>
   <div class="gaveta__pe" id="peCarrinho"></div>
@@ -1128,7 +1192,7 @@ body.menu-compacto .marca__logo{height:38px}
         <input class="campo" name="cidade" placeholder="Cidade" autocomplete="address-level2" required>
         <input class="campo" name="uf" placeholder="UF" autocomplete="address-level1" maxlength="2" style="max-width:88px" required>
       </div>
-      <button class="btn-ouro" type="submit" style="width:100%;text-align:center">Salvar e voltar à sacola</button>
+      <button class="btn-ouro" type="submit" style="width:100%;text-align:center">Salvar e voltar ao carrinho</button>
       <p class="aviso-form" id="avisoEntrega" role="status"></p>
     </form>
   </div>
@@ -1327,7 +1391,8 @@ const HERO_FRASCOS = [
 ];
 
 /* preço de cada frasco da 1ª seção: o mesmo do catálogo (PRODUTOS) */
-const precoHero = (f) => { const p = PRODUTOS.find(x => x.img === f.img); return p ? p.preco : null; };
+const produtoHero = (f) => (f.id && acharProduto(f.id)) || PRODUTOS.find(x => x.img === f.img) || null;
+const precoHero = (f) => { const p = produtoHero(f); return p ? p.preco : null; };
 
 /* fim da promoção (contagem regressiva da primeira seção) — horário de Brasília */
 // Promoção padrão do hero. Com uma oferta relâmpago no ar no CRM (aba Ofertas),
@@ -1402,7 +1467,7 @@ function adicionar(id, tamanhoIdx = 0, qtd = 1){
   if(existente) existente.qtd += qtd;
   else estado.carrinho.push({ chave, id, ml:t.ml, preco:precoTamanho(p,t), qtd });
   pintarCarrinho();
-  avisar(`${p.nome} (${t.ml}) na sacola`);
+  avisar(`${p.nome} (${t.ml}) no carrinho`);
 }
 function mudarQtd(chave, delta){
   const item = estado.carrinho.find(i => i.chave === chave); if(!item) return;
@@ -1548,7 +1613,9 @@ function relacionadosSacola(limite = 3){
     .map(({p, idx}) => ({ p, idx, t: p.tamanhos[idx], decant: modoDecant }));
 }
 
-const FRETE_GRATIS_A_PARTIR = 500;   // frete grátis a partir deste valor em produtos
+const FRETE_GRATIS_A_PARTIR = 500;   // frete grátis a partir deste valor em produtos (fora de Ouro Preto)
+// Ouro Preto e distritos (CEP 35400-000 a 35419-999): frete grátis em qualquer valor — mesma regra de api/_lib/frete.js
+const freteGratisRegiao = cep => { const n = Number(String(cep || "").replace(/\D/g, "")); return n >= 35400000 && n <= 35419999; };
 let ultimoPctFrete = 0;
 
 function pintarCarrinho(){
@@ -1559,7 +1626,7 @@ function pintarCarrinho(){
   if(!estado.carrinho.length){
     corpo.innerHTML = `<div class="gaveta__vazio">
       <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
-      <p>Sua sacola está vazia.<br>Escolha um perfume para começar.</p></div>`;
+      <p>Seu carrinho está vazio.<br>Escolha um perfume para começar.</p></div>`;
     pe.innerHTML = MOSTRAR_PROMOCOES
       ? `<button class="btn-vazado" type="button" data-ir="#/promocoes">Ver promoções</button>`
       : `<button class="btn-vazado" type="button" data-ir="#/inicio">Ver perfumes</button>`;
@@ -1594,7 +1661,7 @@ function pintarCarrinho(){
   const relacionados = relacionadosSacola(3);
   const relHtml = relacionados.length ? `
     <div class="sugestoes-sacola">
-      <p class="sugestoes-sacola__titulo">${relacionados[0].decant ? "Outros decants para provar" : "Combina com a sua sacola"}</p>
+      <p class="sugestoes-sacola__titulo">${relacionados[0].decant ? "Outros decants para provar" : "Combina com o seu carrinho"}</p>
       <div class="sugestoes-sacola__lista">
         ${relacionados.map(({p, idx, t, decant}) => `
           <div class="mini-prod">
@@ -1604,7 +1671,7 @@ function pintarCarrinho(){
               <span class="mini-prod__marca">${decant ? `${t.ml} · ${p.marca}` : p.marca}</span>
               <span class="mini-prod__preco">${dinheiro(precoTamanho(p, t))}</span>
             </div>
-            <button type="button" class="mini-prod__add" data-add-relacionado="${p.id}" data-rel-idx="${idx}" aria-label="Adicionar ${decant ? t.ml + " de " : ""}${p.nome} à sacola">
+            <button type="button" class="mini-prod__add" data-add-relacionado="${p.id}" data-rel-idx="${idx}" aria-label="Adicionar ${decant ? t.ml + " de " : ""}${p.nome} ao carrinho">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.3l2.4 11.2h10.4l2.1-8.2H6"/><circle cx="9" cy="19.3" r="1.4"/><circle cx="16.6" cy="19.3" r="1.4"/></svg>
             </button>
           </div>`).join("")}
@@ -1625,7 +1692,8 @@ function pintarCarrinho(){
 
   const total = totalSacola();
   const cepOk = !!(estado.cepSacola && estado.cepSacola.cidade && estado.cepSacola.uf);
-  const frete = !cepOk ? 0 : (total >= FRETE_GRATIS_A_PARTIR ? 0 : 29.9);
+  const regiao = cepOk && freteGratisRegiao(estado.cepSacola.cep);
+  const frete = !cepOk ? 0 : (regiao || total >= FRETE_GRATIS_A_PARTIR ? 0 : 29.9);
   const promo = descontoDecants();
   const cup = cupomAtivo();
   const desconto = cup ? cup.desconto : 0;
@@ -1679,7 +1747,9 @@ function pintarCarrinho(){
     <div class="total-linha"><span>Subtotal</span><span>${dinheiro(total)}</span></div>
     ${promo ? `<div class="total-linha total-linha--desc"><span>${PROMO_DECANTS.rotulo} (leve 3 / leve 5)</span><span>− ${dinheiro(promo)}</span></div>` : ""}
     ${desconto ? `<div class="total-linha total-linha--desc"><span>Desconto (${cup.code})</span><span>− ${dinheiro(desconto)}</span></div>` : ""}
-    ${cepOk ? `<div class="total-linha total-linha--frete"><span>Frete</span><span>${frete === 0 ? "Grátis" : dinheiro(frete)}</span></div>` : ""}
+    ${cepOk ? (regiao
+      ? `<div class="total-linha total-linha--frete"><span>Frete</span><span class="frete-full"><b>Frete grátis</b><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>FULL</i></span></div>`
+      : `<div class="total-linha total-linha--frete"><span>Frete</span><span>${frete === 0 ? "Grátis" : dinheiro(frete)}</span></div>`) : ""}
     <div class="total"><span>Total</span><b>${dinheiro(totalFinal)}</b></div>
     ${blocoEntrega}
     <button class="btn-ouro cep-sacola__ir" type="button" id="btnPagarOnline" style="width:100%;text-align:center" ${prontoCheckout ? "" : "disabled"}>Ir para o checkout</button>
@@ -1821,7 +1891,7 @@ function cartaoProduto(p, virado = false){
           ${decants.map(d => `<li>
             <span class="produto__decants-ml">${d.ml}</span>
             <span class="produto__decants-preco">${d.antigo ? `<s style="opacity:.55;font-size:.85em;margin-right:4px">${dinheiro(d.antigo)}</s>` : ""}${dinheiro(d.preco)}</span>
-            <button type="button" class="produto__decants-add" data-add-decant="${p.id}" data-decant-idx="${d.i}" aria-label="Adicionar decant ${d.ml} de ${p.nome} à sacola">
+            <button type="button" class="produto__decants-add" data-add-decant="${p.id}" data-decant-idx="${d.i}" aria-label="Adicionar decant ${d.ml} de ${p.nome} ao carrinho">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 4h2.3l2.4 11.2h10.4l2.1-8.2H6"/><circle cx="9" cy="19.3" r="1.4"/><circle cx="16.6" cy="19.3" r="1.4"/></svg>
             </button>
           </li>`).join("")}
@@ -1863,7 +1933,7 @@ function pintarProduto(){
       <p class="modal__parcela">${parcela(preco)} sem juros</p>
       ${PROMO_DECANTS.ativo ? `<p class="modal__promo"><b>${PROMO_DECANTS.rotulo}:</b> leve 3 e o de menor valor sai com 50% OFF · leve 5 e o de menor valor sai de graça</p>` : ""}
       <div class="modal__acoes">
-        <button class="btn-ouro" type="button" data-add="${p.id}">Adicionar à sacola</button>
+        <button class="btn-ouro" type="button" data-add="${p.id}">Adicionar ao carrinho</button>
         <button class="produto__fav ${fav ? "ativo" : ""}" type="button" data-fav="${p.id}"
           style="position:static;width:44px;height:44px;border:1px solid var(--linha);background:var(--branco)"
           aria-label="${fav ? "Remover dos favoritos" : "Salvar nos favoritos"}" aria-pressed="${fav}">
@@ -1874,7 +1944,7 @@ function pintarProduto(){
       <dl class="notas">
         ${Object.entries(p.notas).map(([k,v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join("")}
       </dl>
-      <p class="modal__nota-rodape">Produto 100% original · Envio em até 24h úteis · Frete grátis acima de R$ 500</p>
+      <p class="modal__nota-rodape">Produto 100% original · Envio em até 24h úteis · Frete grátis em Ouro Preto e acima de R$ 500</p>
       <button class="modal__link" type="button" data-copiar-link="${p.id}">
         <svg viewBox="0 0 24 24"><path d="M10 14a5 5 0 007.07 0l3-3a5 5 0 00-7.07-7.07l-1.5 1.5"/><path d="M14 10a5 5 0 00-7.07 0l-3 3a5 5 0 007.07 7.07l1.5-1.5"/></svg>
         Copiar link do produto
@@ -1966,19 +2036,20 @@ function vistaInicio(){
         <div class="hero__vitrine">
           <div class="hero__arco">
             <div class="hero__frascos" id="heroFrascos">${HERO_FRASCOS.map((f,i) => `
-              <a href="${f.link}" class="hero__frasco${i === 0 ? " is-active" : ""}" aria-label="Ver ${f.nome} — ${f.marca}">
+              <a href="${f.link}" class="hero__frasco${i === 0 ? " is-active" : ""}" ${produtoHero(f) ? `data-hero-produto="${produtoHero(f).id}"` : ""} aria-label="Ver detalhes de ${f.nome} — ${f.marca}">
                 <img src="${f.img}" alt="${f.nome} — ${f.marca}" loading="lazy">
               </a>`).join("")}
             </div>
           </div>
           <div class="hero__etiqueta hero__etiqueta--b hero__etiqueta--preco" id="heroPreco"><i>★</i><span><b>Por apenas</b><strong>${precoHero(HERO_FRASCOS[0]) ? dinheiro(precoHero(HERO_FRASCOS[0])) : ""}</strong></span></div>
           <div class="hero__promo" id="heroPromo" aria-live="polite">${HERO_FRASCOS.map((f,i) => `
-            <a href="${f.link}" class="hero__promo-item${i === 0 ? " is-active" : ""}">
+            <div class="hero__promo-item${i === 0 ? " is-active" : ""}" ${produtoHero(f) ? `data-hero-produto="${produtoHero(f).id}" role="link" tabindex="0" aria-label="Ver detalhes de ${f.nome}"` : ""}>
               <span class="hero__promo-tag">Oferta</span>
               <b>${f.nome}</b>
               ${precoHero(f) ? `<span class="hero__promo-preco"><small>por</small> ${dinheiro(precoHero(f))}<em>ou 6x de ${dinheiro(precoHero(f) / 6)}</em></span>` : ""}
               <span class="hero__promo-texto">${f.promo}</span>
-            </a>`).join("")}
+              ${produtoHero(f) ? `<button type="button" class="hero__promo-add" data-hero-add="${produtoHero(f).id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Adicionar ao carrinho</button>` : ""}
+            </div>`).join("")}
           </div>
           <div class="hero__pontos" id="heroPontos">${HERO_FRASCOS.map((f,i) => `
             <button type="button" class="hero__ponto${i === 0 ? " is-active" : ""}" data-index="${i}" aria-label="${f.nome}"></button>`).join("")}
@@ -2565,7 +2636,7 @@ document.addEventListener("click", e => {
   // pagar online: cria a preference no servidor e vai DIRETO para o
   // checkout do Mercado Pago (sem passar pela checkout.html).
   if(alvo.closest("#btnPagarOnline")){
-    if(!estado.carrinho.length){ avisar("Sua sacola está vazia"); return; }
+    if(!estado.carrinho.length){ avisar("Seu carrinho está vazio"); return; }
     if(!entregaDaSacola()) return;
     if(!contatoOk()){ pedirContato("pagar"); return; }
 
@@ -2641,7 +2712,7 @@ document.addEventListener("click", e => {
 
   // finalizar: 1º pede os dados de entrega, depois envia o pedido
   if(alvo.closest("#btnFinalizar")){
-    if(!estado.carrinho.length){ avisar("Sua sacola está vazia"); return; }
+    if(!estado.carrinho.length){ avisar("Seu carrinho está vazio"); return; }
     if(!entregaDaSacola()) return;
     if(!contatoOk()){ pedirContato("zap"); return; }
     const en = estado.entrega;
@@ -2854,12 +2925,13 @@ pintarCarrinho();
 <script>
 /* toque na logo: mostra o nome por alguns segundos */
 (function(){
-  var marca = document.querySelector(".topo .marca"), t;
-  if(!marca) return;
-  marca.addEventListener("click", function(){
-    marca.classList.add("revelada");
-    clearTimeout(t); t = setTimeout(function(){ marca.classList.remove("revelada"); }, 2600);
-  });
+  var marca = document.querySelector(".topo .marca"), caixa = marca && marca.closest(".marca-caixa"), rev = document.getElementById("marcaRevela"), t;
+  if(!marca || !caixa) return;
+  function fechar(){ caixa.classList.remove("revelada"); }
+  function agendar(ms){ clearTimeout(t); t = setTimeout(fechar, ms); }
+  marca.addEventListener("click", function(){ caixa.classList.add("revelada"); agendar(5000); });
+  if(rev){ rev.addEventListener("pointerenter", function(){ clearTimeout(t); }); rev.addEventListener("pointerleave", function(){ agendar(2500); }); }
+  document.addEventListener("click", function(e){ if(!caixa.contains(e.target)) fechar(); });
 })();
 </script>
 </body>

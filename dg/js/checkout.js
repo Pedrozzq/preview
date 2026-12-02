@@ -112,7 +112,12 @@
     /** Mesma regra de api/_lib/frete.js (quem cobra é o servidor; aqui é só exibição). */
     var FRETE_VALOR = 29.9;
     var FRETE_GRATIS_A_PARTIR = 500;
+    function freteGratisRegiao(cep) {   // Ouro Preto e distritos: CEP 35400-000 a 35419-999
+        var n = Number(String(cep || '').replace(/\D/g, ''));
+        return n >= 35400000 && n <= 35419999;
+    }
     function getFrete(items) {
+        if (freteGratisRegiao(getEntrega().cep)) return 0;
         return getSubtotal(items) >= FRETE_GRATIS_A_PARTIR ? 0 : FRETE_VALOR;
     }
 
@@ -136,7 +141,7 @@
         if (!listEl) return;
 
         if (!items.length) {
-            listEl.innerHTML = '<p class="text-brand-gray text-sm">Sua sacola está vazia.</p>';
+            listEl.innerHTML = '<p class="text-brand-gray text-sm">Seu carrinho está vazio.</p>';
         } else {
             var linhas = items.map(function (it) {
                 return '<div class="flex justify-between items-center gap-4 text-sm py-3 border-b border-white/10">' +
@@ -167,7 +172,7 @@
             var frete = getFrete(items);
             linhas += '<div class="flex justify-between items-center gap-4 text-sm ' + (cupom || promo ? 'py-1' : 'pt-3') + '">' +
                     '<span class="text-brand-gray">Frete</span>' +
-                    '<span class="whitespace-nowrap ' + (frete > 0 ? 'text-brand-gray' : 'text-green-400') + '">' + (frete > 0 ? formatBRL(frete) : 'Grátis') + '</span>' +
+                    '<span class="whitespace-nowrap ' + (frete > 0 ? 'text-brand-gray' : 'text-green-400 font-semibold') + '">' + (frete > 0 ? formatBRL(frete) : (freteGratisRegiao(getEntrega().cep) ? 'Frete grátis <i style="font-weight:800">⚡FULL</i>' : 'Grátis')) + '</span>' +
                 '</div>';
             listEl.innerHTML = linhas;
         }
@@ -185,7 +190,7 @@
         if (!entrega || !entrega.nome || !entrega.rua) {
             box.innerHTML = '<p class="text-yellow-300/90 text-xs leading-relaxed">' +
                 '<i class="fa-solid fa-triangle-exclamation mr-1"></i>' +
-                'Endereço de entrega não informado. <a href="index.html" class="underline hover:text-brand-gold">Volte à sacola</a> e preencha os dados de entrega antes de pagar.' +
+                'Endereço de entrega não informado. <a href="index.html" class="underline hover:text-brand-gold">Volte ao carrinho</a> e preencha os dados de entrega antes de pagar.' +
                 '</p>';
             return;
         }
@@ -281,7 +286,7 @@
 
     function iniciarPagamento(items, entrega, cupom) {
         if (!items.length || getSubtotal(items) <= 0) {
-            showStatus('error', 'Sua sacola está vazia. <a class="underline" href="index.html">Volte à loja</a> para montar o pedido.');
+            showStatus('error', 'Seu carrinho está vazio. <a class="underline" href="index.html">Volte à loja</a> para montar o pedido.');
             setPayButton('Sacola vazia', true);
             return;
         }
@@ -329,7 +334,7 @@
         var total = getTotalProdutos(items, cupom);
         if (!items.length || total <= 0) {
             setPayButton('Sacola vazia', true);
-            showStatus('error', 'Sua sacola está vazia. <a class="underline" href="index.html">Volte à loja</a> para montar o pedido.');
+            showStatus('error', 'Seu carrinho está vazio. <a class="underline" href="index.html">Volte à loja</a> para montar o pedido.');
             return;
         }
 

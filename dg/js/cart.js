@@ -131,7 +131,7 @@
         if (!cartItems.length) {
             itemsEl.innerHTML = '<div class="h-full flex flex-col items-center justify-center text-center py-16">' +
                 '<i class="fa-solid fa-bag-shopping text-3xl text-white/10 mb-4"></i>' +
-                '<p class="text-brand-gray text-sm">Sua sacola está vazia.</p>' +
+                '<p class="text-brand-gray text-sm">Seu carrinho está vazio.</p>' +
                 '</div>';
         } else {
             itemsEl.innerHTML = cartItems.map(function (it) {
@@ -213,7 +213,7 @@
         var toast = document.getElementById('cart-toast');
         var text = document.getElementById('cart-toast-text');
         if (!toast || !text) return;
-        text.textContent = name + ' adicionado à sacola';
+        text.textContent = name + ' adicionado ao carrinho';
         toast.classList.remove('opacity-0');
         toast.style.transform = 'translate(-50%, -8px)';
         clearTimeout(toastTimer);

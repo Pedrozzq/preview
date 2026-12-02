@@ -11,7 +11,18 @@
 export const FRETE_VALOR = 29.9;
 export const FRETE_GRATIS_A_PARTIR = 500;
 
-/** @param {number} subtotal valor dos produtos (sem cupom) @returns {number} frete em reais */
-export function calcularFrete(subtotal) {
+/** Ouro Preto e distritos (CEP 35400-000 a 35419-999): frete grátis em qualquer valor. */
+export function freteGratisRegiao(cep) {
+    var n = Number(String(cep || '').replace(/\D/g, ''));
+    return n >= 35400000 && n <= 35419999;
+}
+
+/**
+ * @param {number} subtotal valor dos produtos (sem cupom)
+ * @param {string} [cep] CEP de entrega
+ * @returns {number} frete em reais
+ */
+export function calcularFrete(subtotal, cep) {
+    if (freteGratisRegiao(cep)) return 0;
     return Number(subtotal) >= FRETE_GRATIS_A_PARTIR ? 0 : FRETE_VALOR;
 }
