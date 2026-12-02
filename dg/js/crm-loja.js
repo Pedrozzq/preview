@@ -79,7 +79,14 @@
     if (!palco || r === "politica" || r === "termos") return;
     if (document.querySelector(".produto.virado")) return;   // cliente olhando os decants de um cartão: espera a próxima
     var y = window.scrollY;
-    if (r === "inicio") { palco.innerHTML = vistaInicio(); ligarCarrossel(); ligarHeroFrascos(); }
+    if (r === "inicio") {
+      // "Compre por categoria" já revelado continua visível (sem repetir a animação de entrada)
+      var catVista = !!document.querySelector(".bolhas.visivel");
+      palco.innerHTML = vistaInicio(); ligarCarrossel(); ligarHeroFrascos();
+      if (typeof ligarAssinaturas === "function") ligarAssinaturas();
+      if (catVista) { var sc = document.querySelector(".secao--cats"), gr = sc && sc.querySelector(".bolhas"); if (gr) { sc.classList.add("visivel"); gr.classList.add("visivel"); } }
+      else if (typeof ligarCategorias === "function") ligarCategorias();
+    }
     else if (r === "marcas") palco.innerHTML = vistaMarcas();
     else palco.innerHTML = vistaCatalogo();
     window.scrollTo(0, y);
