@@ -895,6 +895,17 @@ select.pill:hover{filter:brightness(1.15)}
 @keyframes folhaBaixo{from{transform:translateY(100%)}}
 @keyframes folhaBaixoSai{to{transform:translateY(100%)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+/* Destaque do site */
+.dq-lista{display:flex;flex-direction:column;gap:10px}
+.dq-item{display:grid;grid-template-columns:28px 64px 1fr auto;gap:12px;align-items:center;background:var(--card2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.dq-item .n{font-weight:700;color:var(--lime);text-align:center}
+.dq-item img{width:64px;height:64px;object-fit:contain;background:#fff;border-radius:10px}
+.dq-item .nm b{display:block;font-size:14px}.dq-item .nm small{color:var(--mut)}
+.dq-item .nm .in{margin-top:6px;min-height:0;font-size:13px;padding:7px 10px}
+.dq-item .bt{display:flex;gap:6px}
+.dq-add{display:flex;gap:8px;margin-top:14px}.dq-add .in{flex:1}
+.dq-sujo{color:var(--lime);font-size:12px;font-weight:600}
+@media (max-width:640px){.dq-item{grid-template-columns:22px 48px 1fr}.dq-item img{width:48px;height:48px}.dq-item .bt{grid-column:1/-1;justify-content:flex-end}}
 </style>
 </head>
 <body>
@@ -951,6 +962,7 @@ select.pill:hover{filter:brightness(1.15)}
       <div class="nav-grp">Perfumaria</div>
       <a href="#perfumes" data-r="perfumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M10 6v2.2a6 6 0 1 0 4 0V6"/><path d="M8.5 14.5h7"/></svg>Perfumes</a>
       <a href="#decants" data-r="decants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9.5 5h5v15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"/><path d="M9.5 14h5"/><path d="M18 6.5c1.2 1.3 1.8 2.4 1.8 3.3a1.8 1.8 0 1 1-3.6 0c0-.9.6-2 1.8-3.3z"/></svg>Decants</a>
+      <a href="#destaques" data-r="destaques"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="m12 7.5 1.2 2.4 2.6.4-1.9 1.8.5 2.6-2.4-1.3-2.4 1.3.5-2.6-1.9-1.8 2.6-.4z"/><path d="M8 21h8"/></svg>Destaque do site</a>
       <a href="#ofertas" data-r="ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg>Ofertas<span class="badge hidden" id="badgeOferta">no ar</span></a>
       <a href="#cupons" data-r="cupons"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5V6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v2.5a2.5 2.5 0 0 0 0 5V18a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-4.5a2.5 2.5 0 0 0 0-5Z"/><path d="M14.5 5v2M14.5 11v2M14.5 17v2"/><path d="m8 15 3-6"/></svg>Cupons</a>
       <div class="nav-grp">Gestão</div>
@@ -1259,6 +1271,10 @@ const API = DEMO ? demoApi() : {
   async salvarCupom(c, novo) { chk(novo ? await sb.from('cupons').insert(c) : await sb.from('cupons').update({...c, atualizado_em: new Date().toISOString()}).eq('codigo', c.codigo)); },
   async atualizarCupom(codigo, patch) { chk(await sb.from('cupons').update({...patch, atualizado_em: new Date().toISOString()}).eq('codigo', codigo)); },
   async excluirCupom(codigo) { chk(await sb.from('cupons').delete().eq('codigo', codigo)); },
+  // Destaque do site (destaques.sql): perfumes da seção 1 da página inicial. undefined = tabela ainda não existe
+  async destaques() { const r = await sb.from('site_destaques').select('*').order('posicao');
+    if (r.error && /site_destaques/.test(r.error.message)) return undefined; return chk(r); },
+  async salvarDestaques(itens) { chk(await sb.rpc('destaques_salvar', {p_itens: itens})); },
   async waConversas() {
     return chk(await sb.from('wa_conversas').select('*, clientes(id,nome)').order('ultima_msg_em', {ascending: false, nullsFirst: false}).limit(300));
   },
@@ -1422,6 +1438,7 @@ function demoApi() {
   const prDemo = (re, k) => produtos.filter(p => re.test(p.site_id || '')).slice(0, 3).map(p => ({site_id: p.site_id, preco_oferta: Math.round(p.preco * k * 100) / 100}));
   const ofertaItens = [...prDemo(/\|Decant 10 ml$/, .85).map(i => ({...i, oferta_id: ofertas[0].id})), ...prDemo(/\|100 ml$/, .9).map(i => ({...i, oferta_id: ofertas[1].id}))];
   const wait = () => new Promise(r => setTimeout(r, 80));
+  const destaquesDemo = [];
   const cuponsDemo = [
     {codigo: 'PRIME10', tipo: 'percentual', valor: 10, minimo: 0, teto: 150, rotulo: '10% OFF', ativo: true, inicio: null, fim: null, limite_usos: null, um_por_cliente: false, criado_em: new Date(now - 20 * D).toISOString()},
     {codigo: 'PRIME15', tipo: 'percentual', valor: 15, minimo: 500, teto: 300, rotulo: '15% OFF acima de R$ 500', ativo: true, inicio: null, fim: null, limite_usos: null, um_por_cliente: false, criado_em: new Date(now - 20 * D).toISOString()},
@@ -1497,6 +1514,8 @@ function demoApi() {
     async excluirOferta(id) { await wait(); ofertas.splice(ofertas.findIndex(o => o.id === id), 1); },
     async frascos() { await wait(); return fd().map(f => ({...f})); },
     async cupons() { await wait(); return cuponsDemo.map(c => ({...c})); },
+    async destaques() { await wait(); return destaquesDemo.map((d, i) => ({...d, posicao: i + 1})); },
+    async salvarDestaques(itens) { await wait(); destaquesDemo.splice(0, destaquesDemo.length, ...itens.map(d => ({...d}))); },
     async salvarCupom(c, novo) { await wait();
       if (novo) { if (cuponsDemo.some(x => x.codigo === c.codigo)) throw new Error('duplicate key: já existe um cupom com esse código'); cuponsDemo.unshift({...c, criado_em: new Date().toISOString()}); }
       else Object.assign(cuponsDemo.find(x => x.codigo === c.codigo), c); },
@@ -1839,7 +1858,7 @@ function enter(s) {
 // ======================================================================
 //  ROUTER
 // ======================================================================
-const VIEWS = {dashboard: viewDashboard, pedidos: viewPedidos, atendimento: viewAtendimento, whatsapp: viewWhatsapp, mensagens: viewMensagens, clientes: viewClientes, perfumes: viewProdutos, produtos: viewProdutos, decants: viewDecants, compras: viewCompras, margem: viewMargem, prolabore: viewProlabore, ofertas: viewOfertas, cupons: viewCupons, analytics: viewAnalytics};
+const VIEWS = {dashboard: viewDashboard, pedidos: viewPedidos, atendimento: viewAtendimento, whatsapp: viewWhatsapp, mensagens: viewMensagens, clientes: viewClientes, perfumes: viewProdutos, produtos: viewProdutos, decants: viewDecants, compras: viewCompras, margem: viewMargem, prolabore: viewProlabore, ofertas: viewOfertas, destaques: viewDestaques, cupons: viewCupons, analytics: viewAnalytics};
 let current = '';
 async function route(silent) {
   let r = (location.hash.slice(1) || 'dashboard').split('?')[0];
@@ -3868,6 +3887,85 @@ setInterval(() => document.querySelectorAll('[data-cdc]').forEach(el => el.textC
 async function updateOfertaBadge(lista) {
   try { const os = lista || await API.ofertas();
     $('#badgeOferta').classList.toggle('hidden', !os.some(o => situacaoOferta(o)[0] === 'ar')); } catch {}
+}
+
+// ======================================================================
+//  DESTAQUE DO SITE: perfumes que giram na seção 1 da página inicial (destaques.sql)
+// ======================================================================
+const PERF_SITE = (() => { const m = new Map();
+  (window.ZOO_CATALOGO || []).forEach(p => { const id = String(p.id).split('|')[0];
+    if (!m.has(id)) m.set(id, {id, nome: String(p.name || '').replace(/\s*\([^)]*\)\s*$/, ''), marca: p.category || '', img: p.img || ''}); });
+  return m; })();
+const imgSite = src => src ? '../' + String(src).replace(/^\/+/, '') : '';
+
+async function viewDestaques() {
+  const salvos = await API.destaques();
+  if (salvos === undefined) {
+    $('#view').innerHTML = header('Destaque do site', 'Perfumes da primeira seção da página inicial.') + `<div class="card"><h3>Falta criar a tabela do destaque</h3>
+      <p class="small mut">Rode o <b>crm/destaques.sql</b> no Supabase (SQL Editor).</p>
+      <button class="btn pri" id="dqRetry" style="margin-top:12px">Tentar de novo</button></div>`;
+    $('#dqRetry').onclick = () => viewDestaques(); return;
+  }
+  const padrao = () => (window.ZOO_HERO_PADRAO || []).map(d => ({produto_id: d.id, promo: d.promo || ''}));
+  let lista = salvos.length ? salvos.map(d => ({produto_id: d.produto_id, promo: d.promo || ''})) : padrao();
+  let sujo = false;
+  const opcoes = [...PERF_SITE.values()].sort((a, b) => a.nome.localeCompare(b.nome, 'pt-BR'));
+  const rotulo = p => `${p.nome} — ${p.marca}`;
+
+  $('#view').innerHTML = header('Destaque do site',
+    'Perfumes que giram no topo da página inicial, na ordem desta lista. O primeiro é o que aparece primeiro. Ao salvar, o site muda em até 1 minuto.',
+    `<a class="btn ghost" href="../#/" target="_blank" rel="noopener">Ver no site</a><button class="btn" id="dqPadrao">Voltar ao padrão</button><button class="btn pri" id="dqSalvar">Salvar</button>`) + `
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap">
+        <h3 style="margin:0">Na seção 1 do site <span class="mut small" id="dqQtd"></span></h3>
+        <span class="dq-sujo" id="dqSujo"></span>
+      </div>
+      <p class="small mut" style="margin:0 0 14px">${salvos.length ? '' : 'Ainda não salvo no CRM: mostrando a lista padrão do site. '}Até 12 perfumes. O texto de promoção aparece embaixo do preço (em branco = texto automático).</p>
+      <div class="dq-lista" id="dqLista"></div>
+      <div class="dq-add">
+        <input class="in" id="dqBusca" list="dqOpcoes" placeholder="Buscar perfume para adicionar (nome ou marca)" autocomplete="off">
+        <datalist id="dqOpcoes">${opcoes.map(p => `<option value="${esc(rotulo(p))}">`).join('')}</datalist>
+        <button class="btn pri" id="dqAdd">Adicionar</button>
+      </div>
+    </div>`;
+
+  const marcar = v => { sujo = v; $('#dqSujo').textContent = v ? '● Alterações não salvas' : ''; };
+  const pintar = () => {
+    $('#dqQtd').textContent = `· ${lista.length} de 12`;
+    $('#dqLista').innerHTML = lista.length ? lista.map((d, i) => { const p = PERF_SITE.get(d.produto_id);
+      return `<div class="dq-item" data-i="${i}">
+        <span class="n">${i + 1}</span>
+        ${p && p.img ? `<img src="${esc(imgSite(p.img))}" alt="" loading="lazy">` : '<span></span>'}
+        <div class="nm"><b>${esc(p ? p.nome : d.produto_id)}</b><small>${esc(p ? p.marca : 'Perfume não encontrado no site')}</small>
+          <input class="in" data-promo maxlength="200" placeholder="Texto de promoção (opcional)" value="${esc(d.promo)}"></div>
+        <div class="bt"><button class="btn sm ghost" data-sobe title="Subir" ${i ? '' : 'disabled'}>↑</button><button class="btn sm ghost" data-desce title="Descer" ${i < lista.length - 1 ? '' : 'disabled'}>↓</button><button class="btn sm ghost danger" data-tira title="Tirar do destaque">✕</button></div>
+      </div>`; }).join('') : '<div class="empty">Nenhum perfume. Sem nenhum, o site mostra a lista padrão.</div>';
+  };
+  pintar();
+
+  $('#dqLista').addEventListener('input', e => { const r = e.target.closest('.dq-item'); if (!r || !e.target.matches('[data-promo]')) return;
+    lista[+r.dataset.i].promo = e.target.value; marcar(true); });
+  $('#dqLista').addEventListener('click', e => { const b = e.target.closest('button'), r = e.target.closest('.dq-item'); if (!b || !r) return;
+    const i = +r.dataset.i;
+    if (b.matches('[data-sobe]') && i > 0) [lista[i - 1], lista[i]] = [lista[i], lista[i - 1]];
+    else if (b.matches('[data-desce]') && i < lista.length - 1) [lista[i + 1], lista[i]] = [lista[i], lista[i + 1]];
+    else if (b.matches('[data-tira]')) lista.splice(i, 1);
+    else return;
+    marcar(true); pintar(); });
+  const adicionar = () => { const v = $('#dqBusca').value.trim().toLowerCase(); if (!v) return;
+    const p = opcoes.find(o => rotulo(o).toLowerCase() === v) || opcoes.find(o => rotulo(o).toLowerCase().includes(v));
+    if (!p) return toast('Perfume não encontrado no catálogo do site', true);
+    if (lista.some(d => d.produto_id === p.id)) return toast('Esse perfume já está no destaque', true);
+    if (lista.length >= 12) return toast('No máximo 12 perfumes no destaque', true);
+    lista.push({produto_id: p.id, promo: ''}); $('#dqBusca').value = ''; marcar(true); pintar(); };
+  $('#dqAdd').onclick = adicionar;
+  $('#dqBusca').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); adicionar(); } });
+  $('#dqPadrao').onclick = () => { lista = padrao(); marcar(true); pintar(); toast('Lista padrão carregada. Clique em Salvar para valer no site.'); };
+  $('#dqSalvar').onclick = async () => { const btn = $('#dqSalvar'); btn.disabled = true;
+    try { await API.salvarDestaques(lista.map(d => ({produto_id: d.produto_id, promo: String(d.promo || '').trim()})));
+      marcar(false); toast('Destaque salvo · o site atualiza em até 1 minuto'); }
+    catch (er) { toast('Não consegui salvar: ' + er.message, true); }
+    finally { btn.disabled = false; } };
 }
 
 async function viewOfertas() {

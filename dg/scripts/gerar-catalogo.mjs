@@ -53,6 +53,20 @@ const MARCAS_ARABES = listaDoHtml('MARCAS_ARABES');
 const MARCAS_NICHO = listaDoHtml('MARCAS_NICHO');
 const linhaDa = marca => MARCAS_NICHO.includes(marca) ? 'nicho' : MARCAS_ARABES.includes(marca) ? 'arabe' : 'importado';
 
+// Seção 1 do site: perfumes que giram no topo (casados com PRODUTOS pela foto)
+function heroDoHtml() {
+    const i = html.indexOf('const HERO_FRASCOS = [');
+    if (i === -1) return [];
+    const ab = html.indexOf('[', i), fe = html.indexOf('\n];', ab);
+    if (fe === -1) return [];
+    const lista = new Function('return ' + html.slice(ab, fe + 2) + ';')();
+    return lista.map(f => {
+        const p = PRODUTOS.find(x => x.img === f.img);
+        return p ? { id: p.id, promo: f.promo || '' } : null;
+    }).filter(Boolean);
+}
+const heroPadrao = heroDoHtml();
+
 const catalogo = {};
 const crm = [];
 let variantes = 0;
@@ -77,7 +91,7 @@ for (const p of PRODUTOS) {
         // seção do site (masculino, feminino, cosmeticos, bodysplash...), seções extras e linha da marca
         crm.push({ id: chave, name: catalogo[chave].nome, category: p.marca || 'Outros', price: preco,
             secao: p.cat || 'outros', extra: Array.isArray(p.extra) && p.extra.length ? p.extra : undefined,
-            familia: p.familia || undefined, linha: linhaDa(p.marca) });
+            familia: p.familia || undefined, linha: linhaDa(p.marca), img: p.img || undefined });
         variantes++;
     }
 }
@@ -115,6 +129,9 @@ const saidaCrm = `// ===========================================================
 // =====================================================================
 window.ZOO_CATALOGO = ${JSON.stringify(crm.sort((a, b) => a.id.localeCompare(b.id)), null, 1)};
 window.ZOO_PRODUTOS = window.ZOO_CATALOGO;
+// Destaque padrão da seção 1 do site (HERO_FRASCOS do index.html), usado pelo CRM quando
+// a aba "Destaque do site" ainda não foi salva: [{id do produto, promo}]
+window.ZOO_HERO_PADRAO = ${JSON.stringify(heroPadrao, null, 1)};
 `;
 mkdirSync(dirname(DESTINO_CRM), { recursive: true });
 writeFileSync(DESTINO_CRM, saidaCrm, 'utf8');

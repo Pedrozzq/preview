@@ -13,7 +13,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/212-nyc-men-eau-de-toilette.webp"
  },
  {
   "id": "212-sexy-carolina-herrera|Frasco",
@@ -22,7 +23,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/212-sexy-carolina-herrera.webp"
  },
  {
   "id": "212-vip-black-eau-de-parfum|Frasco",
@@ -31,7 +33,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/212-vip-black-eau-de-parfum.webp"
  },
  {
   "id": "212-vip-man|Frasco",
@@ -40,7 +43,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/212-vip-man.webp"
  },
  {
   "id": "212-vip-rose|Frasco",
@@ -49,7 +53,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Frutado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/212-vip-rose.webp"
  },
  {
   "id": "alien-mugler|Frasco",
@@ -58,7 +63,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/alien-mugler.webp"
  },
  {
   "id": "amarige-givenchy|Frasco",
@@ -67,7 +73,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/amarige-givenchy.webp"
  },
  {
   "id": "amber-rouge-orientica|Frasco",
@@ -80,7 +87,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Amadeirado",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/amber-rouge-orientica.webp"
  },
  {
   "id": "ange-ou-demon|Frasco",
@@ -89,7 +97,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/ange-ou-demon.webp"
  },
  {
   "id": "angel-mugler-eau-de-parfum|Frasco",
@@ -98,7 +107,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/angel-mugler-eau-de-parfum.webp"
  },
  {
   "id": "angel-muse-mugler-eau-de-parfum|Frasco",
@@ -107,7 +117,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/angel-muse-mugler-eau-de-parfum.webp"
  },
  {
   "id": "aqua-di-gio-giorgio-armani-edt|Frasco",
@@ -116,7 +127,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aquático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/aqua-di-gio-giorgio-armani-edt.webp"
  },
  {
   "id": "asad-bourbon|Frasco",
@@ -125,7 +137,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/asad-bourbon.webp"
  },
  {
   "id": "asad-lattafa|Frasco",
@@ -134,7 +147,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/asad-lattafa.webp"
  },
  {
   "id": "baccarat-rouge-540|Frasco",
@@ -147,7 +161,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Amadeirado",
-  "linha": "nicho"
+  "linha": "nicho",
+  "img": "img/img/baccarat-rouge-540.webp"
  },
  {
   "id": "bad-boy-ch-eau-de-toilette|Frasco",
@@ -156,7 +171,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/bad-boy-ch-eau-de-toilette.webp"
  },
  {
   "id": "bade-e-al-oud-for-sublime|Frasco",
@@ -169,7 +185,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Frutado",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/bade-e-al-oud-for-sublime.webp"
  },
  {
   "id": "bareeq-al-dhahab-al-wataniah|Frasco",
@@ -178,7 +195,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/bareeq-al-dhahab-al-wataniah.webp"
  },
  {
   "id": "billion-woman-de-paris-elysees|Frasco",
@@ -187,7 +205,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/billion-woman-de-paris-elysees.webp"
  },
  {
   "id": "black-caviar-edt-paris-elysees|Frasco",
@@ -196,7 +215,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/black-caviar-edt-paris-elysees.webp"
  },
  {
   "id": "blue-melody-paris-elysees|Frasco",
@@ -205,7 +225,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/blue-melody-paris-elysees.webp"
  },
  {
   "id": "blue-spirit-paris-elysees|Frasco",
@@ -214,7 +235,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/blue-spirit-paris-elysees.webp"
  },
  {
   "id": "ch-eau-de-toilette|Frasco",
@@ -223,7 +245,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/ch-eau-de-toilette.webp"
  },
  {
   "id": "chance-eau-tendre|Frasco",
@@ -232,7 +255,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Frutado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/chance-eau-tendre.webp"
  },
  {
   "id": "chanel-n-5-eau-de-parfum-vaporizador|Frasco",
@@ -241,7 +265,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/chanel-n-5-eau-de-parfum-vaporizador.webp"
  },
  {
   "id": "chloe-chloe-edp|Frasco",
@@ -250,7 +275,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/chloe-chloe-edp.webp"
  },
  {
   "id": "classique-eau-de-parfum|Frasco",
@@ -259,7 +285,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/classique-eau-de-parfum.webp"
  },
  {
   "id": "classique-eau-de-toillete|Frasco",
@@ -268,7 +295,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/classique-eau-de-toillete.webp"
  },
  {
   "id": "coco-mademoiselle-chanel|Frasco",
@@ -277,7 +305,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/coco-mademoiselle-chanel.webp"
  },
  {
   "id": "cute-la-rive|Frasco",
@@ -286,7 +315,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Frutado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/cute-la-rive.webp"
  },
  {
   "id": "decadence-marc-jacobs|Frasco",
@@ -295,7 +325,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/decadence-marc-jacobs.webp"
  },
  {
   "id": "delina-de-parfums-de-marly|Frasco",
@@ -304,7 +335,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "nicho"
+  "linha": "nicho",
+  "img": "img/img/delina-de-parfums-de-marly.webp"
  },
  {
   "id": "devotion|Frasco",
@@ -313,7 +345,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/devotion.webp"
  },
  {
   "id": "dior-homme-intense|Frasco",
@@ -322,7 +355,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dior-homme-intense.webp"
  },
  {
   "id": "dolce-gabbana-eau-de-toilette-2|Frasco",
@@ -331,7 +365,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dolce-gabbana-eau-de-toilette-2.webp"
  },
  {
   "id": "dolce-gabbana-eau-de-toilette-3|Frasco",
@@ -340,7 +375,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dolce-gabbana-eau-de-toilette-3.webp"
  },
  {
   "id": "dolce-gabbana-eau-de-toilette|Frasco",
@@ -349,7 +385,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dolce-gabbana-eau-de-toilette.webp"
  },
  {
   "id": "dolce-gabbana-light-blue|Frasco",
@@ -358,7 +395,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Cítrico",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dolce-gabbana-light-blue.webp"
  },
  {
   "id": "dolce-gabbana-perfume-dolce-gabbana-the-one-eau-de-parfum|Frasco",
@@ -367,7 +405,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/dolce-gabbana-perfume-dolce-gabbana-the-one-eau-de-parfum.webp"
  },
  {
   "id": "extreme-story-eau-de-toilette|Frasco",
@@ -376,7 +415,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/extreme-story-eau-de-toilette.webp"
  },
  {
   "id": "fakhar-black|Frasco",
@@ -385,7 +425,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/fakhar-black.webp"
  },
  {
   "id": "fakhar-extrait|Frasco",
@@ -394,7 +435,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/fakhar-extrait.webp"
  },
  {
   "id": "fakhar-gold-lattafa-eau-de-parfum|Frasco",
@@ -403,7 +445,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/fakhar-gold-lattafa-eau-de-parfum.webp"
  },
  {
   "id": "fakhar-lattafa|Frasco",
@@ -412,7 +455,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/fakhar-lattafa.webp"
  },
  {
   "id": "fame-couture|Frasco",
@@ -421,7 +465,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/fame-couture.webp"
  },
  {
   "id": "fame-eau-de-parfum-rabanne|Frasco",
@@ -430,7 +475,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/fame-eau-de-parfum-rabanne.webp"
  },
  {
   "id": "fame-paco-rabanne|Frasco",
@@ -439,7 +485,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/fame-paco-rabanne.webp"
  },
  {
   "id": "fantasy-britney-spears|Frasco",
@@ -448,7 +495,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/fantasy-britney-spears.webp"
  },
  {
   "id": "gaultier-divine-eau-de-parfum|Frasco",
@@ -457,7 +505,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/gaultier-divine-eau-de-parfum.webp"
  },
  {
   "id": "gaultier-divine-le-parfum-eau-de-parfum-intense|Frasco",
@@ -466,7 +515,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/gaultier-divine-le-parfum-eau-de-parfum-intense.webp"
  },
  {
   "id": "gentleman-society-eau-de-parfum|Frasco",
@@ -475,7 +525,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/gentleman-society-eau-de-parfum.webp"
  },
  {
   "id": "good-girl-ch|Frasco",
@@ -484,7 +535,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/good-girl-ch.webp"
  },
  {
   "id": "good-girl-cool-girl|Frasco",
@@ -493,7 +545,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/good-girl-cool-girl.webp"
  },
  {
   "id": "her-choice|Frasco",
@@ -502,7 +555,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/her-choice.webp"
  },
  {
   "id": "hugo-boss-bottled-eau-de-toilette|Frasco",
@@ -511,7 +565,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/hugo-boss-bottled-eau-de-toilette.webp"
  },
  {
   "id": "hypnotic-poison|Frasco",
@@ -520,7 +575,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/hypnotic-poison.webp"
  },
  {
   "id": "idole|Frasco",
@@ -529,7 +585,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/idole.webp"
  },
  {
   "id": "invictus-paco-rabanne|Frasco",
@@ -538,7 +595,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aquático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/invictus-paco-rabanne.webp"
  },
  {
   "id": "irrestible-givenchy-eau-de-parfum|Frasco",
@@ -547,7 +605,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/irrestible-givenchy-eau-de-parfum.webp"
  },
  {
   "id": "jadore-dior-eau-de-parfum|Frasco",
@@ -556,7 +615,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/jadore-dior-eau-de-parfum.webp"
  },
  {
   "id": "jean-paul-gaultier-divine-eau-de-parfum|Frasco",
@@ -565,7 +625,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/jean-paul-gaultier-divine-eau-de-parfum.webp"
  },
  {
   "id": "joop-homme|Frasco",
@@ -574,7 +635,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/joop-homme.webp"
  },
  {
   "id": "khamrah-lattafa|Frasco",
@@ -587,7 +649,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/khamrah-lattafa.webp"
  },
  {
   "id": "la-belle-eau-de-parfum-2|Frasco",
@@ -596,7 +659,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-belle-eau-de-parfum-2.webp"
  },
  {
   "id": "la-belle-eau-de-parfum|Frasco",
@@ -605,7 +669,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-belle-eau-de-parfum.webp"
  },
  {
   "id": "la-belle-flower-edition-eau-de-parfum|Frasco",
@@ -614,7 +679,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-belle-flower-edition-eau-de-parfum.webp"
  },
  {
   "id": "la-belle-le-parfum-eau-de-parfum-intense|Frasco",
@@ -623,7 +689,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-belle-le-parfum-eau-de-parfum-intense.webp"
  },
  {
   "id": "la-belle-paradise-garden-eau-de-parfum|Frasco",
@@ -632,7 +699,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-belle-paradise-garden-eau-de-parfum.webp"
  },
  {
   "id": "la-bomba-carolina-herrera|Frasco",
@@ -641,7 +709,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-bomba-carolina-herrera.webp"
  },
  {
   "id": "la-nuit-tresor-eau-de-parfum|Frasco",
@@ -650,7 +719,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-nuit-tresor-eau-de-parfum.webp"
  },
  {
   "id": "la-petite-fleur-blanche-paris-elysees|Frasco",
@@ -659,7 +729,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-petite-fleur-blanche-paris-elysees.webp"
  },
  {
   "id": "la-vie-est-belle-eau-de-parfum-lancome|Frasco",
@@ -668,7 +739,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/la-vie-est-belle-eau-de-parfum-lancome.webp"
  },
  {
   "id": "lady-million|Frasco",
@@ -677,7 +749,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/lady-million.webp"
  },
  {
   "id": "lancome-la-vie-est-belle-elixir-eau-de-parfum|Frasco",
@@ -686,7 +759,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/lancome-la-vie-est-belle-elixir-eau-de-parfum.webp"
  },
  {
   "id": "le-beau-eau-de-toilette|Frasco",
@@ -695,7 +769,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-beau-eau-de-toilette.webp"
  },
  {
   "id": "le-beau-le-parfum-eau-de-parfum-intense|Frasco",
@@ -704,7 +779,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-beau-le-parfum-eau-de-parfum-intense.webp"
  },
  {
   "id": "le-beau-paradise-garden-eau-de-parfum|Frasco",
@@ -713,7 +789,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-beau-paradise-garden-eau-de-parfum.webp"
  },
  {
   "id": "le-male-elixir|Frasco",
@@ -722,7 +799,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-male-elixir.webp"
  },
  {
   "id": "le-male-le-parfum-eau-de-parfum-intense|Frasco",
@@ -731,7 +809,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-male-le-parfum-eau-de-parfum-intense.webp"
  },
  {
   "id": "le-male-pride-jean-paul-gaultier-edicao-limitada-eau-de-toil|Frasco",
@@ -740,7 +819,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-male-pride-jean-paul-gaultier-edicao-limitada-eau-de-toil.webp"
  },
  {
   "id": "le-male|Frasco",
@@ -749,7 +829,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/le-male.webp"
  },
  {
   "id": "libre-yves-saint-laurent|Frasco",
@@ -758,7 +839,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/libre-yves-saint-laurent.webp"
  },
  {
   "id": "linterdit-eau-de-parfum|Frasco",
@@ -767,7 +849,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/linterdit-eau-de-parfum.webp"
  },
  {
   "id": "master-of-essence-eau-de-toilette|Frasco",
@@ -776,7 +859,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/master-of-essence-eau-de-toilette.webp"
  },
  {
   "id": "miss-dior|Frasco",
@@ -785,7 +869,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/miss-dior.webp"
  },
  {
   "id": "musamam-white-intense|Frasco",
@@ -794,7 +879,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/musamam-white-intense.webp"
  },
  {
   "id": "my-way-nectar-eau-de-parfum|Frasco",
@@ -803,7 +889,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/my-way-nectar-eau-de-parfum.webp"
  },
  {
   "id": "my-way|Frasco",
@@ -812,7 +899,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/my-way.webp"
  },
  {
   "id": "night-caviar-for-men-paris-elysees|Frasco",
@@ -821,7 +909,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/night-caviar-for-men-paris-elysees.webp"
  },
  {
   "id": "olympea-paco-rabanne|Frasco",
@@ -830,7 +919,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/olympea-paco-rabanne.webp"
  },
  {
   "id": "olympea-solar|Frasco",
@@ -839,7 +929,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Cítrico",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/olympea-solar.webp"
  },
  {
   "id": "one-million-paco-rabanne|Frasco",
@@ -848,7 +939,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/one-million-paco-rabanne.webp"
  },
  {
   "id": "one-million-parfum|Frasco",
@@ -857,7 +949,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/one-million-parfum.webp"
  },
  {
   "id": "pegasus-parfuns-de-marly|Frasco",
@@ -866,7 +959,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Oriental",
-  "linha": "nicho"
+  "linha": "nicho",
+  "img": "img/img/pegasus-parfuns-de-marly.webp"
  },
  {
   "id": "phantom-rabanne-eau-de-toilette|Frasco",
@@ -875,7 +969,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/phantom-rabanne-eau-de-toilette.webp"
  },
  {
   "id": "poggia-tiziana-terenzi-extrait-de-parfum|Frasco",
@@ -888,7 +983,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Frutado",
-  "linha": "nicho"
+  "linha": "nicho",
+  "img": "img/img/poggia-tiziana-terenzi-extrait-de-parfum.webp"
  },
  {
   "id": "prada-paradoxe|Frasco",
@@ -897,7 +993,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/prada-paradoxe.webp"
  },
  {
   "id": "rouge-royal-marina-de-bourbon-perfume-feminino-eau-de-parfum|Frasco",
@@ -906,7 +1003,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Frutado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/rouge-royal-marina-de-bourbon-perfume-feminino-eau-de-parfum.webp"
  },
  {
   "id": "royal-amber-orientica|Frasco",
@@ -919,7 +1017,8 @@ window.ZOO_CATALOGO = [
    "feminino"
   ],
   "familia": "Oriental",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/royal-amber-orientica.webp"
  },
  {
   "id": "sabah-al-ward-de-al-wataniah|Frasco",
@@ -928,7 +1027,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/sabah-al-ward-de-al-wataniah.webp"
  },
  {
   "id": "sabal-al-ward|Frasco",
@@ -937,7 +1037,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/sabal-al-ward.webp"
  },
  {
   "id": "salvo-maison-a|Frasco",
@@ -946,7 +1047,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/salvo-maison-a.webp"
  },
  {
   "id": "sauvage-elixir|Frasco",
@@ -955,7 +1057,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/sauvage-elixir.webp"
  },
  {
   "id": "sauvage|Frasco",
@@ -964,7 +1067,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Aromático",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/sauvage.webp"
  },
  {
   "id": "scandal-absolu-parfum-concentre|Frasco",
@@ -973,7 +1077,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-absolu-parfum-concentre.webp"
  },
  {
   "id": "scandal-jean-paul-gaultier|Frasco",
@@ -982,7 +1087,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-jean-paul-gaultier.webp"
  },
  {
   "id": "scandal-pour-homme-2|Frasco",
@@ -991,7 +1097,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-pour-homme-2.webp"
  },
  {
   "id": "scandal-pour-homme-absolu-parfum-concentre|Frasco",
@@ -1000,7 +1107,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-pour-homme-absolu-parfum-concentre.webp"
  },
  {
   "id": "scandal-pour-homme-le-parfum-eau-de-parfum-intense|Frasco",
@@ -1009,7 +1117,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-pour-homme-le-parfum-eau-de-parfum-intense.webp"
  },
  {
   "id": "scandal-pour-homme-le-parfum|Frasco",
@@ -1018,7 +1127,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-pour-homme-le-parfum.webp"
  },
  {
   "id": "scandal-pour-homme|Frasco",
@@ -1027,7 +1137,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Amadeirado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/scandal-pour-homme.webp"
  },
  {
   "id": "sexy-woman-paris-elysee|Frasco",
@@ -1036,7 +1147,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/sexy-woman-paris-elysee.webp"
  },
  {
   "id": "ultra-male-eau-de-toilette-intense|Frasco",
@@ -1045,7 +1157,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "masculino",
   "familia": "Doce",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/ultra-male-eau-de-toilette-intense.webp"
  },
  {
   "id": "versace-cristal-noir-2|Frasco",
@@ -1054,7 +1167,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/versace-cristal-noir-2.webp"
  },
  {
   "id": "versace-cristal-noir|Frasco",
@@ -1063,7 +1177,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Oriental",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/versace-cristal-noir.webp"
  },
  {
   "id": "very-good-girl|Frasco",
@@ -1072,7 +1187,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Frutado",
-  "linha": "importado"
+  "linha": "importado",
+  "img": "img/img/very-good-girl.webp"
  },
  {
   "id": "ward-al-gharam-manasik-eau-de-parfum|Frasco",
@@ -1081,7 +1197,8 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Floral",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/ward-al-gharam-manasik-eau-de-parfum.webp"
  },
  {
   "id": "yara-lattafa|Frasco",
@@ -1090,7 +1207,36 @@ window.ZOO_CATALOGO = [
   "price": 300,
   "secao": "feminino",
   "familia": "Doce",
-  "linha": "arabe"
+  "linha": "arabe",
+  "img": "img/img/yara-lattafa.webp"
  }
 ];
 window.ZOO_PRODUTOS = window.ZOO_CATALOGO;
+// Destaque padrão da seção 1 do site (HERO_FRASCOS do index.html), usado pelo CRM quando
+// a aba "Destaque do site" ainda não foi salva: [{id do produto, promo}]
+window.ZOO_HERO_PADRAO = [
+ {
+  "id": "la-vie-est-belle-eau-de-parfum-lancome",
+  "promo": "O doce mais amado do mundo, original — presente certeiro para dezembro."
+ },
+ {
+  "id": "sauvage",
+  "promo": "O masculino nº 1 em vendas, em até 6x sem juros. Só até o fim da promoção."
+ },
+ {
+  "id": "good-girl-ch",
+  "promo": "O salto icônico: elegante de dia, irresistível à noite."
+ },
+ {
+  "id": "khamrah-lattafa",
+  "promo": "O árabe que viralizou: canela, tâmaras e baunilha com fixação de sobra."
+ },
+ {
+  "id": "libre-yves-saint-laurent",
+  "promo": "Lavanda e flor de laranjeira com assinatura YSL, em até 6x sem juros."
+ },
+ {
+  "id": "le-male-elixir",
+  "promo": "O Le Male mais intenso — rastro marcante do começo ao fim da noite."
+ }
+];

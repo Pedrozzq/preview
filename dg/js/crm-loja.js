@@ -96,20 +96,47 @@
       dados = await r.json();
     } catch (e) { return; }
     if (!dados || !Array.isArray(dados.produtos)) return;
+    var dest = await buscarDestaques();
     if (dados.agora) DESVIO = Date.parse(dados.agora) - Date.now();   // acerta o relógio do aparelho
     agendarProxima(dados);
     var ofertas = Array.isArray(dados.ofertas) ? dados.ofertas : [];
-    var nova = JSON.stringify([dados.produtos, ofertas]);
+    var nova = JSON.stringify([dados.produtos, ofertas, dest]);
     if (nova === assinatura) return;
     assinatura = nova;
     OFERTAS = ofertas;
     promoHero();
     aplicar(new Map(dados.produtos.map(function (p) { return [String(p.id), p]; })));
+    aplicarDestaques(dest);
     montarRelampago();
     corrigirSacola();
     repintar();
     pintarCarrinho();
     marcarCartoes();
+  }
+
+  // ---------- DESTAQUE DO SITE (CRM > Destaque do site) ----------
+  // Perfumes que giram na seção 1. Tabela vazia (ou sem resposta) = lista padrão do index.html.
+  var HERO_PADRAO = typeof HERO_FRASCOS !== "undefined" ? HERO_FRASCOS.slice() : null, DEST = [];
+  async function buscarDestaques() {
+    try {
+      var r = await fetch(SUPABASE_URL + "/rest/v1/site_destaques?select=produto_id,promo&order=posicao", {
+        cache: "no-store", headers: { apikey: SUPABASE_KEY }
+      });
+      if (r.ok) { var l = await r.json(); if (Array.isArray(l)) DEST = l; }
+    } catch (e) {}
+    return DEST;   // falhou: mantém o último que veio
+  }
+  function aplicarDestaques(lista) {
+    if (!HERO_PADRAO) return;
+    var novos = (lista || []).map(function (d) {
+      var p = acharProduto(String(d.produto_id));          // fora do site (inativo/esgotado): não entra
+      if (!p) return null;
+      var auto = (p.sub ? p.sub + " original" : "Original") + (p.familia ? ", " + p.familia.toLowerCase() : "") + " — em até 6x sem juros.";
+      return { nome: p.nome, marca: p.marca, img: p.img, link: "#/" + (p.cat || "busca"), promo: escHtml(d.promo || auto) };
+    }).filter(Boolean);
+    if (!novos.length) novos = HERO_PADRAO;
+    HERO_FRASCOS.length = 0;
+    Array.prototype.push.apply(HERO_FRASCOS, novos);
   }
 
   // Contagem regressiva do hero: com oferta no ar, mostra o nome e o fim dela;
@@ -203,7 +230,7 @@
         chip.innerHTML = "<i aria-hidden=\"true\">⚡</i><span data-relampago-fim=\"" + r.fim + "\"></span>";
         var brilho = document.createElement("span"); brilho.className = "relampago-brilho"; brilho.setAttribute("aria-hidden", "true");
         var md = a.querySelector(".produto__midia"); if (md && !md.querySelector(".relampago-brilho")) md.appendChild(brilho);
-        var midia = a.querySelector(".produto__midia"); (midia || a).appendChild(chip);
+        a.appendChild(chip);   // no cartão, centralizado na borda de cima da foto (não tapa o perfume)
       }
     });
     tic();
@@ -294,7 +321,11 @@
       ".produto__fita--relampago{padding:7px 12px!important;background:linear-gradient(135deg,#7d0f0a,#c0392b 50%,#e0452f)!important;border:1px solid rgba(243,213,143,.85);color:#fff6da!important;font-size:13px!important;letter-spacing:.08em!important;box-shadow:0 8px 20px -6px rgba(192,57,43,.9),inset 0 1px 0 rgba(255,255,255,.25)!important;overflow:hidden;animation:relSelo 1.8s ease-in-out infinite}",
       ".produto__fita--relampago::after{content:\"\";position:absolute;top:0;bottom:0;width:45%;left:-70%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);animation:relBotao 2.4s ease-in-out infinite}",
       ".relampago-brilho{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,246,218,.55) 50%,transparent 60%);transform:translateX(-120%);animation:relVarre 3.6s ease-in-out infinite}",
-      ".relampago-chip{position:absolute;left:10px;top:46px;z-index:3;width:max-content;display:inline-flex;align-items:center;gap:6px;padding:5px 10px;background:rgba(10,8,5,.88);border:1px solid rgba(217,179,108,.7);color:#f3d58f;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-variant-numeric:tabular-nums;box-shadow:0 6px 16px -8px rgba(0,0,0,.9)}",
+      // selo "termina em": numa faixa própria acima da foto, centralizado (não tapa o perfume)
+      ".produto--relampago{padding-top:26px}",
+      ".produto--relampago .produto__fita,.produto--relampago .produto__fav{top:36px}",
+      ".carrossel__pista .produto--relampago .produto__fita,.carrossel__pista .produto--relampago .produto__fav{top:33px}",
+      ".relampago-chip{position:absolute;left:50%;top:5px;transform:translateX(-50%);z-index:4;max-width:calc(100% - 12px);width:max-content;white-space:nowrap;display:inline-flex;align-items:center;gap:4px;padding:2px 9px;background:rgba(10,8,5,.9);border:1px solid rgba(217,179,108,.75);border-radius:999px;color:#f3d58f;font-size:9.5px;font-weight:600;letter-spacing:.04em;line-height:1.4;font-variant-numeric:tabular-nums;box-shadow:0 6px 14px -8px rgba(0,0,0,.9);pointer-events:none}",
       ".relampago-chip i{font-style:normal;filter:drop-shadow(0 0 4px rgba(243,213,143,.9));animation:relRaio 2.2s infinite}",
       "@keyframes relEntra{from{clip-path:inset(0 50% 0 50%);opacity:0}to{clip-path:inset(0 0 0 0);opacity:1}}",
       "@keyframes relLinha{to{background-position:-200% 0}}",
