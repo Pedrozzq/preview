@@ -84,8 +84,9 @@ input,select{font:inherit}
 .topo__info svg{width:18px;height:18px;stroke:var(--rosa);fill:none;stroke-width:1.6}
 .marca{display:flex;align-items:center;gap:10px;justify-self:center}
 .marca__dg{width:46px;height:46px;display:grid;place-items:center;border-radius:50%;background:var(--vinho);color:#fffaf0;font-family:var(--serif);font-style:italic;font-weight:600;font-size:19px;letter-spacing:-.02em}
-.marca__logo{height:46px;width:auto;display:block}
-.rodape__monograma{height:.82em;width:auto;display:inline-block;vertical-align:baseline;margin-right:.12em}
+.marca__logo{height:64px;width:auto;display:block;filter:drop-shadow(0 6px 14px rgba(94,69,21,.18));transition:transform .4s cubic-bezier(.2,.7,.2,1),filter .4s}
+.marca:hover .marca__logo{transform:scale(1.05);filter:drop-shadow(0 8px 18px rgba(143,107,35,.32))}
+.rodape__monograma{height:clamp(70px,9vw,120px);width:auto;display:block}
 .marca__nome{display:flex;flex-direction:column;line-height:1}
 .marca__nome b{font-family:var(--serif);font-weight:600;font-size:25px;letter-spacing:-.01em;color:var(--vinho)}
 .marca__nome small{margin-top:4px;font-size:9.5px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:var(--rosa)}
@@ -107,7 +108,7 @@ input,select{font:inherit}
   .topo__info{display:none}
   .hamburguer{display:grid !important}
   .nav{display:none}
-  .marca__dg{width:38px;height:38px;font-size:16px}.marca__logo{height:38px}
+  .marca__dg{width:38px;height:38px;font-size:16px}.marca__logo{height:50px}
   .marca__nome b{font-size:20px;white-space:nowrap}
   .acoes a.acao{display:none}
   .marca__nome small{letter-spacing:.32em}
@@ -217,6 +218,7 @@ input,select{font:inherit}
 .bolha:nth-child(4) .bolha__foto{background:var(--vinho)}
 .bolha:nth-child(5) .bolha__foto{background:#ece3d4}
 .bolha:nth-child(6) .bolha__foto{background:var(--nude-2)}
+.bolha__texto{display:flex;flex-direction:column;align-items:center;gap:12px}
 .bolha__nome{font-family:var(--serif);font-size:18px;font-weight:500;color:var(--vinho)}
 .bolha__sub{margin-top:-8px;font-size:11.5px;color:var(--tinta-fraca)}
 @media(max-width:900px){.bolhas{grid-template-columns:repeat(3,1fr)}}
@@ -390,6 +392,11 @@ input,select{font:inherit}
 .marca-cartao{display:flex;flex-direction:column;align-items:center;gap:10px;padding:26px 14px;border-radius:var(--raio);background:var(--branco);border:1px solid var(--linha);transition:.3s}
 .marca-cartao:hover{transform:translateY(-4px);box-shadow:var(--sombra);border-color:transparent}
 .marca-cartao__inicial{width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:var(--nude);font-family:var(--serif);font-style:italic;font-size:26px;color:var(--vinho)}
+.marca-cartao__logo{width:100%;height:64px;display:grid;place-items:center;margin-bottom:6px}
+.marca-cartao__logo img{max-width:84%;max-height:64px;width:auto;height:auto;object-fit:contain;opacity:.88;transition:opacity .3s,transform .4s cubic-bezier(.2,.7,.2,1)}
+.marca-cartao:hover .marca-cartao__logo img{opacity:1;transform:scale(1.06)}
+.marca-cartao__logo--letra{width:60px;height:60px;border-radius:50%;background:var(--nude);font-family:var(--serif);font-style:italic;font-size:26px;color:var(--vinho)}
+.marca-cartao{padding-top:30px}
 .marca-cartao__nome{font-size:14px;font-weight:700;color:var(--vinho)}
 .marca-cartao__qtd{font-size:12px;color:var(--tinta-fraca)}
 
@@ -601,6 +608,101 @@ input,select{font:inherit}
 .marca__nome b{color:#111}
 .marca__nome small{color:#111}
 
+/* ---------- "Assinaturas DG" — vitrine autoral só no celular ---------- */
+.assin{display:none}
+@media(max-width:760px){
+  .assin{display:block;position:relative;overflow:hidden;margin-top:10px;padding:56px 0 46px;background:radial-gradient(120% 70% at 85% 0%,#3a2c14 0%,#1c160d 55%,#120e08 100%);color:#efe4cf}
+  .assin::before{content:"";position:absolute;inset:14px;border:1px solid rgba(230,198,122,.18);border-radius:22px;pointer-events:none}
+  .assin__cabeca{position:relative;padding:0 30px;margin-bottom:26px}
+  .assin__eyebrow{display:flex;align-items:center;gap:10px;font-size:9.5px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#c9a45a}
+  .assin__eyebrow::before{content:"";width:26px;height:1px;background:currentColor}
+  .assin__titulo{margin:14px 0 0;font-family:var(--serif);font-size:44px;font-weight:400;line-height:.95;letter-spacing:-.03em;color:#f7efe0}
+  .assin__titulo em{display:block;font-style:italic;color:#e6c67a}
+  .assin__texto{margin:14px 0 0;max-width:30ch;font-size:13px;line-height:1.6;color:rgba(239,228,207,.7)}
+  .assin__pista{position:relative;display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 30px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .assin__pista::-webkit-scrollbar{display:none}
+  .assin__item{position:relative;flex:0 0 74%;scroll-snap-align:center;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(180deg,#2a2114,#1a140c);border:1px solid rgba(230,198,122,.22)}
+  .assin__num{position:absolute;top:14px;left:16px;z-index:2;font-family:var(--serif);font-style:italic;font-size:13px;color:#5e4515}
+  .assin__num b{display:block;font-style:normal;font-size:34px;font-weight:400;line-height:1;letter-spacing:-.03em;color:#8f6b23}
+  .assin__marca{position:absolute;top:16px;right:-2px;z-index:2;writing-mode:vertical-rl;font-size:8.5px;font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#8f6b23}
+  .assin__foto{position:relative;aspect-ratio:4/4.3;display:grid;place-items:center;background:radial-gradient(70% 60% at 50% 55%,#fbf5ea 0%,#ebdfcb 60%,#d9c9ae 100%)}
+  .assin__foto img{width:78%;height:78%;object-fit:contain;filter:drop-shadow(0 18px 18px rgba(60,40,10,.28));transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+  .assin__item:active .assin__foto img{transform:scale(.97)}
+  .assin__info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:4px}
+  .assin__familia{font-size:9.5px;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:#c9a45a}
+  .assin__nome{margin:0;font-family:var(--serif);font-size:21px;font-weight:400;line-height:1.1;color:#f7efe0}
+  .assin__base{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding-top:12px;border-top:1px solid rgba(230,198,122,.18)}
+  .assin__preco{font-size:15px;font-weight:700;color:#f7efe0}
+  .assin__acoes{display:flex;gap:6px}
+  .assin__ver{padding:8px 12px;border-radius:999px;border:1px solid rgba(230,198,122,.45);color:#e6c67a;font-size:11.5px;font-weight:700}
+  .assin__comprar{padding:8px 14px;border-radius:999px;background:linear-gradient(135deg,#e6c67a,#a37d2e);color:#1c160d;font-size:11.5px;font-weight:800}
+  .assin__rodape{position:relative;display:flex;align-items:center;justify-content:space-between;padding:18px 30px 0}
+  .assin__barra{flex:1;height:1px;margin-right:16px;background:rgba(230,198,122,.2);position:relative;overflow:hidden}
+  .assin__barra i{position:absolute;left:0;top:0;bottom:0;width:20%;background:#e6c67a;transition:transform .2s linear}
+  .assin__contagem{font-family:var(--serif);font-style:italic;font-size:13px;color:rgba(239,228,207,.7)}
+  .assin__contagem b{font-style:normal;color:#e6c67a}
+}
+
+/* ---------- escrito da logo: aparece ao tocar ---------- */
+.marca{position:relative}
+.marca__revela{position:absolute;top:calc(100% + 8px);left:50%;z-index:80;display:flex;flex-direction:column;align-items:center;gap:5px;padding:10px 18px;white-space:nowrap;border-radius:14px;background:rgba(243,238,231,.96);border:1px solid rgba(143,107,35,.22);box-shadow:0 14px 30px -18px rgba(60,40,10,.45);opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-6px);transition:opacity .35s ease,transform .35s cubic-bezier(.2,.7,.2,1),visibility .35s}
+.marca__revela b{font-family:var(--serif);font-size:17px;font-weight:500;letter-spacing:.01em;color:#111}
+.marca__revela small{font-size:8.5px;font-weight:700;letter-spacing:.42em;text-transform:uppercase;color:#111;opacity:.7}
+.marca.revelada .marca__revela{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* ---------- "Compre por categoria" em destaque no celular ---------- */
+@media(max-width:520px){
+  .secao--cats{position:relative}
+  .secao--cats .secao__titulo em{position:relative;display:inline-block}
+  .secao--cats .secao__titulo em::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;border-radius:2px;background:linear-gradient(90deg,#e6c67a,#8f6b23);transform:scaleX(0);transform-origin:left;transition:transform .9s .3s cubic-bezier(.2,.7,.2,1)}
+  .secao--cats.visivel .secao__titulo em::after{transform:scaleX(1)}
+  .bolhas{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;overflow:visible;padding:0}
+  .bolha{position:relative;overflow:hidden;gap:10px;padding:18px 12px 16px;border-radius:22px;background:linear-gradient(165deg,#f6f0e6 0%,#ebe1d2 100%);border:1px solid rgba(143,107,35,.18);box-shadow:0 14px 28px -22px rgba(60,40,10,.55);
+    opacity:0;transform:translateY(26px) scale(.96);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+  .bolhas.visivel .bolha{opacity:1;transform:none}
+  .bolhas.visivel .bolha:nth-child(2){transition-delay:.08s}
+  .bolhas.visivel .bolha:nth-child(3){transition-delay:.16s}
+  .bolhas.visivel .bolha:nth-child(4){transition-delay:.24s}
+  .bolhas.visivel .bolha:nth-child(5){transition-delay:.32s}
+  .bolhas.visivel .bolha:nth-child(6){transition-delay:.40s}
+  .bolha:active{transform:scale(.97)!important;transition-delay:0s!important}
+  /* primeiro cartão ocupa a linha toda: o destaque da seção */
+  .bolha:first-child{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;gap:18px;padding:18px 20px;text-align:left;background:radial-gradient(120% 120% at 90% 10%,#3a2c14 0%,#1c160d 70%);border-color:rgba(230,198,122,.3)}
+  .bolha:first-child .bolha__foto{width:112px;flex:none}
+  .bolha:first-child .bolha__nome{font-size:24px;color:#f7efe0}
+  .bolha:first-child .bolha__sub{margin-top:-4px;color:rgba(239,228,207,.7)}
+  .bolha:first-child .bolha__texto{display:flex;flex-direction:column;gap:10px}
+  .bolha:first-child::after{color:#1c160d;background:linear-gradient(135deg,#e6c67a,#a37d2e)}
+  /* brilho que atravessa o cartão */
+  .bolha::before{content:"";position:absolute;top:0;bottom:0;left:-60%;width:40%;z-index:3;pointer-events:none;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-18deg);animation:catBrilho 5.5s ease-in-out infinite}
+  .bolha:nth-child(2)::before{animation-delay:.7s}.bolha:nth-child(3)::before{animation-delay:1.4s}
+  .bolha:nth-child(4)::before{animation-delay:2.1s}.bolha:nth-child(5)::before{animation-delay:2.8s}.bolha:nth-child(6)::before{animation-delay:3.5s}
+  .bolha:first-child::before{background:linear-gradient(100deg,transparent,rgba(230,198,122,.25),transparent)}
+  /* seta */
+  .bolha::after{content:"→";position:absolute;right:10px;bottom:10px;width:26px;height:26px;display:grid;place-items:center;border-radius:50%;font-size:13px;color:#f7efe0;background:#8f6b23}
+  /* foto com anel dourado girando e frasco flutuando */
+  .bolha__foto{width:74%;overflow:visible;border:0;box-shadow:inset 0 0 0 1px rgba(143,107,35,.15)}
+  .bolha__foto::after{display:none}
+  .bolha__foto::before{content:"";position:absolute;inset:-5px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 50%,#f1d999 70%,#a37d2e 88%,transparent 100%);
+    -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));mask:radial-gradient(farthest-side,transparent calc(100% - 2px),#000 calc(100% - 1.5px));animation:catGira 4.5s linear infinite}
+  .bolha:nth-child(even) .bolha__foto::before{animation-direction:reverse}
+  .bolha__foto img{border-radius:50%;animation:catFlutua 4s ease-in-out infinite}
+  .bolha:nth-child(2) .bolha__foto img{animation-delay:-1s}.bolha:nth-child(3) .bolha__foto img{animation-delay:-2s}
+  .bolha:nth-child(4) .bolha__foto img{animation-delay:-3s}.bolha:nth-child(5) .bolha__foto img{animation-delay:-1.5s}.bolha:nth-child(6) .bolha__foto img{animation-delay:-2.5s}
+  .bolha__nome{font-size:17px}
+  .bolha:not(:first-child):not(:last-child){padding-bottom:44px}
+  /* último cartão (Marcas) também ocupa a linha toda, em versão clara */
+  .bolha:last-child{grid-column:1 / -1;flex-direction:row;justify-content:flex-start;gap:16px;padding:14px 18px;text-align:left}
+  .bolha:last-child .bolha__foto{width:76px;flex:none}
+  .bolha:last-child .bolha__sub{margin-top:-6px}
+  .bolha:first-child .bolha__texto,.bolha:last-child .bolha__texto{align-items:flex-start}
+  .bolha:hover .bolha__foto{transform:none;box-shadow:inset 0 0 0 1px rgba(143,107,35,.15)}
+}
+@keyframes catGira{to{transform:rotate(360deg)}}
+@keyframes catFlutua{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes catBrilho{0%,70%{left:-60%}100%{left:130%}}
+@media(prefers-reduced-motion:reduce){.bolha,.bolha::before,.bolha__foto::before,.bolha__foto img{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
+
 /* ---------- pré-carregamento ---------- */
 .preload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#efe8de 0%,#dfd7cc 55%,#cfc3b2 100%);transition:opacity .7s ease,visibility .7s ease}
 .preload.sair{opacity:0;visibility:hidden}
@@ -609,7 +711,7 @@ input,select{font:inherit}
 .preload__selo::before{content:"";position:absolute;inset:0;border-radius:50%;border:1px solid rgba(143,107,35,.25)}
 .preload__anel{position:absolute;inset:0;width:100%;height:100%;animation:preGira 1.6s linear infinite}
 .preload__anel circle{fill:none;stroke:url(#preOuro);stroke-width:1.6;stroke-linecap:round;stroke-dasharray:110 300}
-.preload__logo{width:64px;height:auto;opacity:0;transform:scale(.92);animation:preEntra .9s .15s cubic-bezier(.2,.7,.2,1) forwards}
+.preload__logo{width:78px;height:auto;opacity:0;transform:scale(.92);animation:preEntra .9s .15s cubic-bezier(.2,.7,.2,1) forwards}
 .preload__nome{margin:0;font-family:var(--serif);font-size:24px;font-weight:500;letter-spacing:.02em;color:#111;opacity:0;animation:preSobe .8s .45s ease forwards}
 .preload__sub{margin:-14px 0 0;font-size:9.5px;font-weight:700;letter-spacing:.5em;text-transform:uppercase;color:#111;opacity:0;animation:preSobe .8s .6s ease forwards}
 .preload__linha{position:relative;width:120px;height:1px;overflow:hidden;background:rgba(143,107,35,.2)}
@@ -634,8 +736,6 @@ body.carregando-site{overflow:hidden}
       </svg>
       <img class="preload__logo" src="img/logo-dg-marca.png" alt="">
     </div>
-    <p class="preload__nome">DG Cosmetics</p>
-    <p class="preload__sub">Cosmetics and Beauty</p>
     <span class="preload__linha" aria-hidden="true"></span>
   </div>
 </div>
@@ -680,8 +780,8 @@ body.carregando-site{overflow:hidden}
       </p>
 
       <a href="#/inicio" class="marca" aria-label="DG Cosmetics — página inicial">
-        <img class="marca__logo" src="img/logo-dg-marca.png" alt="DG" width="279" height="240">
-        <span class="marca__nome"><b>DG Cosmetics</b><small>Cosmetics and Beauty</small></span>
+        <img class="marca__logo" src="img/logo-dg-marca.png" alt="DG Cosmetics" width="490" height="420">
+        <span class="marca__revela" aria-hidden="true"><b>DG Cosmetics</b><small>Cosmetics and Beauty</small></span>
       </a>
 
       <div class="acoes">
@@ -750,7 +850,7 @@ body.carregando-site{overflow:hidden}
 <footer class="rodape">
   <div class="env">
     <div class="rodape__marca">
-      <p class="rodape__logo"><img src="img/logo-dg-claro-marca.png" alt="DG" class="rodape__monograma"> <em>Cosmetics</em></p>
+      <p class="rodape__logo"><img src="img/logo-dg-claro-marca.png" alt="DG Cosmetics" class="rodape__monograma"></p>
       <p class="rodape__frase">Perfumes importados, árabes e de nicho selecionados para virar a sua assinatura.</p>
     </div>
     <div class="rodape__grade">
@@ -1600,7 +1700,7 @@ function vistaInicio(){
     <div class="marcas-faixa" aria-hidden="true"><div class="marcas-faixa__trilho">${faixaMarcas}${faixaMarcas}</div></div>
   </section>
 
-  <section class="secao" style="padding-top:30px">
+  <section class="secao secao--cats" style="padding-top:30px">
     <div class="env">
       <div class="secao__cabeca">
         <div>
@@ -1609,12 +1709,12 @@ function vistaInicio(){
         </div>
       </div>
       <div class="bolhas">
-        <a class="bolha" href="#/feminino"><span class="bolha__foto"><img src="img/img/la-vie-est-belle-eau-de-parfum-lancome.webp" alt="" loading="lazy"></span><span class="bolha__nome">Feminino</span><span class="bolha__sub">Florais e doces</span></a>
+        <a class="bolha" href="#/feminino"><span class="bolha__foto"><img src="img/img/la-vie-est-belle-eau-de-parfum-lancome.webp" alt="" loading="lazy"></span><span class="bolha__texto"><span class="bolha__nome">Feminino</span><span class="bolha__sub">Florais e doces</span></span></a>
         <a class="bolha" href="#/masculino"><span class="bolha__foto"><img src="img/img/sauvage.webp" alt="" loading="lazy"></span><span class="bolha__nome">Masculino</span><span class="bolha__sub">Amadeirados e frescos</span></a>
         <a class="bolha" href="#/unissex"><span class="bolha__foto"><img src="img/img/baccarat-rouge-540.webp" alt="" loading="lazy"></span><span class="bolha__nome">Unissex</span><span class="bolha__sub">Para todos</span></a>
         <a class="bolha" href="#/feminino?familia=arabes"><span class="bolha__foto"><img src="img/img/yara-lattafa.webp" alt="" loading="lazy"></span><span class="bolha__nome">Árabes</span><span class="bolha__sub">Alta fixação</span></a>
         <a class="bolha" href="#/feminino?familia=Doce"><span class="bolha__foto"><img src="img/img/good-girl-ch.webp" alt="" loading="lazy"></span><span class="bolha__nome">Doces</span><span class="bolha__sub">Gourmand e baunilha</span></a>
-        <a class="bolha" href="#/marcas"><span class="bolha__foto"><img src="img/img/chanel-n-5-eau-de-parfum-vaporizador.webp" alt="" loading="lazy"></span><span class="bolha__nome">Marcas</span><span class="bolha__sub">${marcas.length} casas</span></a>
+        <a class="bolha" href="#/marcas"><span class="bolha__foto"><img src="img/img/chanel-n-5-eau-de-parfum-vaporizador.webp" alt="" loading="lazy"></span><span class="bolha__texto"><span class="bolha__nome">Marcas</span><span class="bolha__sub">${marcas.length} marcas</span></span></a>
       </div>
     </div>
   </section>
@@ -1684,8 +1784,76 @@ function vistaInicio(){
       </div>
       <div class="grade">${catalogo.map(p => cartaoProduto(p)).join("")}</div>
     </div>
+  </section>
+  ${vistaAssinaturas(destaques)}`;
+}
+
+/* vitrine "Assinaturas DG" (só no celular, ao fim da página inicial) */
+const slugMarca = (m) => m.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+
+function vistaAssinaturas(destaques){
+  const lista = destaques.slice(0, 8);
+  if(!lista.length) return "";
+  return `
+  <section class="assin" aria-label="Assinaturas DG — perfumes em destaque">
+    <div class="assin__cabeca">
+      <span class="assin__eyebrow">Seleção da casa</span>
+      <h2 class="assin__titulo">Assinaturas<em>DG</em></h2>
+      <p class="assin__texto">Os perfumes que escolhemos a dedo — e que nossas clientes não largam mais.</p>
+    </div>
+    <div class="assin__pista" id="assinPista">
+      ${lista.map((p, i) => `
+      <article class="assin__item">
+        <span class="assin__num">Nº<b>${String(i + 1).padStart(2, "0")}</b></span>
+        <span class="assin__marca">${p.marca}</span>
+        <div class="assin__foto" data-espiar="${p.id}" role="button" tabindex="0" aria-label="Ver ${p.nome}">
+          <img src="${p.img}" alt="${p.nome}" loading="lazy" draggable="false">
+        </div>
+        <div class="assin__info">
+          <span class="assin__familia">${p.familia || p.sub}</span>
+          <h3 class="assin__nome">${p.nome}</h3>
+          <div class="assin__base">
+            <span class="assin__preco">${dinheiro(p.preco)}</span>
+            <span class="assin__acoes">
+              <button class="assin__ver" type="button" data-espiar="${p.id}">Ver</button>
+              <button class="assin__comprar" type="button" data-comprar="${p.id}">Comprar</button>
+            </span>
+          </div>
+        </div>
+      </article>`).join("")}
+    </div>
+    <div class="assin__rodape">
+      <span class="assin__barra"><i id="assinBarra"></i></span>
+      <span class="assin__contagem"><b id="assinAtual">01</b> / ${String(lista.length).padStart(2, "0")}</span>
+    </div>
   </section>`;
 }
+
+function ligarCategorias(){
+  const sec = document.querySelector(".secao--cats"), grade = sec && sec.querySelector(".bolhas");
+  if(!grade) return;
+  const mostrar = () => { sec.classList.add("visivel"); grade.classList.add("visivel"); };
+  if(!("IntersectionObserver" in window)) return mostrar();
+  const obs = new IntersectionObserver((ents) => { if(ents.some(e => e.isIntersecting)){ mostrar(); obs.disconnect(); } }, { threshold:.15 });
+  obs.observe(grade);
+}
+
+function ligarAssinaturas(){
+  const pista = document.getElementById("assinPista");
+  if(!pista) return;
+  const barra = document.getElementById("assinBarra"), atual = document.getElementById("assinAtual");
+  const itens = pista.children, n = itens.length;
+  barra.style.width = (100 / n) + "%";
+  const mover = () => {
+    const max = pista.scrollWidth - pista.clientWidth || 1;
+    const frac = Math.min(1, Math.max(0, pista.scrollLeft / max));
+    barra.style.transform = `translateX(${frac * (n - 1) * 100}%)`;
+    atual.textContent = String(Math.round(frac * (n - 1)) + 1).padStart(2, "0");
+  };
+  pista.addEventListener("scroll", mover, { passive:true });
+  mover();
+}
+
 
 function vistaCatalogo(){
   const info = CATEGORIAS[estado.rota] || CATEGORIAS.busca;
@@ -1767,7 +1935,7 @@ function vistaMarcas(){
         ${marcas.map(m => {
           const qtd = PRODUTOS.filter(p => p.marca === m).length;
           return `<a class="marca-cartao" href="#/todos?marca=${encodeURIComponent(m)}">
-            <span class="marca-cartao__inicial">${m[0]}</span>
+            <span class="marca-cartao__logo"><img src="img/marcas/${slugMarca(m)}.png" alt="${m}" loading="lazy" onerror="this.parentNode.textContent='${m[0]}';this.parentNode.classList.add('marca-cartao__logo--letra')"></span>
             <span class="marca-cartao__nome">${m}</span>
             <span class="marca-cartao__qtd">${qtd} ${qtd === 1 ? "produto" : "produtos"}</span>
           </a>`;
@@ -1823,7 +1991,7 @@ function navegar(){
     else a.removeAttribute("aria-current");
   });
 
-  if(rota === "inicio"){ ligarCarrossel(); ligarHeroFrascos(); }
+  if(rota === "inicio"){ ligarCarrossel(); ligarHeroFrascos(); ligarAssinaturas(); ligarCategorias(); }
   window.scrollTo({ top:0, behavior:"instant" in window ? "instant" : "auto" });
   fecharTudo();
 
@@ -2325,5 +2493,16 @@ pintarCarrinho();
 <!-- CRM desligado: js/crm-loja.js ainda aponta para o Supabase da Prime Imports.
      Quando a DG Cosmetics tiver o próprio CRM, ajuste o crm-loja.js e descomente a linha abaixo. -->
 <!-- <script src="js/crm-loja.js"></script> -->
+<script>
+/* toque na logo: mostra o nome por alguns segundos */
+(function(){
+  var marca = document.querySelector(".topo .marca"), t;
+  if(!marca) return;
+  marca.addEventListener("click", function(){
+    marca.classList.add("revelada");
+    clearTimeout(t); t = setTimeout(function(){ marca.classList.remove("revelada"); }, 2600);
+  });
+})();
+</script>
 </body>
 </html>
