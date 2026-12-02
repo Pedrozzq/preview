@@ -14,8 +14,8 @@
  */
 import crypto from 'node:crypto';
 
-const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://omfsonnubkmuuqekeoev.supabase.co').replace(/\/+$/, '');
-const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable__Ge0GIv8evSDYcTSINerVA_gmcU7AJN';
+const SUPABASE_URL = (process.env.SUPABASE_URL || 'https://cisykkqmyffekenyrmcn.supabase.co').replace(/\/+$/, '');
+const SUPABASE_KEY = process.env.SUPABASE_ANON_KEY || 'sb_publishable_0zxsQOdWLMU0Z5vN6XEt2A_yWgvoL5w';
 const PROPRIEDADE = String(process.env.GA_PROPERTY_ID || '').replace(/^properties\//, '').trim();
 
 function credenciais() {

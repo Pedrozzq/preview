@@ -96,7 +96,7 @@
 
     // ---- topo: loja + tipo de envio ----
     doc.setTextColor(0); doc.setFont('helvetica', 'bold');
-    linha(doc, txt(loja.nome || 'Prime Perfumes').toUpperCase(), M, y + 5.5, 15, 9, CW - 38);
+    linha(doc, txt(loja.nome || 'DG Cosmetics').toUpperCase(), M, y + 5.5, 15, 9, CW - 38);
     const servico = retirada ? 'RETIRADA NA LOJA' : 'ENVIO NACIONAL';
     doc.setFontSize(8.5);
     const sw = doc.getTextWidth(servico) + 5;
@@ -108,9 +108,12 @@
     doc.setLineWidth(0.5); doc.line(M, y, W - M, y); y += 2.5;
 
     // ---- QR code (PNG só preto e branco, já com a margem branca que o leitor precisa) ----
-    const qr = 21;
-    doc.addImage(qrImg, 'PNG', (W - qr) / 2, y - 1, qr, qr, 'qr-etiqueta', 'NONE');
-    y += 22.5;
+    // sem crm/img/qrcode-etiqueta.png (DG ainda sem QR próprio): a etiqueta sai sem o QR
+    if (qrImg) {
+      const qr = 21;
+      doc.addImage(qrImg, 'PNG', (W - qr) / 2, y - 1, qr, qr, 'qr-etiqueta', 'NONE');
+      y += 22.5;
+    } else y += 4;
     const qtd = (p.pedido_itens || []).reduce((s, i) => s + (+i.quantidade || 0), 0);
     doc.setFont('helvetica', 'bold'); doc.setFontSize(10);
     doc.text(`PEDIDO #${p.numero}${qtd ? `  ·  ${qtd} ${qtd === 1 ? 'UNIDADE' : 'UNIDADES'}` : ''}`, W / 2, y, {align: 'center'});
@@ -167,7 +170,7 @@
     let f = topoRem;
     doc.setLineWidth(0.5); doc.line(M, f, W - M, f); f += 3.6;
     doc.setFont('helvetica', 'normal'); doc.setFontSize(7); doc.text('REMETENTE', M, f); f += 4;
-    doc.setFont('helvetica', 'bold'); linha(doc, txt(loja.nome || 'Prime Perfumes'), M, f, 10); f += 4;
+    doc.setFont('helvetica', 'bold'); linha(doc, txt(loja.nome || 'DG Cosmetics'), M, f, 10); f += 4;
     doc.setFont('helvetica', 'normal');
     const lEnd = txt([loja.endereco, loja.bairro].filter(Boolean).join(' - '));
     const lCid = txt([[loja.cidade, loja.uf].filter(Boolean).join(' - '), loja.cep && 'CEP ' + loja.cep].filter(Boolean).join('  ·  '));
@@ -202,7 +205,7 @@
   window.zooEtiquetas = async (pedidos, loja = {}) => {
     if (!pedidos.length) throw new Error('Nenhum pedido selecionado');
     for (const src of LIBS) await carregar(src);
-    const qrImg = await carregarQR();
+    const qrImg = await carregarQR().catch(() => null);
     const doc = new window.jspdf.jsPDF({unit: 'mm', format: [W, H], orientation: 'portrait'});
     const avisos = [];
     pedidos.forEach((p, i) => {

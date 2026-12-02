@@ -1,7 +1,7 @@
 {
-  "name": "Prime Perfumes · CRM",
-  "short_name": "Prime CRM",
-  "description": "Pedidos, clientes e WhatsApp da Prime Perfumes",
+  "name": "DG Cosmetics · CRM",
+  "short_name": "DG CRM",
+  "description": "Pedidos, clientes e WhatsApp da DG Cosmetics",
   "id": "./",
   "start_url": "./",
   "scope": "./",

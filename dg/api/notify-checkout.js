@@ -21,7 +21,7 @@ import { calcularFrete } from './_lib/frete.js';
 import { catalogoAoVivo } from './_lib/crm.js';
 
 const MAX_ITENS = 50;
-const CAMPOS_ENTREGA = ['nome', 'fone', 'cep', 'rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf'];
+const CAMPOS_ENTREGA = ['nome', 'email', 'fone', 'cep', 'rua', 'numero', 'complemento', 'bairro', 'cidade', 'uf'];
 
 /** Corta strings vindas do navegador para não deixar o e-mail virar depósito de lixo. */
 function texto(valor, limite) {

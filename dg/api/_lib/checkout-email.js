@@ -25,7 +25,7 @@ import { escapeHtml, brl, agoraBR, linhaEndereco } from './order-email.js';
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_TO = 'lojaprimeimportsbr@gmail.com';
-const DEFAULT_FROM = 'Prime Perfumes <onboarding@resend.dev>';
+const DEFAULT_FROM = 'DG Cosmetics <onboarding@resend.dev>';
 const WHATSAPP_BASE = 'https://wa.me/';
 
 /** Deixa só os dígitos e prefixa 55 quando o número vem sem DDI. */
@@ -88,7 +88,8 @@ export function montarEmailCheckout(dados) {
 
     var blocoEntrega = endereco
         ? '<p style="margin:6px 0"><strong>' + escapeHtml(nomeCliente) + '</strong>' +
-          (entrega.fone ? ' · ' + escapeHtml(entrega.fone) : '') + '</p>' +
+          (entrega.fone ? ' · ' + escapeHtml(entrega.fone) : '') +
+          (entrega.email ? ' · ' + escapeHtml(entrega.email) : '') + '</p>' +
           '<p style="margin:6px 0;color:#333">' + escapeHtml(endereco) + '</p>' +
           (linkZap
             ? '<p style="margin:10px 0"><a href="' + escapeHtml(linkZap) + '" style="display:inline-block;background:#128C7E;color:#fff;text-decoration:none;padding:8px 14px;border-radius:3px;font-size:13px">Chamar no WhatsApp</a></p>'
@@ -97,7 +98,7 @@ export function montarEmailCheckout(dados) {
 
     var html =
         '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#111">' +
-        '<div style="background:#0a0a0a;color:#D4AF37;padding:18px 20px;font-size:18px;letter-spacing:2px">PRIME PERFUMES</div>' +
+        '<div style="background:#0a0a0a;color:#D4AF37;padding:18px 20px;font-size:18px;letter-spacing:2px">DG COSMETICS</div>' +
         '<div style="padding:20px;border:1px solid #eee;border-top:none">' +
         '<p style="margin:0 0 4px;font-size:13px;color:#666">' + escapeHtml(agoraBR()) + '</p>' +
         '<h2 style="margin:0 0 4px;font-size:20px">Checkout iniciado</h2>' +
@@ -119,7 +120,7 @@ export function montarEmailCheckout(dados) {
         '</div></div>';
 
     var linhasTexto = [
-        'PRIME PERFUMES — Checkout iniciado (ainda não pago)',
+        'DG COSMETICS — Checkout iniciado (ainda não pago)',
         agoraBR(),
         '',
         'ITENS NA SACOLA',
@@ -136,7 +137,7 @@ export function montarEmailCheckout(dados) {
         'TOTAL: ' + brl(total),
         '',
         'ENTREGA',
-        nomeCliente + (entrega.fone ? ' · ' + entrega.fone : ''),
+        nomeCliente + (entrega.fone ? ' · ' + entrega.fone : '') + (entrega.email ? ' · ' + entrega.email : ''),
         endereco || 'Endereço não informado no checkout.'
     ];
 

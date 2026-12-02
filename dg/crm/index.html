@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Prime Perfumes · CRM</title>
+<title>DG Cosmetics · CRM</title>
 <!-- Aberto como ".../crm" (sem a barra no fim), o navegador procura os arquivos desta pasta
      (etiquetas.js) na raiz do site e não acha. Põe a barra antes de carregar qualquer coisa. -->
 <script>(() => { try {
@@ -22,7 +22,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Prime CRM">
+<meta name="apple-mobile-web-app-title" content="DG CRM">
 <meta name="apple-mobile-web-app-status-bar-style" content="black">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -913,7 +913,7 @@ select.pill:hover{filter:brightness(1.15)}
 <!-- ============ LOGIN ============ -->
 <section id="login" class="hidden">
   <form class="login-card" id="loginForm" autocomplete="on">
-    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="Prime Perfumes"><div><b>PRIME</b><small>PERFUMES</small></div></div>
+    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="DG Cosmetics"><div><b>DG</b><small>COSMETICS</small></div></div>
     <div id="demoLogin" class="demo-tag hidden">● Modo demonstração — qualquer e-mail e senha entram</div>
     <h2>Acesse o painel de clientes e pedidos</h2>
     <label class="f"><span>E-mail</span><input class="in" type="email" name="email" required autocomplete="username"></label>
@@ -926,7 +926,7 @@ select.pill:hover{filter:brightness(1.15)}
 <!-- ============ APP ============ -->
 <div id="app" class="hidden">
   <div class="mob-top">
-    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="Prime Perfumes"><div><b>PRIME</b><small>PERFUMES</small></div></div>
+    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="DG Cosmetics"><div><b>DG</b><small>COSMETICS</small></div></div>
     <div class="mob-acoes">
       <button class="x" id="logoutMob" type="button" aria-label="Sair" title="Sair">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="m16 17 5-5-5-5"/><path d="M21 12H9"/></svg>
@@ -937,7 +937,7 @@ select.pill:hover{filter:brightness(1.15)}
     </div>
   </div>
   <aside class="side">
-    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="Prime Perfumes"><div><b>PRIME</b><small>PERFUMES</small></div></div>
+    <div class="logo"><img class="z" src="img/logo-mark.webp" alt="DG Cosmetics"><div><b>DG</b><small>COSMETICS</small></div></div>
     <button class="cmdk-btn" type="button" id="cmdkBtn" title="Busca rápida"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>Ir para…<kbd>Ctrl K</kbd></button>
     <nav class="nav" id="nav">
       <a href="#dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Visão geral</a>
@@ -1370,8 +1370,8 @@ function demoApi() {
   [[0,'novo','approved',3],[2,'entregue','approved',6],[3,'aguardando_pagamento','checkout',0.2],[6,'aguardando_pagamento','pending',1],
    [7,'recusado','rejected',2],[1,'entregue','approved',12],[4,'novo','approved',1.5]].forEach(([ci, st, pst, dias], k) => {
     const c = clientes[ci], p = {id: uid(), cliente_id: c.id, status: st, tipo_entrega: 'entrega', endereco_entrega: c.endereco,
-      forma_pagamento: pst === 'checkout' ? null : 'pix', troco_para: null, desconto: 0, taxa_entrega: 0, observacoes: 'Mercado Pago PRIME-DEMO' + k,
-      origem: 'site', pagamento_ref: 'PRIME-DEMO' + k, pagamento_status: pst, criado_em: new Date(now - dias * D).toISOString()};
+      forma_pagamento: pst === 'checkout' ? null : 'pix', troco_para: null, desconto: 0, taxa_entrega: 0, observacoes: 'Mercado Pago DG-DEMO' + k,
+      origem: 'site', pagamento_ref: 'DG-DEMO' + k, pagamento_status: pst, criado_em: new Date(now - dias * D).toISOString()};
     [produtos[2], produtos[6]].slice(0, 1 + (k % 2)).forEach(pr =>
       itens.push({id: uid(), pedido_id: p.id, produto_id: pr.id, produto: pr.nome, categoria: pr.categoria, quantidade: 1, preco_unitario: pr.preco}));
     pedidos.push(p);
@@ -1417,7 +1417,7 @@ function demoApi() {
   const ofertas = [
     {id: uid(), titulo: 'Semana dos árabes', subtitulo: 'Decants e frascos Lattafa com desconto.', ativo: true, criado_em: new Date(now - H).toISOString(),
       inicio: new Date(now - 30 * 60e3).toISOString(), fim: new Date(now + 90 * 60e3).toISOString()},
-    {id: uid(), titulo: 'Black Friday Prime', subtitulo: 'Frascos de 100 ml com preço especial.', ativo: true, criado_em: new Date(now - H).toISOString(),
+    {id: uid(), titulo: 'Black Friday DG', subtitulo: 'Frascos de 100 ml com preço especial.', ativo: true, criado_em: new Date(now - H).toISOString(),
       inicio: new Date(now + D).toISOString(), fim: new Date(now + D + 3 * H).toISOString()}];
   const prDemo = (re, k) => produtos.filter(p => re.test(p.site_id || '')).slice(0, 3).map(p => ({site_id: p.site_id, preco_oferta: Math.round(p.preco * k * 100) / 100}));
   const ofertaItens = [...prDemo(/\|Decant 10 ml$/, .85).map(i => ({...i, oferta_id: ofertas[0].id})), ...prDemo(/\|100 ml$/, .9).map(i => ({...i, oferta_id: ofertas[1].id}))];
@@ -1733,7 +1733,7 @@ async function abrirNotificacoes() {
   if (st === 'bloqueado') return modal(`${cab('Notificações bloqueadas')}<div class="db">
     <p style="margin-bottom:10px">As notificações do CRM foram recusadas neste aparelho. Para liberar:</p>
     <ol class="nt-passos">${PUSH.ios
-      ? '<li><span>Abra <b>Ajustes &gt; Notificações &gt; Prime CRM</b>.</span></li><li><span>Ligue <b>Permitir Notificações</b> e volte ao CRM.</span></li>'
+      ? '<li><span>Abra <b>Ajustes &gt; Notificações &gt; DG CRM</b>.</span></li><li><span>Ligue <b>Permitir Notificações</b> e volte ao CRM.</span></li>'
       : '<li><span>Clique no cadeado ao lado do endereço do site.</span></li><li><span>Em <b>Notificações</b>, escolha <b>Permitir</b> e recarregue a página.</span></li>'}</ol></div>${fecha}`, true);
 
   const tipos = st === 'ativo' ? await PUSH.tiposAtuais() : PUSH.TIPOS.map(x => x.k);
@@ -2512,7 +2512,7 @@ let cliBusca = '', cliOrdem = 'nome';
 const ICON_WA = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.6l1.2-1.4-1.9-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-1.9z"/></svg>';
 const waLink = c => {
   const tel = normFone(c.telefone); if (!tel) return '';
-  const msg = `Olá, ${String(c.nome || '').trim().split(/\s+/)[0]}! Aqui é da Prime Perfumes.`;
+  const msg = `Olá, ${String(c.nome || '').trim().split(/\s+/)[0]}! Aqui é da DG Cosmetics.`;
   return `<a class="btn sm wa-btn" href="https://wa.me/${tel}?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener" title="Conversar com ${esc(c.nome)} no WhatsApp">${ICON_WA}WhatsApp</a>`;
 };
 // Aniversário (data_nascimento): dias até o próximo e "dd/mm"
@@ -2596,7 +2596,7 @@ async function openCliente(id) {
         <div><span>Endereço</span><p>${esc([c.endereco, c.bairro, c.cidade].filter(Boolean).join(' · ') || '—')}</p>${c.ponto_referencia ? `<p class="small mut">Ref.: ${esc(c.ponto_referencia)}</p>` : ''}</div>
         <div><span>Aniversário</span><p>${(() => { const a = aniv(c); if (!a) return '—';
           const tel = String(c.telefone || '').replace(/\D/g, ''), nome = String(c.nome || '').trim().split(/\s+/)[0];
-          const txt = `Feliz aniversário, ${nome}! 🎉 A Prime Perfumes preparou um presente para você: fale com a gente e garanta um mimo especial no seu próximo perfume.`;
+          const txt = `Feliz aniversário, ${nome}! 🎉 A DG Cosmetics preparou um presente para você: fale com a gente e garanta um mimo especial no seu próximo perfume.`;
           return `${a.dm} · ${a.dias === 0 ? '<b style="color:var(--lime)">é hoje!</b>' : `faltam ${a.dias} ${a.dias === 1 ? 'dia' : 'dias'}`}${a.dias <= 7 && tel ? ` <a class="btn sm" style="margin-left:6px" href="https://wa.me/${tel}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Mandar parabéns</a>` : ''}`; })()}</p></div>
         <div><span>Preferências</span><p>${(c.tags || []).map(t => `<span class="tag">${esc(t)}</span>`).join(' ') || '<span class="mut small">Nenhuma anotada (Editar → Preferências)</span>'}</p></div>
         <div><span>Perfumes favoritos</span><p>${fav.map(([n, q]) => `${esc(n)} <span class="mut small">(${q})</span>`).join('<br>') || '—'}</p></div>
@@ -2997,7 +2997,7 @@ const cupomSit = (c, usos) => {
   if (c.inicio && Date.parse(c.inicio) > agora) return ['low', 'Agendado'];
   return ['ok', 'Valendo'];
 };
-const gerarCodigo = () => 'PRIME' + Array.from({length: 4}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
+const gerarCodigo = () => 'DG' + Array.from({length: 4}, () => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[Math.floor(Math.random() * 32)]).join('');
 
 // ======================================================================
 //  GOOGLE ANALYTICS (GA4) do site: /api/ga-relatorio lê a Data API com a conta de serviço
@@ -3338,7 +3338,7 @@ async function viewCompras() {
   const fornArr = Object.entries(forn).sort((a, b) => b[1].t - a[1].t);
   const vis = cpFiltro === 'todos' ? lista : lista.filter(c => c.status === cpFiltro);
 
-  $('#view').innerHTML = header('Compras e reposição', 'Perfumes, frascos de decant e embalagens que a Prime precisa comprar no mês, de quem e quanto custa. A lista é a mesma para toda a equipe.',
+  $('#view').innerHTML = header('Compras e reposição', 'Perfumes, frascos de decant e embalagens que a DG precisa comprar no mês, de quem e quanto custa. A lista é a mesma para toda a equipe.',
     `<button class="btn" id="cpCopiar" ${lista.some(c => c.status === 'a_comprar') ? '' : 'disabled'}>Copiar lista</button><button class="btn pri" id="cpNovo">+ Item</button>`) + `
     <div class="cp-top">
       <span class="fat-nav"><button id="cpAnt" aria-label="Mês anterior">‹</button><b>${fatNomeMes(mes)}</b><button id="cpProx" aria-label="Próximo mês">›</button></span>
@@ -3395,7 +3395,7 @@ async function viewCompras() {
   $('#cpCopiar').onclick = () => {
     const pend = lista.filter(c => c.status === 'a_comprar'), g = {};
     pend.forEach(c => (g[c.fornecedor || 'Sem fornecedor'] = g[c.fornecedor || 'Sem fornecedor'] || []).push(c));
-    const txt = [`*Compras Prime Perfumes · ${fatNomeMes(mes)}*`, ...Object.entries(g).map(([f, cs]) =>
+    const txt = [`*Compras DG Cosmetics · ${fatNomeMes(mes)}*`, ...Object.entries(g).map(([f, cs]) =>
       `\n*${f}*\n` + cs.map(c => `• ${cpQtd(c.quantidade)}× ${c.item}${+c.valor_unit ? ` (${brl(c.valor_unit)} un.)` : ''}`).join('\n')),
       `\nTotal: ${brl(pend.reduce((s, c) => s + cpTotal(c), 0))}`].join('\n');
     navigator.clipboard.writeText(txt).then(() => toast('Lista copiada · cole no WhatsApp do fornecedor'), () => toast('Não foi possível copiar', true));
@@ -4164,7 +4164,7 @@ const dadosMsg = (c, p) => {
     p.tipo_entrega === 'retirada' ? '' : fr.valor ? `Frete: ${brl(fr.valor)}` : 'Frete: grátis',
     `*Total: ${brl(total)}*${PAG[p.forma_pagamento] ? ` · ${PAG[p.forma_pagamento]}` : ''}`].filter(Boolean).join('\n');
   return {
-    loja: LOJA.nome || 'Prime Perfumes', nome: primeiroNome(cli.nome || c.nome), valores,
+    loja: LOJA.nome || 'DG Cosmetics', nome: primeiroNome(cli.nome || c.nome), valores,
     ped: p ? ` *#${p.numero}*` : '', total: p ? brl(total) : '', pag: PAG[p?.forma_pagamento] || '',
     itens: (p?.pedido_itens || []).map(i => `• ${i.quantidade}× ${i.produto}`).join('\n'),
     retirada: p?.tipo_entrega === 'retirada',

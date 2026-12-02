@@ -703,6 +703,54 @@ input,select{font:inherit}
 @keyframes catBrilho{0%,70%{left:-60%}100%{left:130%}}
 @media(prefers-reduced-motion:reduce){.bolha,.bolha::before,.bolha__foto::before,.bolha__foto img{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 
+.total-linha--frete{animation:freteSurge .45s ease}
+@keyframes freteSurge{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+.contato-endereco{margin:2px 0 12px;padding:10px 12px;border-radius:12px;background:var(--papel);border:1px solid var(--linha);font-size:12.5px;line-height:1.5;color:var(--tinta-fraca)}
+.contato-endereco b{color:var(--tinta);font-weight:600}
+/* ---------- contagem regressiva + texto da promoção (1ª seção) ---------- */
+.contagem{margin-top:30px;padding-top:22px;border-top:1px solid var(--linha)}
+.contagem__titulo{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--tinta-fraca)}
+.contagem__pulso{width:8px;height:8px;border-radius:50%;background:#c0392b;box-shadow:0 0 0 0 rgba(192,57,43,.5);animation:contPulso 1.6s infinite}
+@keyframes contPulso{0%{box-shadow:0 0 0 0 rgba(192,57,43,.45)}70%{box-shadow:0 0 0 9px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.contagem__blocos{display:flex;align-items:flex-start;gap:8px}
+.contagem__blocos i{padding-top:12px;font-style:normal;font-family:var(--serif);font-size:22px;color:var(--vinho-2);opacity:.6}
+.contagem__bloco{min-width:62px;padding:10px 8px 8px;border-radius:14px;text-align:center;background:linear-gradient(170deg,#2a2114,#14100a);box-shadow:0 12px 22px -16px rgba(30,20,5,.8),inset 0 1px 0 rgba(230,198,122,.25)}
+.contagem__bloco b{display:block;font-family:var(--serif);font-size:28px;font-weight:500;line-height:1;color:#f1d999;font-variant-numeric:tabular-nums}
+.contagem__bloco b.vira{animation:contVira .45s cubic-bezier(.2,.7,.2,1)}
+@keyframes contVira{from{opacity:.2;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.contagem__bloco span{display:block;margin-top:5px;font-size:9.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(241,217,153,.65)}
+.contagem--fim .contagem__pulso{background:var(--tinta-fraca);animation:none}
+.hero__promo{position:relative;display:grid;margin-top:16px}
+.hero__etiqueta--b{bottom:auto;top:52%}
+.hero__promo-item{grid-area:1/1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:12px 16px;text-align:center;border-radius:16px;background:rgba(255,253,248,.7);border:1px solid var(--linha);opacity:0;transform:translateY(6px);transition:opacity .5s ease,transform .5s ease;pointer-events:none}
+.hero__promo-item.is-active{opacity:1;transform:none;pointer-events:auto}
+.hero__promo-tag{padding:3px 10px;border-radius:999px;background:linear-gradient(135deg,#e6c67a,#a37d2e);color:#1c160d;font-size:9.5px;font-weight:800;letter-spacing:.2em;text-transform:uppercase}
+.hero__promo-item b{font-family:var(--serif);font-size:17px;font-weight:500;color:var(--vinho-3)}
+.hero__promo-texto{font-size:12.5px;line-height:1.5;color:var(--tinta-fraca)}
+.hero__promo-preco{display:flex;flex-direction:column;align-items:center;margin:2px 0 4px;font-family:var(--serif);font-size:32px;font-weight:600;line-height:1;letter-spacing:-.02em;color:var(--vinho)}
+.hero__promo-preco small{font-family:var(--sans,inherit);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-fraca);margin-bottom:2px}
+.hero__promo-preco em{margin-top:4px;font-family:Manrope,sans-serif;font-style:normal;font-size:11.5px;font-weight:600;letter-spacing:0;color:var(--tinta-fraca)}
+.hero__etiqueta--preco strong{display:block;font-size:15px;font-weight:800;color:var(--tinta)}
+.hero__etiqueta--preco.pula{animation:etqPula .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes etqPula{0%{transform:scale(.9);opacity:.4}100%{transform:none;opacity:1}}
+@media(max-width:980px){.contagem__titulo,.contagem__blocos{justify-content:center}}
+@media(max-width:400px){.contagem__bloco{min-width:54px;padding:8px 6px 7px}.contagem__bloco b{font-size:23px}.contagem__blocos{gap:5px}}
+@media(prefers-reduced-motion:reduce){.contagem__pulso,.contagem__bloco b.vira{animation:none}}
+
+/* ---------- CEP na sacola ---------- */
+.cep-sacola{margin:14px 0 12px}
+.cep-sacola__rotulo{display:block;margin-bottom:6px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--tinta-fraca)}
+.cep-sacola .campo{margin:0}
+.cep-sacola__cep{letter-spacing:.08em}
+.cep-sacola__aviso{margin:6px 0 0;font-size:12px;color:#b3261e}
+.cep-sacola__aviso:empty{display:none}
+.cep-sacola__endereco{display:grid;gap:8px;max-height:0;overflow:hidden;opacity:0;transition:max-height .45s ease,opacity .35s ease,margin .35s}
+.cep-sacola__endereco.aberto{max-height:320px;opacity:1;margin-top:10px}
+.cep-sacola__endereco .campo-linha{display:grid;grid-template-columns:1fr 1.6fr;gap:8px}
+.cep-sacola__linha{margin:0;padding:10px 12px;border-radius:12px;background:var(--papel);border:1px solid var(--linha);font-size:12.5px;line-height:1.5;color:var(--tinta)}
+.cep-sacola__ir[disabled]{opacity:.45;cursor:not-allowed;filter:grayscale(.3)}
+.cep-sacola__zap{display:block;width:100%;margin-top:10px;font-size:12px;font-weight:600;color:var(--tinta-fraca);text-decoration:underline;text-underline-offset:3px}
+
 /* ---------- pré-carregamento ---------- */
 .preload{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:radial-gradient(120% 90% at 50% 40%,#efe8de 0%,#dfd7cc 55%,#cfc3b2 100%);transition:opacity .7s ease,visibility .7s ease}
 .preload.sair{opacity:0;visibility:hidden}
@@ -864,7 +912,7 @@ body.carregando-site{overflow:hidden}
         <p class="aviso-form" id="avisoEmail" role="status"></p>
         <div class="sociais">
           <a class="social" href="https://www.instagram.com/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".6" fill="currentColor"/></svg></a>
-          <a class="social" href="https://wa.me/5500000000000" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.3 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/></svg></a>
+          <a class="social" href="https://wa.me/5531997834370" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.3 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/></svg></a>
         </div>
       </div>
       <div>
@@ -889,7 +937,7 @@ body.carregando-site{overflow:hidden}
       <div>
         <h3 class="rodape__titulo">Atendimento</h3>
         <div class="contato">
-          <a href="https://wa.me/5500000000000" target="_blank" rel="noopener">(00) 00000-0000</a>
+          <a href="https://wa.me/5531997834370" target="_blank" rel="noopener">(31) 99783-4370</a>
           <a href="mailto:contato@dgcosmetics.com.br">contato@dgcosmetics.com.br</a>
           <span>Seg. a sex., 9h às 18h</span>
         </div>
@@ -905,7 +953,7 @@ body.carregando-site{overflow:hidden}
   </div>
 </footer>
 
-<a class="zap" href="https://wa.me/5500000000000?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+<a class="zap" href="https://wa.me/5531997834370?text=Ol%C3%A1!%20Quero%20mais%20informa%C3%A7%C3%B5es%20sobre%20os%20produtos." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
   <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.3 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/><path d="M8.6 9.2c.3-.7.6-.7.9-.7h.6c.2 0 .5 0 .7.6l.7 1.7c.1.3 0 .5-.1.7l-.4.4c-.1.2-.2.3 0 .6.5.8 1.3 1.5 2.1 1.9.3.1.4.1.6-.1l.5-.5c.2-.2.4-.2.6-.1l1.6.8c.3.1.4.3.4.5 0 .5-.4 1.4-1.6 1.5-1.5.1-3.4-1-4.7-2.3-1.2-1.3-2.2-3-2.1-4.3 0-.3.1-.5.2-.7z"/></svg>
 </a>
 
@@ -976,6 +1024,22 @@ body.carregando-site{overflow:hidden}
       </div>
       <button class="btn-ouro" type="submit" style="width:100%;text-align:center">Salvar e voltar à sacola</button>
       <p class="aviso-form" id="avisoEntrega" role="status"></p>
+    </form>
+  </div>
+</div>
+
+<div class="modal" id="modalContato" role="dialog" aria-modal="true" aria-label="Seus dados">
+  <div class="modal__painel simples" style="display:block">
+    <button class="modal__fechar" data-fechar aria-label="Fechar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <h2>Quase lá</h2>
+    <p>Seus dados para confirmarmos e acompanharmos o pedido.</p>
+    <form id="formContato" novalidate>
+      <input class="campo" name="nome" placeholder="Nome completo" autocomplete="name" required>
+      <input class="campo" name="email" type="email" placeholder="E-mail" autocomplete="email" inputmode="email" spellcheck="false" required>
+      <input class="campo" name="fone" placeholder="WhatsApp com DDD" autocomplete="tel" inputmode="tel" maxlength="15" required>
+      <p class="contato-endereco" id="contatoEndereco"></p>
+      <button class="btn-ouro" type="submit" id="btnContatoIr" style="width:100%;text-align:center">Continuar para o pagamento</button>
+      <p class="aviso-form" id="avisoContato" role="status"></p>
     </form>
   </div>
 </div>
@@ -1142,13 +1206,28 @@ const menorDecant = p => Math.min(...p.tamanhos.filter(t => t.ml.startsWith("Dec
 
 
 const HERO_FRASCOS = [
-  { nome:"Lancôme La Vie Est Belle", marca:"Lancôme",           img:"img/img/la-vie-est-belle-eau-de-parfum-lancome.webp", link:"#/feminino" },
-  { nome:"Dior Sauvage",             marca:"Dior",              img:"img/img/sauvage.webp",               link:"#/masculino" },
-  { nome:"Carolina Herrera Good Girl", marca:"Carolina Herrera", img:"img/img/good-girl-ch.webp",          link:"#/feminino" },
-  { nome:"Lattafa Khamrah",          marca:"Lattafa",           img:"img/img/khamrah-lattafa.webp",       link:"#/unissex" },
-  { nome:"Yves Saint Laurent Libre", marca:"Yves Saint Laurent", img:"img/img/libre-yves-saint-laurent.webp", link:"#/feminino" },
-  { nome:"Jean Paul Gaultier Le Male Elixir", marca:"Jean Paul Gaultier", img:"img/img/le-male-elixir.webp", link:"#/masculino" }
+  { nome:"Lancôme La Vie Est Belle", marca:"Lancôme",           img:"img/img/la-vie-est-belle-eau-de-parfum-lancome.webp", link:"#/feminino",
+    promo:"O doce mais amado do mundo, original — presente certeiro para dezembro." },
+  { nome:"Dior Sauvage",             marca:"Dior",              img:"img/img/sauvage.webp",               link:"#/masculino",
+    promo:"O masculino nº 1 em vendas, em até 6x sem juros. Só até o fim da promoção." },
+  { nome:"Carolina Herrera Good Girl", marca:"Carolina Herrera", img:"img/img/good-girl-ch.webp",          link:"#/feminino",
+    promo:"O salto icônico: elegante de dia, irresistível à noite." },
+  { nome:"Lattafa Khamrah",          marca:"Lattafa",           img:"img/img/khamrah-lattafa.webp",       link:"#/unissex",
+    promo:"O árabe que viralizou: canela, tâmaras e baunilha com fixação de sobra." },
+  { nome:"Yves Saint Laurent Libre", marca:"Yves Saint Laurent", img:"img/img/libre-yves-saint-laurent.webp", link:"#/feminino",
+    promo:"Lavanda e flor de laranjeira com assinatura YSL, em até 6x sem juros." },
+  { nome:"Jean Paul Gaultier Le Male Elixir", marca:"Jean Paul Gaultier", img:"img/img/le-male-elixir.webp", link:"#/masculino",
+    promo:"O Le Male mais intenso — rastro marcante do começo ao fim da noite." }
 ];
+
+/* preço de cada frasco da 1ª seção: o mesmo do catálogo (PRODUTOS) */
+const precoHero = (f) => { const p = PRODUTOS.find(x => x.img === f.img); return p ? p.preco : null; };
+
+/* fim da promoção (contagem regressiva da primeira seção) — horário de Brasília */
+// Promoção padrão do hero. Com uma oferta relâmpago no ar no CRM (aba Ofertas),
+// o js/crm-loja.js troca o nome e o fim da contagem pelos da oferta.
+let PROMO_FIM = new Date("2026-12-09T23:59:59-03:00");
+let PROMO_NOME = "Promoção de Dezembro";
 
 const CATEGORIAS = {
   masculino:{ nome:"Masculino", frase:"Força. Confiança. Presença.",
@@ -1193,7 +1272,10 @@ const semAcento = s => s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLower
 /* ============================================================
    3. AVISOS FLUTUANTES
    ============================================================ */
-function avisar(msg){
+function avisar(msg, mesmoComSacola = false){
+  // com a sacola aberta, não mostra notificação (só erros de pagamento)
+  const sacola = document.getElementById("gavetaCarrinho");
+  if(!mesmoComSacola && sacola && sacola.classList.contains("aberta")) return;
   const el = document.createElement("div");
   el.className = "toast";
   el.innerHTML = `<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg><span></span>`;
@@ -1436,7 +1518,8 @@ function pintarCarrinho(){
   corpo.innerHTML = itensHtml;   // sacola enxuta: só os itens (sem barra de frete grátis nem sugestões)
 
   const total = totalSacola();
-  const frete = total >= FRETE_GRATIS_A_PARTIR ? 0 : 29.9;
+  const cepOk = !!(estado.cepSacola && estado.cepSacola.cidade && estado.cepSacola.uf);
+  const frete = !cepOk ? 0 : (total >= FRETE_GRATIS_A_PARTIR ? 0 : 29.9);
   const promo = descontoDecants();
   const cup = cupomAtivo();
   const desconto = cup ? cup.desconto : 0;
@@ -1465,25 +1548,126 @@ function pintarCarrinho(){
     </div>`;
   const cupomAviso = estado.cupomAviso ? `<p class="cupom__aviso ${estado.cupomAviso.tipo}">${estado.cupomAviso.texto}</p>` : "";
 
-  const en = estado.entrega;
-  const temEntrega = en && en.nome;
-  const blocoEntrega = temEntrega ? `
-    <div class="entrega-resumo">
-      <div class="entrega-resumo__topo"><span>Entregar em</span><button type="button" id="btnEditarEntrega">Editar</button></div>
-      <p>${en.nome} · ${en.fone}<br>${en.rua}, ${en.numero}${en.complemento ? " — " + en.complemento : ""}<br>${en.bairro} · ${en.cidade}/${(en.uf||"").toUpperCase()} · CEP ${en.cep}</p>
-    </div>` : "";
+  const cs = estado.cepSacola || (estado.cepSacola = Object.assign({}, estado.entrega || {}));
+  const achou = !!(cs.cidade && cs.uf);
+  const esc = (v) => String(v || "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+  const blocoEntrega = `
+    <div class="cep-sacola">
+      <label class="cep-sacola__rotulo" for="sacolaCep">Entrega</label>
+      <input class="campo cep-sacola__cep" id="sacolaCep" placeholder="Digite seu CEP" inputmode="numeric" autocomplete="postal-code" maxlength="9" value="${esc(cs.cep)}">
+      <p class="cep-sacola__aviso" id="sacolaCepAviso" role="status">${cs.erro ? esc(cs.erro) : ""}</p>
+      <div class="cep-sacola__endereco ${achou ? "aberto" : ""}" id="sacolaEndereco">
+        ${achou ? `
+        ${cs.ruaAuto ? `<p class="cep-sacola__linha"><b>${esc(cs.rua)}</b><br>${esc(cs.bairro)}${cs.bairro ? " · " : ""}${esc(cs.cidade)}/${esc((cs.uf || "").toUpperCase())}</p>`
+          : `<input class="campo" id="sacolaRua" placeholder="Rua / logradouro" value="${esc(cs.rua)}">
+             <input class="campo" id="sacolaBairro" placeholder="Bairro" value="${esc(cs.bairro)}">
+             <p class="cep-sacola__linha">${esc(cs.cidade)}/${esc((cs.uf || "").toUpperCase())}</p>`}
+        <div class="campo-linha">
+          <input class="campo" id="sacolaNumero" placeholder="Número" inputmode="numeric" autocomplete="address-line2" value="${esc(cs.numero)}">
+          <input class="campo" id="sacolaCompl" placeholder="Complemento (opcional)" value="${esc(cs.complemento)}">
+        </div>` : ""}
+      </div>
+    </div>`;
+  const prontoCheckout = achou && cs.numero && cs.rua;
   pe.innerHTML = `
     <div class="total-linha"><span>Subtotal</span><span>${dinheiro(total)}</span></div>
     ${promo ? `<div class="total-linha total-linha--desc"><span>${PROMO_DECANTS.rotulo} (leve 3 / leve 5)</span><span>− ${dinheiro(promo)}</span></div>` : ""}
     ${desconto ? `<div class="total-linha total-linha--desc"><span>Desconto (${cup.code})</span><span>− ${dinheiro(desconto)}</span></div>` : ""}
-    <div class="total-linha"><span>Frete</span><span>${frete === 0 ? "Grátis" : dinheiro(frete)}</span></div>
+    ${cepOk ? `<div class="total-linha total-linha--frete"><span>Frete</span><span>${frete === 0 ? "Grátis" : dinheiro(frete)}</span></div>` : ""}
     <div class="total"><span>Total</span><b>${dinheiro(totalFinal)}</b></div>
     ${blocoEntrega}
-    ${temEntrega
-      ? `<button class="btn-ouro" type="button" id="btnPagarOnline" style="width:100%;text-align:center">Pagar com Cartão ou Pix</button>
-         <button class="btn-vazado" type="button" id="btnFinalizar" style="width:100%;text-align:center;margin-top:8px">Enviar pedido pelo WhatsApp</button>`
-      : `<button class="btn-ouro" type="button" id="btnFinalizar" style="width:100%;text-align:center">Finalizar compra</button>`
-    }`;
+    <button class="btn-ouro cep-sacola__ir" type="button" id="btnPagarOnline" style="width:100%;text-align:center" ${prontoCheckout ? "" : "disabled"}>Ir para o checkout</button>
+    ${prontoCheckout ? `<button class="cep-sacola__zap" type="button" id="btnFinalizar">ou envie o pedido pelo WhatsApp</button>` : ""}`;
+  ligarCepSacola();
+}
+
+/* CEP na sacola: busca o endereço (ViaCEP) e pede só o número */
+function ligarCepSacola(){
+  const cs = estado.cepSacola;
+  const cep = document.getElementById("sacolaCep");
+  if(!cep) return;
+  const btn = document.getElementById("btnPagarOnline");
+  const atualizarBotao = () => {
+    const ok = cs.cidade && cs.uf && cs.rua && cs.numero;
+    if(btn) btn.disabled = !ok;
+    const zap = document.getElementById("btnFinalizar");
+    if(ok && !zap && btn) btn.insertAdjacentHTML("afterend", `<button class="cep-sacola__zap" type="button" id="btnFinalizar">ou envie o pedido pelo WhatsApp</button>`);
+    if(!ok && zap) zap.remove();
+  };
+  const ligar = (id, chave) => {
+    const el = document.getElementById(id);
+    if(el) el.addEventListener("input", () => { cs[chave] = el.value.trim(); atualizarBotao(); });
+  };
+  ligar("sacolaNumero", "numero"); ligar("sacolaCompl", "complemento");
+  ligar("sacolaRua", "rua"); ligar("sacolaBairro", "bairro");
+
+  cep.addEventListener("input", async () => {
+    const d = cep.value.replace(/\D/g, "").slice(0, 8);
+    cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
+    if(d.length < 8){
+      if(cs.cidade || cs.erro){
+        Object.assign(cs, { cep: cep.value, cidade:"", uf:"", rua:"", bairro:"", ruaAuto:false, erro:"" });
+        pintarCarrinho();
+        const novo = document.getElementById("sacolaCep");
+        if(novo){ novo.focus(); novo.setSelectionRange(novo.value.length, novo.value.length); }
+      }
+      return;
+    }
+    if(d === (cs.cep || "").replace(/\D/g, "") && cs.cidade) return;
+    const aviso = document.getElementById("sacolaCepAviso");
+    cep.classList.add("carregando"); aviso.textContent = "";
+    try {
+      const r = await fetch(`https://viacep.com.br/ws/${d}/json/`);
+      const dados = await r.json();
+      if(dados.erro){ cs.erro = "CEP não encontrado. Confira o número."; cs.cidade = ""; }
+      else Object.assign(cs, { cep: cep.value, rua: dados.logradouro || "", bairro: dados.bairro || "",
+        cidade: dados.localidade || "", uf: dados.uf || "", ruaAuto: !!dados.logradouro, erro: "" });
+    } catch(err){ cs.erro = "Não foi possível buscar o CEP agora. Tente de novo."; }
+    cep.classList.remove("carregando");
+    cs.cep = cep.value;
+    pintarCarrinho();
+    const num = document.getElementById(cs.ruaAuto ? "sacolaNumero" : "sacolaRua");
+    if(num) num.focus();
+  });
+  atualizarBotao();
+}
+
+/* nome + WhatsApp do cliente: pedidos antes de ir ao pagamento */
+const soDigitos = (v) => String(v || "").replace(/\D/g, "");
+const emailValido = (v) => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(v || "").trim());
+function contatoOk(){
+  const e = estado.entrega || {};
+  return !!(e.nome && e.nome.trim().length >= 3 && emailValido(e.email) && soDigitos(e.fone).length >= 10);
+}
+function pedirContato(acao){
+  estado.acaoAposContato = acao;
+  const f = document.getElementById("formContato");
+  const e = estado.entrega || {};
+  f.elements.nome.value = e.nome || "";
+  f.elements.email.value = e.email || "";
+  f.elements.fone.value = e.fone || "";
+  document.getElementById("btnContatoIr").textContent = acao === "zap" ? "Enviar pedido pelo WhatsApp" : "Continuar para o pagamento";
+  document.getElementById("contatoEndereco").innerHTML = `Entrega em <b>${e.rua}, ${e.numero}${e.complemento ? " — " + e.complemento : ""}</b> · ${e.bairro ? e.bairro + " · " : ""}${e.cidade}/${(e.uf || "").toUpperCase()}`;
+  const aviso = document.getElementById("avisoContato");
+  aviso.textContent = ""; aviso.className = "aviso-form";
+  fecharTudo();
+  abrirSobreposicao("modalContato");
+  setTimeout(() => (!e.nome ? f.elements.nome : !emailValido(e.email) ? f.elements.email : f.elements.fone).focus(), 60);
+}
+
+/* endereço da sacola -> dados de entrega do pedido */
+function entregaDaSacola(){
+  const cs = estado.cepSacola || {};
+  if(!(cs.cidade && cs.uf && cs.rua && cs.numero)){
+    const alvo = document.getElementById(cs.cidade ? (cs.rua ? "sacolaNumero" : "sacolaRua") : "sacolaCep");
+    if(alvo) alvo.focus();
+    avisar(cs.cidade ? "Informe o número da casa" : "Digite o seu CEP");
+    return false;
+  }
+  const antes = estado.entrega || {};
+  estado.entrega = { nome: antes.nome || "", email: antes.email || "", fone: antes.fone || "", cep: cs.cep, rua: cs.rua, numero: cs.numero,
+    complemento: cs.complemento || "", bairro: cs.bairro || "", cidade: cs.cidade, uf: cs.uf };
+  return true;
 }
 
 /* ============================================================
@@ -1676,10 +1860,17 @@ function vistaInicio(){
             <button type="button" class="btn-ouro" id="heroPromoCta">Ver a coleção <span aria-hidden="true">→</span></button>
             <a class="btn-vazado" href="#/feminino">Feminino</a>
           </div>
-          <div class="hero__selos">
-            <div class="hero__selo"><b>100%</b><span>originais</span></div>
-            <div class="hero__selo"><b>6x</b><span>sem juros</span></div>
-            <div class="hero__selo"><b>${PRODUTOS.length}+</b><span>produtos</span></div>
+          <div class="contagem" id="heroContagem" role="timer" aria-live="off">
+            <p class="contagem__titulo"><span class="contagem__pulso" aria-hidden="true"></span>${PROMO_NOME} termina em</p>
+            <div class="contagem__blocos">
+              <div class="contagem__bloco"><b data-c="d">00</b><span>dias</span></div>
+              <i aria-hidden="true">:</i>
+              <div class="contagem__bloco"><b data-c="h">00</b><span>horas</span></div>
+              <i aria-hidden="true">:</i>
+              <div class="contagem__bloco"><b data-c="m">00</b><span>min</span></div>
+              <i aria-hidden="true">:</i>
+              <div class="contagem__bloco"><b data-c="s">00</b><span>seg</span></div>
+            </div>
           </div>
         </div>
         <div class="hero__vitrine">
@@ -1690,7 +1881,15 @@ function vistaInicio(){
               </a>`).join("")}
             </div>
           </div>
-          <div class="hero__etiqueta hero__etiqueta--b"><i>★</i><span><b>Todos por</b>R$ 300,00</span></div>
+          <div class="hero__etiqueta hero__etiqueta--b hero__etiqueta--preco" id="heroPreco"><i>★</i><span><b>Por apenas</b><strong>${precoHero(HERO_FRASCOS[0]) ? dinheiro(precoHero(HERO_FRASCOS[0])) : ""}</strong></span></div>
+          <div class="hero__promo" id="heroPromo" aria-live="polite">${HERO_FRASCOS.map((f,i) => `
+            <a href="${f.link}" class="hero__promo-item${i === 0 ? " is-active" : ""}">
+              <span class="hero__promo-tag">Oferta</span>
+              <b>${f.nome}</b>
+              ${precoHero(f) ? `<span class="hero__promo-preco"><small>por</small> ${dinheiro(precoHero(f))}<em>ou 6x de ${dinheiro(precoHero(f) / 6)}</em></span>` : ""}
+              <span class="hero__promo-texto">${f.promo}</span>
+            </a>`).join("")}
+          </div>
           <div class="hero__pontos" id="heroPontos">${HERO_FRASCOS.map((f,i) => `
             <button type="button" class="hero__ponto${i === 0 ? " is-active" : ""}" data-index="${i}" aria-label="${f.nome}"></button>`).join("")}
           </div>
@@ -2054,19 +2253,25 @@ function ligarHeroFrascos(){
   if(!palco || !pontos) return;
   const fotos = [...palco.querySelectorAll(".hero__frasco")];
   const bolas = [...pontos.querySelectorAll(".hero__ponto")];
+  const textos = [...document.querySelectorAll("#heroPromo .hero__promo-item")];
   if(fotos.length < 2) return;
   let atual = 0, timer = null;
   const ir = i => {
     if(i === atual) return;
     fotos[atual].classList.remove("is-active");
     bolas[atual].classList.remove("is-active");
+    if(textos[atual]) textos[atual].classList.remove("is-active");
     atual = i;
     fotos[atual].classList.add("is-active");
     bolas[atual].classList.add("is-active");
+    if(textos[atual]) textos[atual].classList.add("is-active");
+    const et = document.querySelector("#heroPreco strong");
+    const pr = precoHero(HERO_FRASCOS[atual]);
+    if(et && pr){ et.textContent = dinheiro(pr); et.parentNode.parentNode.classList.remove("pula"); void et.offsetWidth; et.parentNode.parentNode.classList.add("pula"); }
   };
   const proximo = () => ir((atual + 1) % fotos.length);
   const parar = () => { if(timer){ clearInterval(timer); timer = null; } };
-  const iniciar = () => { parar(); timer = setInterval(proximo, 2000); };
+  const iniciar = () => { parar(); timer = setInterval(proximo, 4000); };
   bolas.forEach(b => b.addEventListener("click", () => { ir(Number(b.dataset.index)); iniciar(); }));
   // "Montar meu combo" desce até o catálogo da página inicial
   const cta = document.getElementById("heroPromoCta");
@@ -2077,6 +2282,39 @@ function ligarHeroFrascos(){
   palco.addEventListener("mouseenter", parar);
   palco.addEventListener("mouseleave", iniciar);
   iniciar();
+  ligarContagem();
+}
+
+/* contagem regressiva até PROMO_FIM */
+let contagemTimer = null;
+function ligarContagem(){
+  clearInterval(contagemTimer);
+  const caixa = document.getElementById("heroContagem");
+  if(!caixa) return;
+  const campos = {};
+  caixa.querySelectorAll("[data-c]").forEach(el => campos[el.dataset.c] = el);
+  const dois = n => String(n).padStart(2, "0");
+  const tic = () => {
+    if(!document.body.contains(caixa)){ clearInterval(contagemTimer); return; }
+    let resta = Math.max(0, Math.floor((PROMO_FIM - Date.now()) / 1000));
+    if(resta === 0){
+      caixa.classList.add("contagem--fim");
+      caixa.querySelector(".contagem__titulo").textContent = `${PROMO_NOME} encerrada`;
+      clearInterval(contagemTimer);
+    }
+    const d = Math.floor(resta / 86400); resta %= 86400;
+    const h = Math.floor(resta / 3600); resta %= 3600;
+    const m = Math.floor(resta / 60), sg = resta % 60;
+    const novo = { d: dois(d), h: dois(h), m: dois(m), s: dois(sg) };
+    for(const k in novo){
+      if(campos[k].textContent !== novo[k]){
+        campos[k].textContent = novo[k];
+        campos[k].classList.remove("vira"); void campos[k].offsetWidth; campos[k].classList.add("vira");
+      }
+    }
+  };
+  tic();
+  contagemTimer = setInterval(tic, 1000);
 }
 
 /* ============================================================
@@ -2152,7 +2390,7 @@ document.addEventListener("click", e => {
   const virar = alvo.closest("[data-virar]");
   if(virar){ const card = virar.closest(".produto--decant"); virarCartao(card, !card.classList.contains("virado")); return; }
   const addDecant = alvo.closest("[data-add-decant]");
-  if(addDecant){ adicionar(addDecant.dataset.addDecant, Number(addDecant.dataset.decantIdx)); abrirSobreposicao("gavetaCarrinho"); return; }
+  if(addDecant){ abrirSobreposicao("gavetaCarrinho"); adicionar(addDecant.dataset.addDecant, Number(addDecant.dataset.decantIdx)); return; }
 
 
   // fechar sobreposições
@@ -2187,7 +2425,7 @@ document.addEventListener("click", e => {
 
   // comprar direto
   const comprar = alvo.closest("[data-comprar]");
-  if(comprar){ adicionar(comprar.dataset.comprar); abrirSobreposicao("gavetaCarrinho"); return; }
+  if(comprar){ abrirSobreposicao("gavetaCarrinho"); adicionar(comprar.dataset.comprar); return; }
 
   // vista rápida
   const espiar = alvo.closest("[data-espiar]");
@@ -2199,7 +2437,7 @@ document.addEventListener("click", e => {
 
   // adicionar do modal
   const add = alvo.closest("[data-add]");
-  if(add){ adicionar(add.dataset.add, tamanhoAtual); fecharTudo(); abrirSobreposicao("gavetaCarrinho"); return; }
+  if(add){ fecharTudo(); abrirSobreposicao("gavetaCarrinho"); adicionar(add.dataset.add, tamanhoAtual); return; }
 
   // tamanho no modal
   const tam = alvo.closest("[data-tam]");
@@ -2238,7 +2476,8 @@ document.addEventListener("click", e => {
   // checkout do Mercado Pago (sem passar pela checkout.html).
   if(alvo.closest("#btnPagarOnline")){
     if(!estado.carrinho.length){ avisar("Sua sacola está vazia"); return; }
-    if(!estado.entrega || !estado.entrega.nome){ fecharTudo(); abrirEntrega(); return; }
+    if(!entregaDaSacola()) return;
+    if(!contatoOk()){ pedirContato("pagar"); return; }
 
     const btn = alvo.closest("#btnPagarOnline");
     if(btn.dataset.carregando) return;
@@ -2287,7 +2526,7 @@ document.addEventListener("click", e => {
       .then(r => r.json().then(j => ({ ok: r.ok, j })))
       .then(({ ok, j }) => {
         if(!ok || !j || !j.init_point){
-          avisar((j && j.error) || "Não foi possível iniciar o pagamento. Tente novamente.");
+          avisar((j && j.error) || "Não foi possível iniciar o pagamento. Tente novamente.", true);
           restaurarBotao();
           return;
         }
@@ -2304,7 +2543,7 @@ document.addEventListener("click", e => {
         setTimeout(ir, 700);
       })
       .catch(() => {
-        avisar("Erro de conexão ao iniciar o pagamento. Tente novamente.");
+        avisar("Erro de conexão ao iniciar o pagamento. Tente novamente.", true);
         restaurarBotao();
       });
     return;
@@ -2313,10 +2552,11 @@ document.addEventListener("click", e => {
   // finalizar: 1º pede os dados de entrega, depois envia o pedido
   if(alvo.closest("#btnFinalizar")){
     if(!estado.carrinho.length){ avisar("Sua sacola está vazia"); return; }
-    if(!estado.entrega || !estado.entrega.nome){ fecharTudo(); abrirEntrega(); return; }
+    if(!entregaDaSacola()) return;
+    if(!contatoOk()){ pedirContato("zap"); return; }
     const en = estado.entrega;
     const linhas = estado.carrinho.map(i => `• ${acharProduto(i.id).nome} (${i.ml}) x${i.qtd} — ${dinheiro(i.preco*i.qtd)}`).join("\n");
-    const endereco = `${en.nome} — ${en.fone}\n${en.rua}, ${en.numero}${en.complemento ? " (" + en.complemento + ")" : ""}\n${en.bairro}, ${en.cidade}/${(en.uf||"").toUpperCase()} — CEP ${en.cep}`;
+    const endereco = `${en.nome ? en.nome + (en.fone ? " — " + en.fone : "") + "\n" : ""}${en.email ? en.email + "\n" : ""}${en.rua}, ${en.numero}${en.complemento ? " (" + en.complemento + ")" : ""}\n${en.bairro}, ${en.cidade}/${(en.uf||"").toUpperCase()} — CEP ${en.cep}`;
     const cupWa = cupomAtivo();
     const promoWa = descontoDecants();
     const blocoCupom = (cupWa || promoWa)
@@ -2326,7 +2566,7 @@ document.addEventListener("click", e => {
       : "";
     const totalWa = Math.max(0, totalComPromo() - (cupWa ? cupWa.desconto : 0));
     const texto = `Olá! Quero finalizar meu pedido na DG Cosmetics:\n\n${linhas}${blocoCupom}\n\nTotal: ${dinheiro(totalWa)}\n\nEntrega:\n${endereco}`;
-    window.open("https://wa.me/5500000000000?text=" + encodeURIComponent(texto), "_blank", "noopener");
+    window.open("https://wa.me/5531997834370?text=" + encodeURIComponent(texto), "_blank", "noopener");
     avisar("Pedido enviado para o atendimento");
     return;
   }
@@ -2412,6 +2652,35 @@ document.getElementById("formEntrega").addEventListener("submit", e => {
   avisar("Endereço salvo — revise e envie o pedido");
 });
 
+// nome + WhatsApp -> segue para o pagamento (ou WhatsApp)
+(() => {
+  const f = document.getElementById("formContato");
+  if(!f) return;
+  const fone = f.elements.fone;
+  fone.addEventListener("input", () => {
+    const d = soDigitos(fone.value).slice(0, 11);
+    fone.value = d.length > 10 ? `(${d.slice(0,2)}) ${d.slice(2,7)}-${d.slice(7)}`
+      : d.length > 6 ? `(${d.slice(0,2)}) ${d.slice(2,6)}-${d.slice(6)}`
+      : d.length > 2 ? `(${d.slice(0,2)}) ${d.slice(2)}` : d;
+  });
+  f.addEventListener("submit", (ev) => {
+    ev.preventDefault();
+    const aviso = document.getElementById("avisoContato");
+    const nome = f.elements.nome.value.trim().replace(/\s+/g, " ");
+    if(nome.length < 3){ aviso.className = "aviso-form erro"; aviso.textContent = "Informe o seu nome completo."; f.elements.nome.focus(); return; }
+    const email = f.elements.email.value.trim().toLowerCase();
+    if(!emailValido(email)){ aviso.className = "aviso-form erro"; aviso.textContent = "Informe um e-mail válido."; f.elements.email.focus(); return; }
+    if(soDigitos(fone.value).length < 10){ aviso.className = "aviso-form erro"; aviso.textContent = "Informe o WhatsApp com DDD."; fone.focus(); return; }
+    estado.entrega = Object.assign({}, estado.entrega || {}, { nome, email, fone: fone.value.trim() });
+    const acao = estado.acaoAposContato;
+    fecharTudo();
+    abrirSobreposicao("gavetaCarrinho");
+    pintarCarrinho();
+    const b = document.getElementById(acao === "zap" ? "btnFinalizar" : "btnPagarOnline");
+    if(b) b.click();
+  });
+})();
+
 // CEP -> preenche o endereço automaticamente (ViaCEP)
 (() => {
   const f = document.getElementById("formEntrega");
@@ -2490,9 +2759,8 @@ const cupomSalvo = JSON.parse(localStorage.getItem(CUPOM_LS) || "null");
 navegar();
 pintarCarrinho();
 </script>
-<!-- CRM desligado: js/crm-loja.js ainda aponta para o Supabase da Prime Imports.
-     Quando a DG Cosmetics tiver o próprio CRM, ajuste o crm-loja.js e descomente a linha abaixo. -->
-<!-- <script src="js/crm-loja.js"></script> -->
+<!-- CRM da DG (crm/, Supabase cisykkqmyffekenyrmcn): preço, estoque e ofertas relâmpago ao vivo -->
+<script src="js/crm-loja.js"></script>
 <script>
 /* toque na logo: mostra o nome por alguns segundos */
 (function(){

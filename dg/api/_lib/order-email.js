@@ -16,7 +16,7 @@
 
 const RESEND_ENDPOINT = 'https://api.resend.com/emails';
 const DEFAULT_TO = 'lojaprimeimportsbr@gmail.com';
-const DEFAULT_FROM = 'Prime Perfumes <onboarding@resend.dev>';
+const DEFAULT_FROM = 'DG Cosmetics <onboarding@resend.dev>';
 
 export function escapeHtml(value) {
     return String(value == null ? '' : value).replace(/[&<>"']/g, function (c) {
@@ -144,7 +144,7 @@ export function montarEmailPedido(dados) {
 
     var html =
         '<div style="font-family:Arial,Helvetica,sans-serif;max-width:640px;margin:0 auto;color:#111">' +
-        '<div style="background:#0a0a0a;color:#D4AF37;padding:18px 20px;font-size:18px;letter-spacing:2px">PRIME PERFUMES</div>' +
+        '<div style="background:#0a0a0a;color:#D4AF37;padding:18px 20px;font-size:18px;letter-spacing:2px">DG COSMETICS</div>' +
         '<div style="padding:20px;border:1px solid #eee;border-top:none">' +
         '<p style="margin:0 0 4px;font-size:13px;color:#666">' + escapeHtml(agoraBR()) + '</p>' +
         '<h2 style="margin:0 0 4px;font-size:20px">Pedido #' + escapeHtml(pedidoId) + '</h2>' +
@@ -169,7 +169,7 @@ export function montarEmailPedido(dados) {
         '</div></div>';
 
     var texto = [
-        'PRIME PERFUMES — Pedido #' + pedidoId,
+        'DG COSMETICS — Pedido #' + pedidoId,
         agoraBR(),
         'Status: ' + rotuloStatus(status) + (payment.status_detail ? ' (' + payment.status_detail + ')' : ''),
         '',

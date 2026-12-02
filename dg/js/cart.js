@@ -8,7 +8,7 @@
     'use strict';
 
     // Número de WhatsApp da loja (formato: 55 + DDD + número) — igual ao usado no index.html.
-    var WHATSAPP_NUMBER = '5500000000000';
+    var WHATSAPP_NUMBER = '5531997834370';
 
     var STORAGE_KEY = 'prime_imports_cart';
 

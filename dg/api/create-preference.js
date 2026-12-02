@@ -110,7 +110,7 @@ export default async function handler(req, res) {
 
         var base = baseUrlDeRequest(req);
         var ehHttps = base.indexOf('https://') === 0;
-        var referencia = 'PRIME-' + Date.now().toString(36).toUpperCase();
+        var referencia = 'DG-' + Date.now().toString(36).toUpperCase();
 
         var prefBody = {
             items: itensPreferencia(sacola.itens, totalProdutos, descontoAplicado, cupomOk ? cupom.code : '', frete),
@@ -128,7 +128,7 @@ export default async function handler(req, res) {
                 excluded_payment_methods: [],
                 installments: 12
             },
-            statement_descriptor: 'PRIMEIMPORTS',
+            statement_descriptor: 'DGCOSMETICS',
             // aviso do Mercado Pago (api/mp-webhook.js): grava/atualiza o pedido no CRM mesmo
             // se o cliente não voltar para a loja (ex.: Pix pago depois)
             notification_url: ehHttps ? base + '/api/mp-webhook' : undefined,

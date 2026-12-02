@@ -1,5 +1,5 @@
 /* ============================================================
-   Prime Perfumes · Loja ligada ao CRM (Supabase)
+   DG Cosmetics · Loja ligada ao CRM (Supabase)
 
    O CRM (crm/) manda em preço, estoque, "no site" e ofertas. Este arquivo,
    carregado DEPOIS do script principal do index.html, lê o catálogo valendo
@@ -15,8 +15,8 @@
    ============================================================ */
 (function () {
   "use strict";
-  var SUPABASE_URL = "https://omfsonnubkmuuqekeoev.supabase.co";
-  var SUPABASE_KEY = "sb_publishable__Ge0GIv8evSDYcTSINerVA_gmcU7AJN";   // pública (só lê vitrine)
+  var SUPABASE_URL = "https://cisykkqmyffekenyrmcn.supabase.co";
+  var SUPABASE_KEY = "sb_publishable_0zxsQOdWLMU0Z5vN6XEt2A_yWgvoL5w";   // pública (só lê vitrine)
   var INTERVALO = 60 * 1000;
 
   if (typeof PRODUTOS === "undefined" || typeof estado === "undefined") return;
@@ -103,12 +103,24 @@
     if (nova === assinatura) return;
     assinatura = nova;
     OFERTAS = ofertas;
+    promoHero();
     aplicar(new Map(dados.produtos.map(function (p) { return [String(p.id), p]; })));
     montarRelampago();
     corrigirSacola();
     repintar();
     pintarCarrinho();
     marcarCartoes();
+  }
+
+  // Contagem regressiva do hero: com oferta no ar, mostra o nome e o fim dela;
+  // sem oferta, volta para a promoção padrão do index.html.
+  var PROMO_PADRAO = typeof PROMO_FIM !== "undefined" ? { fim: PROMO_FIM, nome: PROMO_NOME } : null;
+  function promoHero() {
+    if (!PROMO_PADRAO) return;
+    var o = OFERTAS.filter(function (x) { return Date.parse(x.fim) > agora(); })
+                   .sort(function (a, b) { return Date.parse(a.fim) - Date.parse(b.fim); })[0];
+    PROMO_FIM = o ? new Date(Date.parse(o.fim) - DESVIO) : PROMO_PADRAO.fim;
+    PROMO_NOME = o ? (o.titulo || "Oferta relâmpago") : PROMO_PADRAO.nome;
   }
 
   // ---------- OFERTA RELÂMPAGO (CRM > Ofertas) ----------

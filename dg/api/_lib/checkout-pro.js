@@ -37,7 +37,7 @@ function parteTelefone(fone) {
 /**
  * Prefill do pagador na tela do Mercado Pago, a partir do endereço que o
  * cliente já preencheu na sacola da loja. Tudo é opcional: o Mercado Pago
- * completa o que faltar (inclusive o e-mail, que a loja não coleta).
+ * completa o que faltar (o e-mail vai junto quando o cliente informa).
  */
 export function montarPayer(entrega) {
     var e = entrega && typeof entrega === 'object' ? entrega : {};
@@ -47,6 +47,8 @@ export function montarPayer(entrega) {
     if (nome.last_name) payer.surname = nome.last_name;
     var fone = parteTelefone(e.fone);
     if (fone) payer.phone = fone;
+    var email = String(e.email || '').trim().toLowerCase();
+    if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email) && email.length <= 120) payer.email = email;
 
     var cep = String(e.cep || '').replace(/\D+/g, '');
     if (cep || e.rua) {
@@ -88,7 +90,7 @@ function linhasProdutos(itens, total, descontoReais, cupomCodigo) {
         var qtd = itens.reduce(function (soma, it) { return soma + (Number(it.qty) || 0); }, 0);
         return [{
             id: 'pedido-prime',
-            title: 'Pedido Prime Perfumes — ' + qtd + ' item(ns)'
+            title: 'Pedido DG Cosmetics — ' + qtd + ' item(ns)'
                 + (cupomCodigo ? ' (cupom ' + String(cupomCodigo).toUpperCase() + ')' : ''),
             quantity: 1,
             currency_id: 'BRL',

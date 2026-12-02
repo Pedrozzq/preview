@@ -20,7 +20,7 @@ Se o repositório Git ainda não existir, ou não houver remoto no GitHub config
 
 - Sem framework/build: edições são feitas direto nos arquivos `.html`, `css/*.css`, `js/*.js`.
 - Paleta de marca DG: vinho `#3b1426` (`--vinho`), rosé `#c26b5a` (`--rosa`), `#e9a99a` (`--rosa-claro`), nude `#efd9cc`, fundo porcelana `#fbf6f1`. Fontes: Fraunces (títulos) + Manrope (texto). Cantos arredondados e botões em pílula. Nas páginas com Tailwind, os nomes `brand-*` foram mantidos com os valores novos (`brand-gold` = rosé, `brand-black` = vinho escuro).
-- **CRM desligado:** `js/crm-loja.js`, `api/` e `crm/` ainda apontam para o Supabase/Mercado Pago da Prime. O index não carrega o `crm-loja.js` até a DG ter o próprio CRM.
+- **CRM ligado:** `js/crm-loja.js`, `api/` e `crm/` apontam para o Supabase da DG (`cisykkqmyffekenyrmcn`). Instalação do banco: `crm/dg-instalar.sql` (um arquivo, junta todos os `.sql` na ordem certa). Oferta relâmpago no ar também comanda a contagem do hero (`PROMO_FIM`/`PROMO_NOME`).
 - Botões: usar as classes compartilhadas de `css/buttons.css` (`.btn-venus`, `.btn-venus-solid`, `.btn-venus-row`) para manter a estética consistente em todo o site.
 - **Preço, estoque e ofertas valendo: o CRM (`crm/`, Supabase).** A loja lê ao vivo
   (`js/crm-loja.js` → função `loja_catalogo`) e o servidor cobra pelo mesmo catálogo

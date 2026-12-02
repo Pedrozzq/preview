@@ -404,7 +404,7 @@
     }
 
     /* ---------- botão "Acompanhar meu pedido no WhatsApp" (tela de aprovado) ---------- */
-    var WHATSAPP_PRIME = '5500000000000';
+    var WHATSAPP_PRIME = '5531997834370';
     var ULTIMO_PEDIDO_KEY = 'prime_imports_ultimo_pedido';
 
     /**

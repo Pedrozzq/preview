@@ -15,7 +15,7 @@ self.addEventListener('push', e => {
   try { d = e.data ? e.data.json() : {}; } catch { d = {corpo: e.data && e.data.text()}; }
   const avisos = [
     // O iOS cancela a permissão se um push chegar sem notificação visível: sempre mostra uma.
-    self.registration.showNotification(d.titulo || 'Prime CRM', {
+    self.registration.showNotification(d.titulo || 'DG CRM', {
       body: d.corpo || '',
       tag: d.tag,                    // mesma tag = substitui a anterior (ex.: várias mensagens da mesma conversa)
       renotify: !!d.tag,
