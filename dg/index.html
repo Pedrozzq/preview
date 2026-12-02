@@ -12,7 +12,7 @@
 </script>
 <script src="js/manutencao.js"></script>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <title>DG Cosmetics — Perfumes importados e árabes</title>
 <meta name="description" content="DG Cosmetics: perfumes importados, árabes e de nicho. Feminino, masculino e unissex com envio para todo o Brasil.">
 <link rel="icon" href="/favicon.ico?v=4" sizes="48x48">
@@ -487,6 +487,17 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 .veu.aberto{opacity:1;visibility:visible}
 .gaveta{position:fixed;top:0;right:0;bottom:0;z-index:95;width:min(420px,100%);display:flex;flex-direction:column;background:var(--papel);translate:100% 0;transition:translate .34s cubic-bezier(.4,0,.2,1)}
 .gaveta.aberta{translate:0 0}
+/* celular: a gaveta acompanha a área visível (some atrás do teclado nunca) */
+.gaveta{top:var(--vv-top,0px);bottom:auto;height:var(--vv-h,100dvh)}
+/* celular: campos com 16px — abaixo disso o iPhone dá zoom sozinho ao tocar */
+@media (max-width:940px){
+  input,select,textarea,.campo,.cupom input,.busca__campo{font-size:16px !important}
+  .gaveta{overscroll-behavior:contain}
+  .gaveta__corpo,.gaveta__pe{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+}
+/* teclado aberto no carrinho: os itens recolhem e o rodapé (CEP, endereço, botão) ganha a tela toda */
+body.teclado-aberto .gaveta.aberta .gaveta__corpo{flex:0 0 0;min-height:0;padding-top:0;padding-bottom:0;overflow:hidden}
+body.teclado-aberto .gaveta.aberta .gaveta__pe{flex:1 1 auto;min-height:0;overflow-y:auto}
 .gaveta__topo{display:flex;align-items:center;justify-content:space-between;padding:20px 22px;border-bottom:1px solid var(--linha);color:var(--vinho)}
 .gaveta__topo h2{margin:0;font-family:var(--serif);font-size:24px;font-weight:500}
 .fechar{width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:var(--papel-2);transition:.2s}
@@ -1777,6 +1788,8 @@ function pintarCarrinho(){
       </div>
     </div>`;
   const prontoCheckout = achou && cs.numero && cs.rua;
+  // campo do endereço em foco: guarda o elemento para recolocá-lo depois do redesenho
+  const focoAntes = document.activeElement && pe.contains(document.activeElement) && /^sacola/.test(document.activeElement.id || "") ? document.activeElement : null;
   pe.innerHTML = `
     <div class="total-linha"><span>Subtotal</span><span>${dinheiro(total)}</span></div>
     ${promo ? `<div class="total-linha total-linha--desc"><span>${PROMO_DECANTS.rotulo} (leve 3 / leve 5)</span><span>− ${dinheiro(promo)}</span></div>` : ""}
@@ -1788,6 +1801,10 @@ function pintarCarrinho(){
     ${blocoEntrega}
     <button class="btn-ouro cep-sacola__ir" type="button" id="btnPagarOnline" style="width:100%;text-align:center" ${prontoCheckout ? "" : "disabled"}>Ir para o checkout</button>
     ${prontoCheckout ? `<button class="cep-sacola__zap" type="button" id="btnFinalizar">ou envie o pedido pelo WhatsApp</button>` : ""}`;
+  if(focoAntes){
+    const novo = document.getElementById(focoAntes.id);
+    if(novo && novo !== focoAntes){ novo.replaceWith(focoAntes); focoAntes.focus({ preventScroll:true }); }
+  }
   ligarCepSacola();
 }
 
@@ -1796,8 +1813,8 @@ function ligarCepSacola(){
   const cs = estado.cepSacola;
   const cep = document.getElementById("sacolaCep");
   if(!cep) return;
-  const btn = document.getElementById("btnPagarOnline");
   const atualizarBotao = () => {
+    const btn = document.getElementById("btnPagarOnline");
     const ok = cs.cidade && cs.uf && cs.rua && cs.numero;
     if(btn) btn.disabled = !ok;
     const zap = document.getElementById("btnFinalizar");
@@ -1806,11 +1823,13 @@ function ligarCepSacola(){
   };
   const ligar = (id, chave) => {
     const el = document.getElementById(id);
-    if(el) el.addEventListener("input", () => { cs[chave] = el.value.trim(); atualizarBotao(); });
+    if(el && !el.dataset.ligado){ el.dataset.ligado = "1"; el.addEventListener("input", () => { cs[chave] = el.value.trim(); atualizarBotao(); }); }
   };
   ligar("sacolaNumero", "numero"); ligar("sacolaCompl", "complemento");
   ligar("sacolaRua", "rua"); ligar("sacolaBairro", "bairro");
 
+  if(cep.dataset.ligado){ atualizarBotao(); return; }
+  cep.dataset.ligado = "1";
   cep.addEventListener("input", async () => {
     const d = cep.value.replace(/\D/g, "").slice(0, 8);
     cep.value = d.length > 5 ? d.slice(0, 5) + "-" + d.slice(5) : d;
@@ -1990,6 +2009,28 @@ function pintarProduto(){
 /* ============================================================
    7. SOBREPOSIÇÕES
    ============================================================ */
+/* teclado do celular: a gaveta segue a área visível e o campo em foco fica à vista */
+(function(){
+  const vv = window.visualViewport;
+  const raiz = document.documentElement;
+  function medir(){
+    if(!vv) return;
+    raiz.style.setProperty("--vv-h", vv.height + "px");
+    raiz.style.setProperty("--vv-top", vv.offsetTop + "px");
+    const ativo = document.activeElement;
+    const digitando = ativo && /^(INPUT|TEXTAREA|SELECT)$/.test(ativo.tagName) && ativo.closest(".gaveta.aberta");
+    document.body.classList.toggle("teclado-aberto", !!(digitando && vv.height < window.innerHeight * 0.8));
+  }
+  if(vv){ vv.addEventListener("resize", medir); vv.addEventListener("scroll", medir); }
+  medir();
+  document.addEventListener("focusin", (e) => {
+    const el = e.target;
+    if(!el.closest || !el.closest(".gaveta.aberta") || !/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName)) return;
+    medir();
+    setTimeout(() => { medir(); el.scrollIntoView({ block:"center", behavior:"smooth" }); }, 320);   // depois que o teclado termina de subir
+  });
+  document.addEventListener("focusout", () => setTimeout(medir, 120));
+})();
 function abrirSobreposicao(id){
   document.getElementById("veu").classList.add("aberto");
   const el = document.getElementById(id);
@@ -2762,9 +2803,35 @@ document.addEventListener("click", e => {
         + (cupWa ? `\nCupom ${cupWa.code}: − ${dinheiro(cupWa.desconto)}` : "")
       : "";
     const totalWa = Math.max(0, totalComPromo() - (cupWa ? cupWa.desconto : 0));
-    const texto = `Olá! Quero finalizar meu pedido na DG Cosmetics:\n\n${linhas}${blocoCupom}\n\nTotal: ${dinheiro(totalWa)}\n\nEntrega:\n${endereco}`;
-    window.open("https://wa.me/5531997834370?text=" + encodeURIComponent(texto), "_blank", "noopener");
-    avisar("Pedido enviado para o atendimento");
+    const btnZap = alvo.closest("#btnFinalizar");
+    if(btnZap.dataset.carregando) return;
+    btnZap.dataset.carregando = "1";
+    const textoBtn = btnZap.textContent;
+    btnZap.textContent = "Registrando seu pedido…";
+    // abre a aba já no clique (senão o navegador bloqueia o pop-up) e só depois leva ao WhatsApp
+    const aba = window.open("", "_blank");
+    const itensZap = estado.carrinho.map(i => {
+      const p = acharProduto(i.id);
+      return { id: i.chave, name: p ? `${p.nome} (${i.ml})` : i.chave, brand: p ? p.marca : "", price: i.preco, qty: i.qtd };
+    });
+    // CRM: cadastra o cliente e cria o pedido "Aguardando pagamento" (no máximo 5 s; nunca trava o cliente)
+    const ctrl = typeof AbortController === "function" ? new AbortController() : null;
+    const limite = setTimeout(() => ctrl && ctrl.abort(), 5000);
+    fetch("/api/pedido-whatsapp", {
+      method: "POST", headers: { "Content-Type": "application/json" }, signal: ctrl ? ctrl.signal : undefined,
+      body: JSON.stringify({ items: itensZap, entrega: en, cupom: cupWa ? cupWa.code : undefined })
+    })
+      .then(r => r.json()).catch(() => null)
+      .then(j => {
+        clearTimeout(limite);
+        const num = j && j.ok && j.pedido ? `Pedido nº ${j.pedido}\n` : "";
+        const texto = `Olá! Quero finalizar meu pedido na DG Cosmetics:\n${num}\n${linhas}${blocoCupom}\n\nTotal: ${dinheiro(totalWa)}\n\nEntrega:\n${endereco}`;
+        const url = "https://wa.me/5531997834370?text=" + encodeURIComponent(texto);
+        if(aba && !aba.closed){ try { aba.opener = null; } catch(err) {} aba.location.href = url; }
+        else window.location.href = url;
+        btnZap.textContent = textoBtn; delete btnZap.dataset.carregando;
+        avisar(num ? `Pedido nº ${j.pedido} registrado — finalize no WhatsApp` : "Pedido enviado para o atendimento");
+      });
     return;
   }
 
