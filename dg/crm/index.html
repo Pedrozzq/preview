@@ -956,9 +956,6 @@ select.pill:hover{filter:brightness(1.15)}
       <div class="nav-grp">Vendas</div>
       <a href="#pedidos" data-r="pedidos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg>Pedidos<span class="badge hidden" id="badgeNovos"></span></a>
       <a href="#clientes" data-r="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Clientes</a>
-      <div class="nav-grp">Conversas</div>
-      <a href="#whatsapp" data-r="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.6l1.2-1.4-1.9-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-1.9z"/></svg>WhatsApp<span class="badge hidden" id="badgeWa" style="background:#5fd68a"></span></a>
-      <a href="#mensagens" data-r="mensagens"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/><path d="M11.5 12.5h6M11.5 16h4"/></svg>Mensagens prontas</a>
       <div class="nav-grp">Perfumaria</div>
       <a href="#perfumes" data-r="perfumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M10 6v2.2a6 6 0 1 0 4 0V6"/><path d="M8.5 14.5h7"/></svg>Perfumes</a>
       <a href="#decants" data-r="decants"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2h4v3h-4z"/><path d="M9.5 5h5v15a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2z"/><path d="M9.5 14h5"/><path d="M18 6.5c1.2 1.3 1.8 2.4 1.8 3.3a1.8 1.8 0 1 1-3.6 0c0-.9.6-2 1.8-3.3z"/></svg>Decants</a>
@@ -980,7 +977,7 @@ select.pill:hover{filter:brightness(1.15)}
     <a href="#dashboard" data-r="dashboard"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>Visão geral</a>
     <a href="#perfumes" data-r="perfumes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v3H9z"/><path d="M10 6v2.2a6 6 0 1 0 4 0V6"/><path d="M8.5 14.5h7"/></svg>Perfumes</a>
     <a href="#pedidos" data-r="pedidos" class="tb-main" id="tbPedidos"><span class="tb-circ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><path d="M3 6h18M16 10a4 4 0 0 1-8 0"/></svg></span>Pedidos<span class="tb-dot hidden" id="tbBadgePed"></span></a>
-    <a href="#whatsapp" data-r="whatsapp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3.5 20.5 5 16a8.5 8.5 0 1 1 3.2 3.1z"/><path d="M9 8.6c0 3.3 2.9 6.4 6.3 6.6l1.2-1.4-1.9-1-1 .9a5 5 0 0 1-2.8-2.8l.9-1-1-1.9z"/></svg>WhatsApp<span class="tb-dot hidden" id="tbBadgeWa"></span></a>
+    <a href="#ofertas" data-r="ofertas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13.5 2 4 14h6.5L9.5 22 20 9.5h-6.6L13.5 2Z"/></svg>Ofertas</a>
     <a href="#clientes" data-r="clientes"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="4"/><path d="M2 21a7 7 0 0 1 14 0M16 4a4 4 0 0 1 0 8M22 21a7 7 0 0 0-4-6.3"/></svg>Clientes</a>
   </nav>
 </div>
@@ -1658,7 +1655,6 @@ const PUSH = (() => {
   const suporta = 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window;
   const TIPOS = [
     {k: 'pedidos', t: 'Pedidos novos', d: 'Site, agente do WhatsApp e pedidos fora do horário'},
-    {k: 'whatsapp', t: 'Conversas do WhatsApp', d: 'Cada mensagem que um cliente manda'},
     {k: 'atualizacoes', t: 'Atualizações', d: 'Status de pedido mudou, estoque baixo ou esgotado'},
     {k: 'tarefas', t: 'Tarefas novas', d: 'Toda tarefa criada no CRM, inclusive as suas (útil para ver no celular o que criou no computador)'}
   ];
@@ -1842,23 +1838,21 @@ function enter(s) {
         avisoPedido(false); toast(`Pedido #${payload.new.numero}: pagamento aprovado no Mercado Pago`);
       }
       // na tela de WhatsApp não redesenha (não apaga o que está sendo digitado)
-      clearTimeout(t); t = setTimeout(() => current === 'whatsapp' ? updateBadge() : route(true), 400);
+      clearTimeout(t); t = setTimeout(() => route(true), 400);
     });
-    API.waRealtime(onWaRealtime);
     window.addEventListener('hashchange', () => route());
     // catálogo do CRM = produtos do site (crm/produtos.js)
     if (!DEMO) API.sincronizarProdutos().catch(e => console.warn('Sincronização de produtos:', e.message));
     iniciarNotificacoes();
   }
   route();
-  updateWaBadge();
   updateOfertaBadge();
 }
 
 // ======================================================================
 //  ROUTER
 // ======================================================================
-const VIEWS = {dashboard: viewDashboard, pedidos: viewPedidos, atendimento: viewAtendimento, whatsapp: viewWhatsapp, mensagens: viewMensagens, clientes: viewClientes, perfumes: viewProdutos, produtos: viewProdutos, decants: viewDecants, compras: viewCompras, margem: viewMargem, prolabore: viewProlabore, ofertas: viewOfertas, destaques: viewDestaques, cupons: viewCupons, analytics: viewAnalytics};
+const VIEWS = {dashboard: viewDashboard, pedidos: viewPedidos, atendimento: viewAtendimento, clientes: viewClientes, perfumes: viewProdutos, produtos: viewProdutos, decants: viewDecants, compras: viewCompras, margem: viewMargem, prolabore: viewProlabore, ofertas: viewOfertas, destaques: viewDestaques, cupons: viewCupons, analytics: viewAnalytics};
 let current = '';
 async function route(silent) {
   let r = (location.hash.slice(1) || 'dashboard').split('?')[0];
@@ -2459,8 +2453,7 @@ async function openPedido(id) {
         ${+p.taxa_entrega ? `<div class="li mut small"><span>Taxa de entrega</span><span class="num">${brl(p.taxa_entrega)}</span></div>` : ''}
         <div class="li tot"><span>Total</span><span class="num" style="color:var(--lime)">${brl(p.total)}</span></div></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn pri" id="etqPed">${ICON_ETQ}Imprimir etiqueta</button>
-      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(p.clientes?.telefone)}">Abrir conversa no WhatsApp</a>
-      <a class="btn" href="#mensagens?ped=${p.id}" data-close>Mensagens prontas</a></div>
+      <a class="btn" target="_blank" rel="noopener" href="https://wa.me/${esc(p.clientes?.telefone)}">Abrir conversa no WhatsApp</a></div>
     </div>`, true);
   ov.querySelector('#etqPed').onclick = e => imprimirEtiquetas([p], e.currentTarget);
   // atendimento: aceitar / devolver / assumir; reabre o detalhe já atualizado
@@ -2602,7 +2595,7 @@ async function openCliente(id) {
   const atdCli = [...atdMap.entries()].sort((a, b) => b[1].n - a[1].n);
   const ov = modal(`<div class="dh"><div class="who"><div class="av" style="width:44px;height:44px;font-size:16px">${esc(initials(c.nome))}</div>
       <div><h2>${esc(c.nome)}</h2><span class="small mut">Cliente desde ${dOnly(c.criado_em)} · via ${esc(c.origem)}</span></div></div>
-      <div style="display:flex;gap:8px"><a class="btn sm" href="#whatsapp?tel=${esc(c.telefone)}" data-close>Conversar</a><button class="btn sm" id="edCli">Editar</button><button class="x" data-close>${ICON_X}</button></div></div>
+      <div style="display:flex;gap:8px"><a class="btn sm" href="https://wa.me/${esc(c.telefone)}" target="_blank" rel="noopener">Conversar</a><button class="btn sm" id="edCli">Editar</button><button class="x" data-close>${ICON_X}</button></div></div>
     <div class="db">
       <div class="minis">
         <div class="mini"><span>Pedidos</span><b class="num">${c.total_pedidos}</b></div>
