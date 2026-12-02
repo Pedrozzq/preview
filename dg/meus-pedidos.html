@@ -132,29 +132,167 @@
     </div>
 
     <!-- Page Header -->
-    <header class="py-16 md:py-20 text-center">
+    <header class="pt-10 pb-8 md:py-16 text-center">
         <div class="container mx-auto px-6">
-            <span class="font-display text-brand-gold uppercase tracking-[0.2em] text-sm font-semibold mb-4 block">Acompanhamento</span>
+            <span class="font-display text-brand-gold uppercase tracking-[0.2em] text-sm font-semibold mb-4 block">Acompanhar pedido</span>
             <h1 class="font-serif text-4xl md:text-6xl font-bold leading-tight">Meus <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-gold to-brand-gold-light italic">Pedidos</span></h1>
         </div>
     </header>
 
     <!-- Content -->
     <main class="pb-20">
-        <div class="container mx-auto px-6 max-w-2xl text-center">
-            <p class="text-brand-gray text-base leading-relaxed mb-4">
-                Como nossos pedidos são combinados diretamente pelo WhatsApp, é por lá também que cuidamos do acompanhamento — rápido, direto, sem burocracia.
-            </p>
-            <p class="text-brand-gray text-base leading-relaxed mb-10">
-                Para agilizar sua consulta, tenha em mãos o <strong class="text-white">nome completo usado no pedido</strong> e a <strong class="text-white">data aproximada da compra</strong>.
-            </p>
+        <div class="mp container mx-auto px-5 max-w-xl">
+            <form class="mp-busca" id="mpForm" novalidate>
+                <label for="mpFone" class="mp-busca__rotulo">Celular usado na compra</label>
+                <div class="mp-busca__linha">
+                    <input id="mpFone" class="mp-busca__campo" type="tel" inputmode="numeric" autocomplete="tel-national" placeholder="(31) 99999-9999" maxlength="15" required>
+                    <button class="mp-busca__btn" type="submit" id="mpBtn">Ver pedidos</button>
+                </div>
+                <p class="mp-busca__ajuda" id="mpAjuda">Digite o número com DDD para ver o status dos seus pedidos.</p>
+            </form>
 
-            <!-- TODO: substitua pelo número de WhatsApp real da loja (mesmo número usado em js/cart.js) -->
-            <a href="https://wa.me/5511999999999?text=Ol%C3%A1!%20Quero%20consultar%20o%20status%20do%20meu%20pedido." target="_blank" rel="noopener" class="inline-flex items-center gap-3 bg-[#25D366] hover:bg-[#1ebe57] text-black font-semibold py-4 px-10 rounded-2xl transition-all duration-300 uppercase tracking-wider text-sm">
-                <i class="fa-brands fa-whatsapp text-xl"></i> Consultar Meu Pedido no WhatsApp
-            </a>
+            <div id="mpResultado" class="mp-resultado" aria-live="polite"></div>
+
+            <p class="mp-zap">Precisa de ajuda? <a href="https://wa.me/5531997834370?text=Ol%C3%A1!%20Quero%20falar%20sobre%20o%20meu%20pedido." target="_blank" rel="noopener"><i class="fa-brands fa-whatsapp"></i> Fale com a gente no WhatsApp</a></p>
         </div>
     </main>
+
+    <style>
+        .mp-busca{background:#fbf6f1;color:#3b1426;border-radius:22px;padding:22px 20px;box-shadow:0 24px 50px -30px rgba(0,0,0,.6)}
+        .mp-busca__rotulo{display:block;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#8f6b23;margin-bottom:10px}
+        .mp-busca__linha{display:flex;gap:8px}
+        .mp-busca__campo{flex:1;min-width:0;padding:14px 16px;border-radius:14px;border:1px solid rgba(59,20,38,.18);background:#fff;font-size:17px;letter-spacing:.04em;color:#3b1426;outline:none;transition:border-color .2s,box-shadow .2s}
+        .mp-busca__campo:focus{border-color:#c26b5a;box-shadow:0 0 0 3px rgba(194,107,90,.18)}
+        .mp-busca__btn{flex:none;padding:0 18px;border-radius:14px;background:#3b1426;color:#fffaf0;font-weight:700;font-size:14px;transition:background .2s,opacity .2s}
+        .mp-busca__btn:hover{background:#c26b5a}
+        .mp-busca__btn[disabled]{opacity:.55}
+        .mp-busca__ajuda{margin:10px 2px 0;font-size:12.5px;color:#7a5a63}
+        .mp-busca__ajuda.erro{color:#b3261e}
+        .mp-resultado{margin-top:18px;display:grid;gap:14px}
+        .mp-vazio{background:rgba(251,246,241,.08);border:1px dashed rgba(255,255,255,.25);border-radius:18px;padding:22px;text-align:center;font-size:14px;color:#f3e6e0}
+        .mp-pedido{background:#fbf6f1;color:#3b1426;border-radius:20px;padding:18px 18px 16px;animation:mpSobe .45s cubic-bezier(.2,.7,.2,1) both}
+        @keyframes mpSobe{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+        .mp-pedido__topo{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+        .mp-pedido__num{font-family:Fraunces,Georgia,serif;font-size:20px;font-weight:600}
+        .mp-pedido__data{font-size:12px;color:#7a5a63;margin-top:2px}
+        .mp-selo{flex:none;padding:5px 11px;border-radius:999px;font-size:11.5px;font-weight:700;white-space:nowrap}
+        .mp-selo--ok{background:#e9f7ef;color:#00873f}
+        .mp-selo--andamento{background:#eef3fb;color:#2f5f9e}
+        .mp-selo--espera{background:#fff4e5;color:#b25e00}
+        .mp-selo--ruim{background:#fdecec;color:#b3261e}
+        .mp-trilha{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;margin:16px 0 6px}
+        .mp-trilha span{height:5px;border-radius:99px;background:rgba(59,20,38,.12)}
+        .mp-trilha span.feito{background:linear-gradient(90deg,#c26b5a,#e9a99a)}
+        .mp-trilha span.atual{background:linear-gradient(90deg,#c26b5a,#e9a99a);animation:mpPulsa 1.6s ease-in-out infinite}
+        @keyframes mpPulsa{50%{opacity:.45}}
+        .mp-etapas{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;font-size:10px;color:#9a7d85;text-align:center}
+        .mp-etapas b{color:#3b1426;font-weight:700}
+        .mp-itens{margin:14px 0 0;padding:12px 0 0;border-top:1px solid rgba(59,20,38,.1);font-size:13.5px;display:grid;gap:4px}
+        .mp-itens li{display:flex;gap:8px}
+        .mp-itens small{color:#9a7d85;font-weight:700}
+        .mp-total{display:flex;justify-content:space-between;align-items:baseline;margin-top:10px;font-size:13px;color:#7a5a63}
+        .mp-total b{font-family:Fraunces,Georgia,serif;font-size:18px;color:#3b1426}
+        .mp-nota{margin-top:8px;font-size:12.5px;color:#7a5a63}
+        .mp-carregando{display:grid;place-items:center;padding:24px}
+        .mp-carregando i{width:26px;height:26px;border-radius:50%;border:3px solid rgba(255,255,255,.25);border-top-color:#e9a99a;animation:mpGira .8s linear infinite}
+        @keyframes mpGira{to{transform:rotate(360deg)}}
+        .mp-zap{margin-top:26px;text-align:center;font-size:13px;color:#e8d8d2}
+        .mp-zap a{color:#fff;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    </style>
+
+    <script>
+    (function(){
+        var URL_CRM = "https://cisykkqmyffekenyrmcn.supabase.co/rest/v1/rpc/loja_meus_pedidos";
+        var CHAVE = "sb_publishable_0zxsQOdWLMU0Z5vN6XEt2A_yWgvoL5w";   // pública (a mesma de js/crm-loja.js)
+        var ETAPAS = ["Recebido", "Confirmado", "Em preparo", "A caminho", "Entregue"];
+        var STATUS = {
+            novo:                 { txt: "Pedido recebido",       etapa: 0, tipo: "andamento", nota: "Recebemos o seu pedido e já vamos confirmar." },
+            confirmado:           { txt: "Confirmado",            etapa: 1, tipo: "andamento", nota: "Pedido confirmado. Logo entra em preparo." },
+            em_preparo:           { txt: "Em preparo",            etapa: 2, tipo: "andamento", nota: "Estamos separando e embalando o seu pedido." },
+            saiu_entrega:         { txt: "A caminho",             etapa: 3, tipo: "andamento", nota: "Seu pedido saiu para entrega." },
+            entregue:             { txt: "Entregue",              etapa: 4, tipo: "ok",        nota: "Pedido entregue. Aproveite! 💖" },
+            aguardando_pagamento: { txt: "Aguardando pagamento",  etapa: -1, tipo: "espera",   nota: "Assim que o pagamento for aprovado, o pedido segue para preparo." },
+            recusado:             { txt: "Pagamento recusado",    etapa: -1, tipo: "ruim",     nota: "O pagamento não foi aprovado. Fale com a gente para concluir a compra." },
+            cancelado:            { txt: "Cancelado",             etapa: -1, tipo: "ruim",     nota: "Este pedido foi cancelado." }
+        };
+
+        var form = document.getElementById("mpForm"), campo = document.getElementById("mpFone"),
+            btn = document.getElementById("mpBtn"), ajuda = document.getElementById("mpAjuda"),
+            saida = document.getElementById("mpResultado");
+
+        function esc(v){ return String(v == null ? "" : v).replace(/[&<>"]/g, function(c){ return { "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]; }); }
+        function brl(v){ return Number(v || 0).toLocaleString("pt-BR", { style: "currency", currency: "BRL" }); }
+        function data(v){ try { return new Date(v).toLocaleString("pt-BR", { day: "2-digit", month: "short", year: "numeric", hour: "2-digit", minute: "2-digit" }); } catch(e){ return ""; } }
+        function mascara(d){
+            d = d.replace(/\D/g, "").slice(0, 11);
+            if (d.length <= 2) return d.length ? "(" + d : "";
+            if (d.length <= 6) return "(" + d.slice(0,2) + ") " + d.slice(2);
+            if (d.length <= 10) return "(" + d.slice(0,2) + ") " + d.slice(2,6) + "-" + d.slice(6);
+            return "(" + d.slice(0,2) + ") " + d.slice(2,7) + "-" + d.slice(7);
+        }
+        function aviso(txt, erro){ ajuda.textContent = txt; ajuda.classList.toggle("erro", !!erro); }
+
+        campo.addEventListener("input", function(){ campo.value = mascara(campo.value); });
+        try { var salvo = localStorage.getItem("dg_meus_pedidos_fone"); if (salvo) campo.value = mascara(salvo); } catch(e){}
+
+        function cartao(p){
+            var st = STATUS[p.status] || { txt: p.status, etapa: -1, tipo: "andamento", nota: "" };
+            var trilha = "";
+            if (st.etapa >= 0) {
+                trilha = '<div class="mp-trilha" aria-hidden="true">' + ETAPAS.map(function(_, i){
+                    return '<span class="' + (i < st.etapa || st.etapa === 4 ? "feito" : i === st.etapa ? "atual" : "") + '"></span>';
+                }).join("") + '</div><div class="mp-etapas">' + ETAPAS.map(function(e, i){
+                    return i === st.etapa ? "<b>" + e + "</b>" : "<span>" + e + "</span>";
+                }).join("") + "</div>";
+            }
+            var itens = (p.itens || []).map(function(i){
+                return "<li><small>" + esc(i.quantidade) + "×</small><span>" + esc(i.produto) + "</span></li>";
+            }).join("");
+            return '<article class="mp-pedido">' +
+                '<div class="mp-pedido__topo"><div><div class="mp-pedido__num">Pedido #' + esc(p.numero) + '</div>' +
+                '<div class="mp-pedido__data">' + esc(data(p.criado_em)) + '</div></div>' +
+                '<span class="mp-selo mp-selo--' + st.tipo + '">' + esc(st.txt) + '</span></div>' +
+                trilha +
+                (st.nota ? '<p class="mp-nota">' + esc(st.nota) + '</p>' : "") +
+                (itens ? '<ul class="mp-itens">' + itens + '</ul>' : "") +
+                '<div class="mp-total"><span>' + (Number(p.frete) > 0 ? "Frete " + brl(p.frete) : "Frete grátis") + '</span><span>Total <b>' + brl(p.total) + '</b></span></div>' +
+                '</article>';
+        }
+
+        form.addEventListener("submit", async function(e){
+            e.preventDefault();
+            var d = campo.value.replace(/\D/g, "");
+            if (d.length < 10) { aviso("Digite o celular completo, com DDD.", true); campo.focus(); return; }
+            aviso("Buscando seus pedidos…");
+            btn.disabled = true;
+            saida.innerHTML = '<div class="mp-carregando"><i></i></div>';
+            try {
+                var r = await fetch(URL_CRM, {
+                    method: "POST", cache: "no-store",
+                    headers: { apikey: CHAVE, "Content-Type": "application/json" },
+                    body: JSON.stringify({ p_telefone: d })
+                });
+                if (!r.ok) throw new Error("http " + r.status);
+                var res = await r.json();
+                if (!res || res.ok === false) { saida.innerHTML = ""; aviso("Confira o número: digite o celular com DDD.", true); return; }
+                try { localStorage.setItem("dg_meus_pedidos_fone", d); } catch(e){}
+                var lista = res.pedidos || [];
+                if (!lista.length) {
+                    saida.innerHTML = '<div class="mp-vazio">Não encontramos pedidos com este número.<br>Confira se é o mesmo celular informado na compra.</div>';
+                    aviso("Nenhum pedido encontrado.");
+                    return;
+                }
+                aviso(lista.length === 1 ? "1 pedido encontrado." : lista.length + " pedidos encontrados.");
+                saida.innerHTML = lista.map(cartao).join("");
+            } catch(err) {
+                saida.innerHTML = '<div class="mp-vazio">Não foi possível consultar agora. Tente de novo em instantes ou fale com a gente no WhatsApp.</div>';
+                aviso("Falha na consulta.", true);
+            } finally {
+                btn.disabled = false;
+            }
+        });
+    })();
+    </script>
 
     <!-- Footer -->
     <footer class="bg-brand-black pt-20 pb-10 border-t border-white/10">

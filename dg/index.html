@@ -112,6 +112,7 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 .nav__link{display:block;padding:7px 15px;border-radius:999px;color:var(--tinta);font-size:13px;font-weight:600;letter-spacing:.02em;transition:background .2s,color .2s}
 .nav__link:hover{background:var(--papel-2);color:var(--vinho)}
 .nav__link[aria-current="page"]{background:var(--vinho);color:#fffaf0}
+.nav__link--pedido{border:1px solid var(--linha)}
 .acoes{display:flex;align-items:center;justify-content:flex-end;gap:8px}
 .acao{position:relative;display:grid;place-items:center;width:42px;height:42px;color:var(--vinho);border-radius:50%;border:1px solid var(--linha);background:var(--branco);transition:.2s}
 .acao:hover{background:var(--vinho);color:#fffaf0;border-color:var(--vinho)}
@@ -745,6 +746,25 @@ svg.marca__logo{aspect-ratio:488/420;overflow:visible}
 @media(prefers-reduced-motion:reduce){.bolha,.bolha::before,.bolha__foto::before,.bolha__foto img{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}}
 
 .total-linha--frete{animation:freteSurge .45s ease}
+/* ---------- Ouro Preto: frete grátis explícito ---------- */
+.faixa-op{display:flex;align-items:center;justify-content:center;gap:7px;padding:7px 14px;background:#e9f7ef;color:#0b7a3e;font-size:12px;line-height:1.3;text-align:center;
+  max-height:60px;overflow:hidden;transition:max-height .35s cubic-bezier(.2,.7,.2,1),padding .35s,opacity .25s}
+.faixa-op b{font-weight:700}
+.faixa-op span{white-space:nowrap}
+@media (max-width:420px){.faixa-op em{display:none}.faixa-op{font-size:11.5px;gap:5px}}
+.faixa-op em{font-style:normal}
+.faixa-op svg,.frete-op-linha svg,.frete-op-cart svg,.cep-sacola__dica svg{flex:none;width:13px;height:13px;fill:#00a650}
+.faixa-op i,.frete-op-linha i,.frete-op-cart i{font-style:italic;font-weight:800;color:#00a650;letter-spacing:.01em}
+body.menu-compacto .faixa-op{max-height:0;padding-top:0;padding-bottom:0;opacity:0}
+.frete-op-linha{display:flex;align-items:center;gap:5px;margin:6px 0 0;font-size:12.5px;color:#0b7a3e}
+.frete-op-linha b{font-weight:700;color:#00a650}
+.frete-op-linha--centro{justify-content:center}
+.frete-op-cart{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:10px 12px;border-radius:12px;background:#e9f7ef;border:1px solid #bfe8d0;color:#0b7a3e;font-size:12px;line-height:1.35}
+.frete-op-cart svg{width:16px;height:16px}
+.frete-op-cart span{flex:1}
+.frete-op-cart b{display:block;font-size:12.5px;color:#00873f}
+.cep-sacola__dica{display:flex;align-items:center;gap:5px;margin:0 0 7px;font-size:11.5px;color:#0b7a3e}
+.cep-sacola__dica b{color:#00a650}
 /* Ouro Preto: "Frete grátis ⚡FULL" em verde, no estilo do Mercado Livre */
 .frete-full{display:inline-flex;align-items:center;gap:6px;color:#00a650}
 .frete-full b{font-weight:700}
@@ -923,6 +943,7 @@ body.menu-compacto .marca__logo{height:38px}
 
 <!-- ===== CABEÇALHO ===== -->
 <header class="topo">
+  <div class="faixa-op" role="note"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Frete grátis para Ouro Preto</b><em> e distritos</em> em qualquer compra</span><i>FULL</i></div>
   <div class="env">
     <div class="topo__linha">
       <button class="acao hamburguer" id="btnMenu" aria-label="Abrir menu">
@@ -981,6 +1002,7 @@ body.menu-compacto .marca__logo{height:38px}
       <div class="nav__item"><a class="nav__link" href="#/unissex" data-rota="unissex">Unissex</a></div>
       <div class="nav__item"><a class="nav__link" href="#/marcas" data-rota="marcas">Marcas</a></div>
       <div class="nav__item"><a class="nav__link" href="#/promocoes" data-rota="promocoes">Promoções</a></div>
+      <div class="nav__item"><a class="nav__link nav__link--pedido" href="meus-pedidos.html">Acompanhar pedido</a></div>
     </nav>
 
     <div class="busca oculto" id="areaBusca">
@@ -1012,7 +1034,7 @@ body.menu-compacto .marca__logo{height:38px}
       </div>
       <div class="confianca__item">
         <svg viewBox="0 0 24 24"><path d="M1 4h14v11H1z"/><path d="M15 8h4l3 3v4h-7z"/><circle cx="5" cy="18" r="2"/><circle cx="18" cy="18" r="2"/></svg>
-        <div><b>Envio rastreado</b><span>Para todo o Brasil</span></div>
+        <div><b>Frete grátis em Ouro Preto</b><span>Em qualquer compra · rastreado para todo o Brasil</span></div>
       </div>
       <div class="confianca__item">
         <svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 01-13.3 7.9L3 21l1.2-4.5A9 9 0 1121 12z"/></svg>
@@ -1143,6 +1165,7 @@ document.addEventListener("keydown", function(e){
       <a href="#/marcas">Marcas</a>
       <a href="#/promocoes">Promoções</a>
       <a href="#/favoritos">Meus favoritos</a>
+      <a href="meus-pedidos.html" class="menu-mob__pedido">Acompanhar pedido</a>
     </nav>
   </div>
 </aside>
@@ -1626,7 +1649,8 @@ function pintarCarrinho(){
   if(!estado.carrinho.length){
     corpo.innerHTML = `<div class="gaveta__vazio">
       <svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>
-      <p>Seu carrinho está vazio.<br>Escolha um perfume para começar.</p></div>`;
+      <p>Seu carrinho está vazio.<br>Escolha um perfume para começar.</p>
+      <p class="frete-op-linha frete-op-linha--centro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Frete grátis</b> para Ouro Preto <i>FULL</i></p></div>`;
     pe.innerHTML = MOSTRAR_PROMOCOES
       ? `<button class="btn-vazado" type="button" data-ir="#/promocoes">Ver promoções</button>`
       : `<button class="btn-vazado" type="button" data-ir="#/inicio">Ver perfumes</button>`;
@@ -1688,7 +1712,7 @@ function pintarCarrinho(){
         : `Faltam <b>${dinheiro(faltaFrete)}</b> para <strong>frete grátis</strong>`}</p>
       <div class="frete-meta__trilho" aria-hidden="true"><span class="frete-meta__barra" style="width:${ultimoPctFrete}%"></span></div>
     </div>`;
-  corpo.innerHTML = itensHtml;   // sacola enxuta: só os itens (sem barra de frete grátis nem sugestões)
+  corpo.innerHTML = `<div class="frete-op-cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span><b>Ouro Preto e distritos: frete grátis</b>em qualquer valor de compra — é só informar o CEP</span><i>FULL</i></div>` + itensHtml;   // sacola enxuta: só os itens (sem barra de frete grátis nem sugestões)
 
   const total = totalSacola();
   const cepOk = !!(estado.cepSacola && estado.cepSacola.cidade && estado.cepSacola.uf);
@@ -1728,6 +1752,7 @@ function pintarCarrinho(){
   const blocoEntrega = `
     <div class="cep-sacola">
       <label class="cep-sacola__rotulo" for="sacolaCep">Entrega</label>
+      <p class="cep-sacola__dica"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg>CEP de Ouro Preto (35400 a 35419): <b>frete grátis</b></p>
       <input class="campo cep-sacola__cep" id="sacolaCep" placeholder="Digite seu CEP" inputmode="numeric" autocomplete="postal-code" maxlength="9" value="${esc(cs.cep)}">
       <p class="cep-sacola__aviso" id="sacolaCepAviso" role="status">${cs.erro ? esc(cs.erro) : ""}</p>
       <div class="cep-sacola__endereco ${achou ? "aberto" : ""}" id="sacolaEndereco">
@@ -1931,6 +1956,7 @@ function pintarProduto(){
       ${t.precoAntigo || (p.precoAntigo && tamanhoAtual === 0) ? `<p class="produto__antigo" style="margin:0">${dinheiro(t.precoAntigo || p.precoAntigo)}</p>` : ""}
       <p class="modal__preco">${dinheiro(preco)}</p>
       <p class="modal__parcela">${parcela(preco)} sem juros</p>
+      <p class="frete-op-linha"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Frete grátis</b> para Ouro Preto <i>FULL</i></p>
       ${PROMO_DECANTS.ativo ? `<p class="modal__promo"><b>${PROMO_DECANTS.rotulo}:</b> leve 3 e o de menor valor sai com 50% OFF · leve 5 e o de menor valor sai de graça</p>` : ""}
       <div class="modal__acoes">
         <button class="btn-ouro" type="button" data-add="${p.id}">Adicionar ao carrinho</button>
@@ -2048,6 +2074,7 @@ function vistaInicio(){
               <b>${f.nome}</b>
               ${precoHero(f) ? `<span class="hero__promo-preco"><small>por</small> ${dinheiro(precoHero(f))}<em>ou 6x de ${dinheiro(precoHero(f) / 6)}</em></span>` : ""}
               <span class="hero__promo-texto">${f.promo}</span>
+              <span class="frete-op-linha frete-op-linha--centro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><b>Frete grátis</b> para Ouro Preto <i>FULL</i></span>
               ${produtoHero(f) ? `<button type="button" class="hero__promo-add" data-hero-add="${produtoHero(f).id}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7z"/><path d="M9 8V6a3 3 0 016 0v2"/></svg>Adicionar ao carrinho</button>` : ""}
             </div>`).join("")}
           </div>
