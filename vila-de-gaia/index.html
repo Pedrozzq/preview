@@ -138,7 +138,14 @@
     .hero{padding-top:92px}
     .hero-grid{padding-top:1.2rem}
     .hero-grid{grid-template-columns:1fr}
-    .hero-art{max-width:520px;width:100%;margin:1rem auto 2rem}
+    /* celular: foto logo abaixo de "Vila de Gaia · Pousada", antes do texto */
+    .hero-grid{display:flex;flex-direction:column;gap:0}
+    .hero-grid > div:first-child{display:contents}
+    .hero-grid h1{order:0}
+    .hero-art{order:1}
+    .hero-grid > div:first-child > :not(h1){order:2}
+    .hero .note{align-self:flex-start}
+    .hero-art{max-width:520px;width:100%;margin:0 auto 2.6rem}
     .hero h1{display:flex;width:fit-content;margin-inline:auto;font-size:clamp(2.2rem,14vw,6.2rem)}
     .hero-cta{justify-content:center}
     .hero .rating{display:flex;width:fit-content;margin-inline:auto}
