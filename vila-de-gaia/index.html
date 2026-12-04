@@ -98,6 +98,7 @@
   .nav .btn{padding:.75rem 1.2rem;font-size:.84rem}
   .burger{display:none;background:none;border:0;width:44px;height:44px;cursor:pointer;color:var(--ink)}
   .burger svg{width:26px;height:26px}
+  .nav-mob{display:none}
   @media (max-width:980px){
     .menu{position:fixed;inset:78px 0 auto;flex-direction:column;gap:0;background:var(--papel);box-shadow:0 20px 40px -20px rgba(0,0,0,.3);transform:translateY(-130%);transition:transform .35s;z-index:-1}
     .menu.open{transform:none}
@@ -105,6 +106,13 @@
     .menu a::after{display:none}
     .burger{display:block}
     .nav .btn{display:none}
+    /* celular: no lugar da logo, local + atalho para as informações */
+    .nav .brand{display:none}
+    .nav-mob{display:flex;flex-direction:column;align-items:flex-start;gap:.35rem;min-width:0}
+    .nav-mob .kicker{font-size:.66rem;letter-spacing:.22em;gap:.5rem;white-space:nowrap}
+    .nav-info{display:inline-flex;align-items:center;gap:.4rem;font-size:.8rem;font-weight:800;color:var(--ink);padding:.3rem .75rem .3rem .5rem;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.6)}
+    .nav-info svg{width:16px;height:16px;color:var(--rosa)}
+    .hero-top .kicker{display:none}
   }
 
   /* HERO */
@@ -442,6 +450,13 @@
     <a href="#topo" class="brand" aria-label="Pousada Vila de Gaia — início">
       <img class="brand-logo" src="img/logo-texto-rosa.webp" alt="Pousada Vila de Gaia" width="456" height="105">
     </a>
+    <div class="nav-mob">
+      <span class="kicker">Lavras Novas <i>·</i> Ouro Preto <i>·</i> MG</span>
+      <a href="#informacoes" class="nav-info">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 7.5v.01"/></svg>
+        Informações importantes
+      </a>
+    </div>
     <nav class="menu" id="menu">
       <a href="#a-casa">A casa</a>
       <a href="#suites">Suítes</a>
