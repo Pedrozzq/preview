@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pousada Vila de Gaia — Lavras Novas, Ouro Preto/MG</title>
-<meta name="description" content="Pousada Vila de Gaia, em Lavras Novas (Ouro Preto/MG): casarão de pedra, suítes aconchegantes, piscina, sauna, jardim, café da manhã artesanal e ponto de carimbo do Passaporte Estrada Real. Reservas pelo WhatsApp.">
+<meta name="description" content="Pousada Vila de Gaia, em Lavras Novas (Ouro Preto/MG): casarão de pedra, suítes aconchegantes, piscina, sauna, jardim e café da manhã artesanal. Reservas pelo WhatsApp.">
 <meta name="theme-color" content="#1c3326">
 <meta property="og:title" content="Pousada Vila de Gaia — Lavras Novas/MG">
 <meta property="og:description" content="Pedra, jardim, piscina e café artesanal na serra de Lavras Novas.">
@@ -126,27 +126,6 @@
   .hero-art .main{position:absolute;inset:0 0 0 8%;}
   .hero-art .main.photo{border-radius:999px 999px 18px 18px;box-shadow:0 40px 80px -40px rgba(28,51,38,.7)}
   .hero-art .polaroid{left:-4%;bottom:-6%;width:44%;transform:rotate(-7deg);z-index:2}
-  .stamp{position:absolute;right:-3%;top:6%;z-index:3;width:clamp(110px,13vw,150px);aspect-ratio:1;border-radius:50%;background:var(--turq);color:#fff;display:grid;place-items:center;
-    box-shadow:0 14px 30px -14px rgba(0,0,0,.5)}
-  .stamp svg{position:absolute;inset:0;width:100%;height:100%;animation:turn 26s linear infinite}
-  .stamp b{font-family:var(--display);font-style:italic;font-size:clamp(.95rem,1.3vw,1.15rem);line-height:1.05;text-align:center}
-  @keyframes turn{to{transform:rotate(360deg)}}
-  /* mobile: selo do Passaporte animado (carimba ao aparecer, balança e pulsa) */
-  @keyframes carimba{0%{transform:scale(2.2) rotate(-25deg);opacity:0}55%{transform:scale(.9) rotate(4deg);opacity:1}75%{transform:scale(1.06) rotate(-3deg)}100%{transform:none}}
-  @keyframes balanca{0%,100%{transform:rotate(-6deg) scale(1)}50%{transform:rotate(6deg) scale(1.07)}}
-  @keyframes onda{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.55);opacity:0}}
-  @media (max-width:900px){
-    .stamp{right:0;top:4%;width:118px}
-    .stamp b{font-size:.86rem}
-    .stamp svg{animation:turn 9s linear infinite}
-    .stamp::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--turq);animation:onda 2.6s ease-out infinite;pointer-events:none}
-    .hero-art .stamp{opacity:0}
-    .hero-art.in .stamp{opacity:1;animation:carimba .9s cubic-bezier(.2,.8,.2,1) .5s both,balanca 3.4s ease-in-out 1.4s infinite}
-  }
-  @media (max-width:900px) and (prefers-reduced-motion:reduce){
-    .hero-art .stamp{opacity:1}
-    .stamp svg{animation:turn 14s linear infinite!important}
-  }
   @media (max-width:900px){
     .hero{padding-top:110px}
     .hero-grid{grid-template-columns:1fr}
@@ -260,12 +239,6 @@
   .spot h3{font-family:var(--display);font-weight:500;font-size:1.3rem;margin-top:.8rem;line-height:1.15}
   .spot p{font-size:.86rem;color:var(--muted)}
   .spot a{color:var(--rosa);font-weight:800}
-  .passport{margin-top:2.4rem;display:grid;grid-template-columns:auto 1fr auto;gap:1.4rem;align-items:center;padding:1.2rem;border-radius:20px;background:var(--creme)}
-  .passport .photo{width:110px;height:110px;border-radius:50%;border:3px dashed var(--rosa);padding:4px;background:transparent}
-  .passport .photo img{border-radius:50%}
-  .passport b{font-family:var(--display);font-weight:500;font-size:1.45rem;display:block;line-height:1.15}
-  .passport span{font-size:.9rem;color:var(--muted)}
-  @media (max-width:700px){.passport{grid-template-columns:1fr;text-align:center;justify-items:center}}
 
   /* GUIA DO HÓSPEDE */
   .guia{background:var(--creme)}
@@ -433,11 +406,6 @@
         <div class="photo"><img src="img/placa-entalhada.jpg" alt="Placa de madeira entalhada da Vila de Gaia Pousada"></div>
         <figcaption>bem-vindo!</figcaption>
       </figure>
-      <div class="stamp" aria-hidden="true">
-        <svg viewBox="0 0 150 150"><defs><path id="c1" d="M75 75m-56 0a56 56 0 1 1 112 0a56 56 0 1 1-112 0"/></defs>
-          <text font-family="Manrope" font-size="11" font-weight="800" letter-spacing="3.2" fill="#fff"><textPath href="#c1">PONTO DE CARIMBO · ESTRADA REAL · </textPath></text></svg>
-        <b>Passaporte<br>Estrada Real</b>
-      </div>
     </div>
   </div>
 </section>
@@ -464,7 +432,7 @@
       <ul class="casa-list rv">
         <li>Piscina externa iluminada</li>
         <li>Sauna para as noites frias</li>
-        <li>Churrasqueira e varanda</li>
+        <li>Varandas de madeira</li>
         <li>Jardim com redes</li>
         <li>Wi-Fi e estacionamento grátis</li>
         <li>Café da manhã artesanal</li>
@@ -487,7 +455,7 @@
 
     <div class="rooms">
       <article class="room rv">
-        <div class="photo"><img src="img/suite-standard.jpg" alt="Suíte Standard com teto de madeira" loading="lazy"></div>
+        <div class="photo"><img src="img/quartos/standard.jpg" alt="Suíte Standard com cama de casal, teto de madeira e porta para o jardim" loading="lazy"></div>
         <span class="num">n.º 1</span>
         <h3>Standard</h3>
         <p>Aconchegante e prática — o pouso certo depois de um dia inteiro explorando Lavras Novas.</p>
@@ -495,15 +463,15 @@
         <a href="https://wa.me/5531987298827?text=Ol%C3%A1!%20Gostaria%20de%20saber%20a%20disponibilidade%20da%20Su%C3%ADte%20Standard." target="_blank" rel="noopener">Consultar datas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="room rv">
-        <div class="photo"><img src="img/suite-varanda.jpg" alt="Suíte com janelas para o jardim e rede na varanda" loading="lazy"></div>
+        <div class="photo"><img src="img/quartos/superior.jpg" alt="Suíte Superior com teto de vigas de madeira e janela" loading="lazy"></div>
         <span class="num">n.º 2</span>
-        <h3>Com Varanda</h3>
-        <p>Janelas para o verde e uma varanda para o café da tarde e o fim de tarde na serra.</p>
-        <ul><li>Varanda</li><li>Banheiro privativo</li><li>TV</li></ul>
-        <a href="https://wa.me/5531987298827?text=Ol%C3%A1!%20Gostaria%20de%20saber%20a%20disponibilidade%20da%20Su%C3%ADte%20com%20Varanda." target="_blank" rel="noopener">Consultar datas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <h3>Superior</h3>
+        <p>Com varanda e rede, vista para a piscina e para o estacionamento.</p>
+        <ul><li>Vista para a piscina</li><li>Varanda com rede</li><li>Banheiro privativo</li><li>TV</li></ul>
+        <a href="https://wa.me/5531987298827?text=Ol%C3%A1!%20Gostaria%20de%20saber%20a%20disponibilidade%20da%20Su%C3%ADte%20Superior." target="_blank" rel="noopener">Consultar datas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="room rv">
-        <div class="photo"><img src="img/suite-deluxe.jpg" alt="Suíte Deluxe com parede de pedra" loading="lazy"></div>
+        <div class="photo"><img src="img/quartos/deluxe.jpg" alt="Suíte Deluxe ampla com parede de pedra" loading="lazy"></div>
         <span class="num">n.º 3</span>
         <h3>Deluxe</h3>
         <p>Mais espaço, parede de pedra e aquele clima de casa de serra que todo mundo procura.</p>
@@ -511,7 +479,7 @@
         <a href="https://wa.me/5531987298827?text=Ol%C3%A1!%20Gostaria%20de%20saber%20a%20disponibilidade%20da%20Su%C3%ADte%20Deluxe." target="_blank" rel="noopener">Consultar datas <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </article>
       <article class="room rv">
-        <div class="photo"><img src="img/suite-junior-deluxe.jpg" alt="Cama arrumada com toalha bordada Vila de Gaia" loading="lazy"></div>
+        <div class="photo"><img src="img/quartos/junior-deluxe.jpg" alt="Suíte Júnior Deluxe com camas e parede azul" loading="lazy"></div>
         <span class="num">n.º 4</span>
         <h3>Júnior Deluxe</h3>
         <p>A mais espaçosa da casa, com até 30 m² — perfeita para uma escapada a dois.</p>
@@ -569,29 +537,21 @@
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M14 6c-3 4 3 6 0 10M20 6c-3 4 3 6 0 10M26 6c-3 4 3 6 0 10"/><path d="M6 22h28v10a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2z"/><path d="M6 27h28"/></svg>
         <div><h3>Sauna</h3><p>Pra esquentar as noites frias da serra.</p></div><span class="n">ii</span>
       </li>
-      <li class="rv" data-img="img/patio-piscina.jpg">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M6 16h28a14 10 0 0 1-28 0z"/><path d="M12 30l-3 6M28 30l3 6M20 30v6M14 6c-2 3 2 4 0 7M20 4c-2 3 2 4 0 7M26 6c-2 3 2 4 0 7"/></svg>
-        <div><h3>Churrasqueira</h3><p>Pra reunir a turma em volta da brasa.</p></div><span class="n">iii</span>
-      </li>
       <li class="rv" data-img="img/redes-jardim.jpg">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M20 36V18M20 18c0-6 4-10 10-10 0 6-4 10-10 10zM20 24c0-5-4-8-9-8 0 5 4 8 9 8zM12 36h16"/></svg>
-        <div><h3>Jardim</h3><p>Hortênsias, palmeiras, redes coloridas e luzes à noite.</p></div><span class="n">iv</span>
+        <div><h3>Jardim</h3><p>Hortênsias, palmeiras, redes coloridas e luzes à noite.</p></div><span class="n">iii</span>
       </li>
-      <li class="rv" data-img="img/suite-janela.jpg">
+      <li class="rv" data-img="img/quartos/deluxe.jpg">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M5 15a22 22 0 0 1 30 0M10 21a14 14 0 0 1 20 0M15 27a7 7 0 0 1 10 0"/><circle cx="20" cy="32" r="1.6" fill="currentColor"/></svg>
-        <div><h3>Wi-Fi gratuito</h3><p>Conectado quando quiser, desconectado quando precisar.</p></div><span class="n">v</span>
+        <div><h3>Wi-Fi gratuito</h3><p>Conectado quando quiser, desconectado quando precisar.</p></div><span class="n">iv</span>
       </li>
       <li class="rv" data-img="img/placa-entalhada.jpg">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M7 26l3-9a3 3 0 0 1 3-2h14a3 3 0 0 1 3 2l3 9v6a1 1 0 0 1-1 1h-3a1 1 0 0 1-1-1v-2H12v2a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1z"/><path d="M7 26h26"/></svg>
-        <div><h3>Estacionamento gratuito</h3><p>Vaga para o carro sem custo extra.</p></div><span class="n">vi</span>
+        <div><h3>Estacionamento gratuito</h3><p>Vaga para o carro sem custo extra.</p></div><span class="n">v</span>
       </li>
       <li class="rv" data-img="img/cafe-salao.jpg">
         <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M6 16h22v8a9 9 0 0 1-9 9h-4a9 9 0 0 1-9-9z"/><path d="M28 18h3a4 4 0 0 1 0 8h-3M12 5c-2 3 2 4 0 7M18 5c-2 3 2 4 0 7M24 5c-2 3 2 4 0 7"/></svg>
-        <div><h3>Café da manhã</h3><p>Artesanal, servido diariamente das 8h30 às 11h.</p></div><span class="n">vii</span>
-      </li>
-      <li class="rv" data-img="img/passaporte.jpg">
-        <svg viewBox="0 0 40 40" fill="none" stroke="currentColor"><path d="M8 5h18a6 6 0 0 1 6 6v24H14a6 6 0 0 1-6-6z"/><circle cx="20" cy="19" r="7" stroke-dasharray="2 2"/><path d="M17 19l2 2 4-4"/></svg>
-        <div><h3>Passaporte Estrada Real</h3><p>Ponto oficial de carimbo — traga o seu.</p></div><span class="n">viii</span>
+        <div><h3>Café da manhã</h3><p>Artesanal, servido diariamente das 8h30 às 11h.</p></div><span class="n">vi</span>
       </li>
     </ul>
   </div>
@@ -635,11 +595,6 @@
       <article class="spot rv"><div class="photo"><img src="img/cachoeira-alta.jpg" alt="Cachoeira alta na mata" loading="lazy"></div><h3>Cachoeiras</h3><p>Poços e quedas d'água por toda a região — as placas na rua já mostram o caminho.</p></article>
       <article class="spot rv"><div class="photo"><img src="img/vila-aerea.jpg" alt="Vista aérea de Lavras Novas na serra" loading="lazy"></div><h3>Passeios 4x4</h3><p>Trilhas, mirantes e cachoeiras com a <a href="https://www.instagram.com/gaiatour_4you4adventure/" target="_blank" rel="noopener">@gaiatour_4you4adventure</a>.</p></article>
       <article class="spot rv"><div class="photo"><img src="img/drink-piscina.jpg" alt="Cerveja artesanal e taça da Vila de Gaia à beira da piscina" loading="lazy"></div><h3>Comer &amp; brindar</h3><p>Cervejas de Ouro Preto na beira da piscina e o <a href="https://www.instagram.com/botanico.lavrasnovas/" target="_blank" rel="noopener">@botanico.lavrasnovas</a> logo ali.</p></article>
-    </div>
-    <div class="passport rv">
-      <div class="photo"><img src="img/passaporte.jpg" alt="Passaporte da Estrada Real sobre a mesa" loading="lazy"></div>
-      <div><b>Ponto de carimbo do Passaporte Estrada Real</b><span>Está percorrendo a Estrada Real a pé, de bike, moto ou carro? Passe aqui e carimbe o seu passaporte.</span></div>
-      <a class="btn" href="https://wa.me/5531987298827" target="_blank" rel="noopener">Falar com a gente</a>
     </div>
   </div>
 </section>
@@ -815,7 +770,7 @@
       <select id="bk-suite">
         <option>Qualquer suíte disponível</option>
         <option>Suíte Standard</option>
-        <option>Suíte com Varanda</option>
+        <option>Suíte Superior</option>
         <option>Suíte Deluxe</option>
         <option>Suíte Júnior Deluxe</option>
       </select>
@@ -891,10 +846,10 @@
   // Fotos (todas da própria pousada)
   const FOTOS = [
     ['vista-aerea', 'A pousada vista de cima'], ['piscina-noite', 'A piscina acesa'], ['hortensias', 'Hortênsias na porta do café'],
-    ['suite-varanda', 'Suíte com vista pro verde'], ['cafe-salao', 'O salão do café'], ['casa-noite', 'A casa à noite'],
+    ['quartos/junior-deluxe-vista', 'Suíte com vista pro verde'], ['cafe-salao', 'O salão do café'], ['casa-noite', 'A casa à noite'],
     ['igreja-sol', 'A igrejinha de Lavras Novas'], ['cafe-lareira', 'Café com lareira acesa'], ['fachada-pedra', 'Pedra e janela azul'],
-    ['suite-lareira', 'Suíte'], ['redes-jardim', 'Redes no jardim'], ['cachoeira', 'Cachoeira na região'],
-    ['placas-cachoeiras', 'Escolha sua cachoeira'], ['suite-standard', 'Suíte Standard'], ['cafe-bolo', 'O bolo do dia'],
+    ['quartos/superior', 'Suíte Superior'], ['redes-jardim', 'Redes no jardim'], ['cachoeira', 'Cachoeira na região'],
+    ['placas-cachoeiras', 'Escolha sua cachoeira'], ['quartos/standard', 'Suíte Standard'], ['cafe-bolo', 'O bolo do dia'],
     ['piscina-dia', 'Dia de sol'], ['vila-entardecer', 'Fim de tarde no vilarejo'], ['jardim-noite', 'Jardim iluminado'],
   ];
 
