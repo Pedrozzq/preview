@@ -403,6 +403,32 @@
   @keyframes pre-fill{to{transform:scaleX(1)}}
   @media (prefers-reduced-motion:reduce){.pre-mark .contorno{clip-path:none}.pre-mark .pincel{stroke-dashoffset:0}.pre-name,.pre-line{opacity:1}}
   @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+  /* ====== GAIATOUR (passeios 4x4) ====== */
+  .gaiatour{background:var(--mata);color:var(--creme);overflow:hidden}
+  .gaiatour .kicker{color:var(--lume)}
+  .gaiatour .kicker i{color:rgba(244,237,225,.5)}
+  .gaiatour h2{color:var(--creme)}
+  .gaiatour h2 em{color:var(--lume)}
+  .gt-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .gt-txt > p{color:rgba(244,237,225,.82);font-size:1.05rem;line-height:1.7;max-width:540px}
+  .gt-lista{list-style:none;padding:0;margin:1.8rem 0 2.2rem;display:grid;gap:.9rem}
+  .gt-lista li{display:flex;gap:1rem;align-items:flex-start;padding:1rem 1.1rem;border-radius:16px;background:rgba(244,237,225,.06);border:1px solid rgba(244,237,225,.12)}
+  .gt-lista b{display:block;font-family:var(--display);font-weight:500;font-size:1.2rem;color:var(--creme);margin-bottom:.15rem}
+  .gt-lista span{color:rgba(244,237,225,.72);font-size:.95rem;line-height:1.5}
+  .gt-ico{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(233,180,90,.16);color:var(--lume)}
+  .gt-ico svg{width:20px;height:20px}
+  .gt-botoes{display:flex;flex-wrap:wrap;gap:.8rem}
+  .gt-botoes .btn.ghost{color:var(--creme);box-shadow:inset 0 0 0 1.5px rgba(244,237,225,.6)}
+  .gt-botoes .btn.ghost:hover{background:var(--creme);color:var(--mata)}
+  .gt-fotos{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .gt-fotos .photo{border-radius:20px;overflow:hidden}
+  .gt-fotos .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .gt-fotos .f1{grid-column:1 / -1;aspect-ratio:16/10}
+  .gt-fotos .f2,.gt-fotos .f3{aspect-ratio:1}
+  .gt-selo{z-index:2;position:absolute;top:-14px;right:-6px;background:var(--lume);color:var(--mata);font-family:var(--hand);font-size:1.5rem;padding:.35rem 1rem;border-radius:999px;transform:rotate(4deg);box-shadow:0 10px 24px rgba(0,0,0,.25)}
+  .gt-nota{margin-top:1.2rem;font-size:.8rem;color:rgba(244,237,225,.55)}
+  @media (max-width:900px){.gt-grid{grid-template-columns:1fr}.gt-fotos{order:-1}}
 </style>
 </head>
 <body>
@@ -463,6 +489,7 @@
       <a href="#um-dia">Um dia aqui</a>
       <a href="#cafe">Café</a>
       <a href="#lavras-novas">Lavras Novas</a>
+      <a href="#gaiatour">Passeios 4x4</a>
       <a href="#informacoes">Informações</a>
       <a href="#contato">Contato</a>
     </nav>
@@ -690,8 +717,35 @@
     <div class="spots">
       <article class="spot rv"><div class="photo"><img src="img/igreja-sol.jpg" alt="Igreja de Lavras Novas em dia de sol" loading="lazy"></div><h3>A igrejinha</h3><p>O cartão-postal do vilarejo, linda no sol e mais ainda na neblina.</p></article>
       <article class="spot rv"><div class="photo"><img src="img/cachoeira-alta.jpg" alt="Cachoeira alta na mata" loading="lazy"></div><h3>Cachoeiras</h3><p>Poços e quedas d'água por toda a região — as placas na rua já mostram o caminho.</p></article>
-      <article class="spot rv"><div class="photo"><img src="img/vila-aerea.jpg" alt="Vista aérea de Lavras Novas na serra" loading="lazy"></div><h3>Passeios 4x4</h3><p>Trilhas, mirantes e cachoeiras com a <a href="https://www.instagram.com/gaiatour_4you4adventure/" target="_blank" rel="noopener">@gaiatour_4you4adventure</a>.</p></article>
+      <article class="spot rv"><div class="photo"><img src="img/vila-aerea.jpg" alt="Vista aérea de Lavras Novas na serra" loading="lazy"></div><h3>Passeios 4x4</h3><p>Trilhas, mirantes e cachoeiras com a Gaiatour. <a href="#gaiatour">Saiba mais</a>.</p></article>
       <article class="spot rv"><div class="photo"><img src="img/drink-piscina.jpg" alt="Cerveja artesanal e taça da Vila de Gaia à beira da piscina" loading="lazy"></div><h3>Comer &amp; brindar</h3><p>Cervejas de Ouro Preto na beira da piscina e o <a href="https://www.instagram.com/botanico.lavrasnovas/" target="_blank" rel="noopener">@botanico.lavrasnovas</a> logo ali.</p></article>
+    </div>
+  </div>
+</section>
+
+<!-- ====== GAIATOUR: passeios 4x4 ====== -->
+<section class="gaiatour" id="gaiatour">
+  <div class="wrap gt-grid">
+    <div class="gt-txt rv">
+      <span class="kicker">Passeios 4x4 <i>—</i> Gaiatour</span>
+      <h2>A serra de Lavras Novas <em>de 4x4</em></h2>
+      <p>Para conhecer o que existe além das ruas de pedra, a dica da casa é a <strong>Gaiatour</strong>: passeios de 4x4 pelas trilhas, mirantes e cachoeiras da região.</p>
+      <ul class="gt-lista">
+        <li><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20l6-12 4 7 3-4 5 9z"/></svg></span><div><b>Trilhas off-road</b><span>Estradas de terra e caminhos da serra que só um 4x4 alcança.</span></div></li>
+        <li><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z"/></svg></span><div><b>Mirantes</b><span>Vistas abertas da serra, do vilarejo e do pôr do sol.</span></div></li>
+        <li><span class="gt-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg></span><div><b>Cachoeiras</b><span>Poços e quedas d'água espalhados pela serra.</span></div></li>
+      </ul>
+      <div class="gt-botoes">
+        <a class="btn light" href="https://www.instagram.com/gaiatour_4you4adventure/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg> @gaiatour_4you4adventure</a>
+        <a class="btn ghost" href="https://wa.me/5531987298827?text=Ol%C3%A1!%20Quero%20saber%20sobre%20os%20passeios%204x4%20com%20a%20Gaiatour." target="_blank" rel="noopener">Perguntar à pousada</a>
+      </div>
+      <p class="gt-nota">Roteiros, horários e valores são combinados direto com a Gaiatour.</p>
+    </div>
+    <div class="gt-fotos rv">
+      <span class="gt-selo">aventura na serra</span>
+      <div class="photo f1"><img src="img/vila-aerea.jpg" alt="Vista aérea de Lavras Novas na serra" loading="lazy"></div>
+      <div class="photo f2"><img src="img/cachoeira.jpg" alt="Cachoeira na região de Lavras Novas" loading="lazy"></div>
+      <div class="photo f3"><img src="img/placas-cachoeiras.jpg" alt="Placas indicando as cachoeiras de Lavras Novas" loading="lazy"></div>
     </div>
   </div>
 </section>

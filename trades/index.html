@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08090d">
+  <title>Trade 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/app.css?v=24">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="glow g1"></div><div class="glow g2"></div>
+
+  <header class="nav">
+    <a class="logo" href="#daytrade"><span class="logo-mark"></span>trade<b>/26</b></a>
+    <div class="seg" id="seg">
+      <a data-sec="daytrade">Day Trade</a>
+      <a data-sec="patrimonio">Patrimônio</a>
+      <span class="seg-pill"></span>
+    </div>
+    <div class="tickers" id="tickers"></div>
+    <div class="nav-right">
+      <span class="live" id="live"><i></i><em>conectando</em></span>
+      <button class="icon" id="cfgBtn" title="Configurações" aria-label="Configurações">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="app"></main>
+
+  <div class="modal" id="modal" hidden>
+    <div class="modal-card" id="modalCard">
+      <header><h3 id="modalTitle"></h3><button class="icon" data-close aria-label="Fechar">✕</button></header>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+  <div class="toast" id="toast"></div>
+
+  <script src="js/seed.js?v=24"></script>
+  <script src="js/market.js?v=24"></script>
+  <script src="js/quotes.js?v=24"></script>
+  <script src="js/swing.js?v=24"></script>
+  <script src="js/tour.js?v=24"></script>
+  <script src="js/app.js?v=24"></script>
+</body>
+</html>
